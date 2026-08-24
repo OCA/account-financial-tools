@@ -3,13 +3,13 @@
 
 {
     "name": "Account Chart Update Code Digits",
-    "summary": "Modify account chart digits lenght",
-    "version": "18.0.1.0.1",
+    "summary": "Modify account chart digits length",
+    "version": "19.0.1.0.1",
     "development_status": "Alpha",
     "category": "Accounting",
     "website": "https://github.com/OCA/account-financial-tools",
     "author": "Moduon, Odoo Community Association (OCA)",
-    "maintainers": ["EmilioPascual", "rafelbn"],
+    "maintainers": ["EmilioPascual", "rafaelbn"],
     "license": "AGPL-3",
     "application": False,
     "installable": True,
