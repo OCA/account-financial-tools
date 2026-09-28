@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 ACSONE SA/NV
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.form (in account_journal_lock_to_date)</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block id="account_vendor_bills" position="after">
+                <block
+                    title="Journal Lock To Dates"
+                    id="account_journal_lock_to_date_settings"
+                >
+                    <setting
+                        id="journal_lock_to_date_check_posted_entries"
+                        company_dependent="1"
+                        help="Refuse to set a lock to date of a journal, or to move it earlier, when posted entries of the journal already exist on or after this date."
+                    >
+                        <field name="journal_lock_to_date_check_posted_entries" />
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>
