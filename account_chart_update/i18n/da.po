@@ -37,40 +37,9 @@ msgid "Account Chart Template"
 msgstr "Kontoplansskabelon"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_group_ids
-msgid "Account Groups"
-msgstr "Kontogrupper"
-
-#. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_field_ids
 msgid "Account fields"
 msgstr "Kontofelter"
-
-#. module: account_chart_update
-#: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts_account_group
-msgid ""
-"Account group that needs to be updated (new or updated in the template)."
-msgstr "Kontogruppe der skal opdateres (ny eller opdateret i skabelonen)."
-
-#. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__update_account_group_id
-msgid "Account group to update"
-msgstr "Kontogruppe der skal opdateres"
-
-#. module: account_chart_update
-#: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
-msgid "Account groups"
-msgstr "Kontogrupper"
-
-#. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_group_field_ids
-msgid "Account groups fields"
-msgstr "Kontogruppe-felter"
-
-#. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_group_matching_ids
-msgid "Account groups matching"
-msgstr "Kontogruppe-matchning"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts_account
@@ -129,7 +98,6 @@ msgid "Create/Update"
 msgstr "Opret/Opdater"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__create_uid
@@ -137,7 +105,6 @@ msgstr "Opret/Opdater"
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__create_uid
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__create_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__create_uid
@@ -145,7 +112,6 @@ msgid "Created by"
 msgstr "Oprettet af"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__create_date
@@ -153,7 +119,6 @@ msgstr "Oprettet af"
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__create_date
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__create_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__create_date
@@ -180,7 +145,6 @@ msgstr "Forskelle i disse felter:"
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_account_chart_template__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_ir_model_fields__display_name
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__display_name
@@ -188,21 +152,11 @@ msgstr "Forskelle i disse felter:"
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__display_name
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__display_name
 msgid "Display Name"
 msgstr "Vist navn"
-
-#. module: account_chart_update
-#: model:ir.model.fields,help:account_chart_update.field_wizard_update_charts_accounts__update_account_group
-msgid ""
-"Existing account groups are updated. Account groups are searched by "
-"prefix_code_start."
-msgstr ""
-"Eksisterende kontogrupper opdateres. Kontogrupper søges ved "
-"prefix_code_start."
 
 #. module: account_chart_update
 #: model:ir.model.fields,help:account_chart_update.field_wizard_update_charts_accounts__update_account
@@ -284,7 +238,6 @@ msgstr "Her kan du angive matchningsrækkefølgen."
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_account_chart_template__id
 #: model:ir.model.fields,field_description:account_chart_update.field_ir_model_fields__id
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__id
@@ -292,7 +245,6 @@ msgstr "Her kan du angive matchningsrækkefølgen."
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__id
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__id
@@ -313,7 +265,6 @@ msgstr ""
 "skattebeløb)."
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__write_uid
@@ -321,7 +272,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__write_uid
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__write_uid
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__write_uid
@@ -329,7 +279,6 @@ msgid "Last Updated by"
 msgstr "Sidst opdateret af"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__write_date
@@ -337,7 +286,6 @@ msgstr "Sidst opdateret af"
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__write_date
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__write_date
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__write_date
@@ -355,7 +303,6 @@ msgid "Matching"
 msgstr "Matchning"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__matching_value
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__matching_value
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__matching_value
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__matching_value
@@ -382,11 +329,6 @@ msgid "Name or description not found."
 msgstr "Navn eller beskrivelse ikke fundet."
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__new_account_groups
-msgid "New Account Groups"
-msgstr "Nye kontogrupper"
-
-#. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__new_accounts
 msgid "New Accounts"
 msgstr "Nye konti"
@@ -405,11 +347,6 @@ msgstr "Nye skatter"
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account__type__new
 msgid "New account"
 msgstr "Ny konto"
-
-#. module: account_chart_update
-#: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account_group__type__new
-msgid "New account group"
-msgstr "Ny kontogruppe"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_fiscal_position__type__new
@@ -455,7 +392,6 @@ msgstr "Bemærk: Kun de ændrede felter opdateres."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__notes
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__notes
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__notes
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__notes
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__notes
@@ -493,7 +429,6 @@ msgid "Select records to update"
 msgstr "Vælg poster der skal opdateres"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__sequence
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__sequence
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__sequence
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__sequence
@@ -602,7 +537,6 @@ msgstr "Skal deaktiveres: ikke i skabelonen"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__type
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__type
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__type
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__type
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__type
@@ -613,11 +547,6 @@ msgstr "Type"
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__type_tax_use
 msgid "Type Tax Use"
 msgstr "Skattebrugstype"
-
-#. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__update_account_group
-msgid "Update account groups"
-msgstr "Opdater kontogrupper"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__update_account
@@ -631,14 +560,12 @@ msgid "Update chart of accounts"
 msgstr "Opdater kontoplan"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_matching__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_fp_matching__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_group_matching__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__update_chart_wizard_id
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__update_chart_wizard_id
@@ -666,11 +593,6 @@ msgid "Update taxes"
 msgstr "Opdater skatter"
 
 #. module: account_chart_update
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_account_groups
-msgid "Updated Account Groups"
-msgstr "Opdaterede kontogrupper"
-
-#. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_accounts
 msgid "Updated Accounts"
 msgstr "Opdaterede konti"
@@ -684,11 +606,6 @@ msgstr "Opdaterede skattegrupper"
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_taxes
 msgid "Updated Taxes"
 msgstr "Opdaterede skatter"
-
-#. module: account_chart_update
-#: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account_group__type__updated
-msgid "Updated accoung group"
-msgstr "Opdateret kontogruppe"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account__type__updated
@@ -714,11 +631,6 @@ msgstr "Opdateret skat"
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_tax_group__type__updated
 msgid "Updated tax group"
 msgstr "Opdateret skattegruppe"
-
-#. module: account_chart_update
-#: model:ir.model,name:account_chart_update.model_wizard_account_group_matching
-msgid "Wizard Account Group Matching"
-msgstr "Guide til matchning af kontogrupper"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_account_matching
@@ -757,7 +669,6 @@ msgstr "Guide fuldført"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__xml_id
-#: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__xml_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__xml_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__xml_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__xml_id
