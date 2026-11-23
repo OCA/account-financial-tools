@@ -6,3 +6,6 @@
 
 - [Heliconia Solutions Pvt. Ltd.](https://www.heliconia.io)
   - Bhavesh Heliconia
+
+- [Komit](https://komit-consulting.com):
+  - Quan.nhm \<<quan.nhm@komit-consulting.com>\>
