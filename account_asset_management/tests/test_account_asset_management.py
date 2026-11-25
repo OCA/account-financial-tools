@@ -1080,3 +1080,18 @@ class TestAssetManagement(AccountTestInvoicingCommon):
         action = report_lines[0].action_open_asset()
         self.assertEqual(action["res_model"], "account.asset")
         self.assertEqual(action["res_id"], asset.id)
+
+    def test_23_invoice_line_profile_sharing_asset_account(self):
+        """ict3Y and car5y share the asset account, whose default profile is
+        ict3Y: car5y chosen on a bill line is kept."""
+        asset_account = self.car5y.account_asset_id
+        invoice_form = Form(
+            self.env["account.move"].with_context(default_move_type="in_invoice")
+        )
+        with invoice_form.invoice_line_ids.new() as line_form:
+            line_form.account_id = asset_account
+            self.assertEqual(line_form.asset_profile_id, self.ict3Y)
+        with invoice_form.invoice_line_ids.new() as line_form:
+            line_form.asset_profile_id = self.car5y
+            self.assertEqual(line_form.account_id, asset_account)
+            self.assertEqual(line_form.asset_profile_id, self.car5y)
