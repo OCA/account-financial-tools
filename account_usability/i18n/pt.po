@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2023-01-03 02:19+0000\n"
+"PO-Revision-Date: 2026-11-29 03:46+0000\n"
 "Last-Translator: Pedro Castro Silva <pedrocs@exo.pt>\n"
 "Language-Team: none\n"
 "Language: pt\n"
@@ -14,12 +14,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.14.1\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_usability
 #: model:ir.model,name:account_usability.model_account_account
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_usability
 #: model:ir.model,name:account_usability.model_account_group
@@ -46,12 +46,12 @@ msgstr "Etiquetas de Contas"
 #. module: account_usability
 #: model:ir.model.fields,help:account_usability.field_account_account__group_id
 msgid "Account prefixes can determine account groups."
-msgstr ""
+msgstr "Os prefixos de contas podem determinar grupos de contas."
 
 #. module: account_usability
 #: model_terms:ir.ui.view,arch_db:account_usability.res_config_settings_view_form
 msgid "Accounting"
-msgstr ""
+msgstr "Contabilidade"
 
 #. module: account_usability
 #: model:ir.model.fields,field_description:account_usability.field_account_account_tag__account_ids
@@ -97,22 +97,22 @@ msgstr "Nome a Exibir"
 #. module: account_usability
 #: model_terms:ir.ui.view,arch_db:account_usability.res_config_settings_view_form
 msgid "Fiscal Year Last Day"
-msgstr ""
+msgstr "Último Dia do Ano Fiscal"
 
 #. module: account_usability
 #: model:ir.model.fields,field_description:account_usability.field_res_config_settings__fiscalyear_last_day
 msgid "Fiscalyear Last Day"
-msgstr ""
+msgstr "Último Dia do Ano Fiscal"
 
 #. module: account_usability
 #: model:ir.model.fields,field_description:account_usability.field_res_config_settings__fiscalyear_last_month
 msgid "Fiscalyear Last Month"
-msgstr ""
+msgstr "Último Mês do Ano Fiscal"
 
 #. module: account_usability
 #: model:ir.model.fields,field_description:account_usability.field_account_account__group_id
 msgid "Group"
-msgstr ""
+msgstr "Grupo"
 
 #. module: account_usability
 #: model:ir.model.fields,field_description:account_usability.field_account_account__id
@@ -130,6 +130,9 @@ msgid ""
 "final customer (instead of recording the cost as soon as the product is "
 "received in stock)."
 msgstr ""
+"Contabilizar o custo de um bem como despesa quando o bem é faturado a uma "
+"cliente final (por alternativa à contabilização do custo no momento da "
+"receção do produto)."
 
 #. module: account_usability
 #: model:ir.model.fields,help:account_usability.field_res_config_settings__anglo_saxon_accounting
