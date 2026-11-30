@@ -16,4 +16,6 @@
         "views/account_nondeductible_situation_views.xml",
     ],
     "installable": True,
+    "development_status": "Mature",
+    "maintainers": ["feketemihai"],
 }

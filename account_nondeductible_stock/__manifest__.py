@@ -15,4 +15,6 @@
         "views/stock_quant_views.xml",
     ],
     "installable": True,
+    "development_status": "Mature",
+    "maintainers": ["feketemihai"],
 }

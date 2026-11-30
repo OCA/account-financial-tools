@@ -12,4 +12,6 @@
     "depends": ["account_asset_management", "account_nondeductible_base"],
     "data": ["views/account_asset_views.xml"],
     "installable": True,
+    "development_status": "Mature",
+    "maintainers": ["feketemihai"],
 }

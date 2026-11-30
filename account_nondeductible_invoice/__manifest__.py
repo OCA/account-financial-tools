@@ -11,4 +11,6 @@
     "depends": ["account_nondeductible_base"],
     "data": ["views/account_move_views.xml"],
     "installable": True,
+    "development_status": "Mature",
+    "maintainers": ["feketemihai"],
 }

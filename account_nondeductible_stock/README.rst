@@ -14,9 +14,9 @@ Account Non Deductible Stock
    !! source digest: sha256:2b8e8f46410ddb88cced6b97cf5ee0757ad7a389d19d606a95b1151f91e732d0
    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-.. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
+.. |badge1| image:: https://img.shields.io/badge/maturity-Mature-brightgreen.png
     :target: https://odoo-community.org/page/development-status
-    :alt: Beta
+    :alt: Mature
 .. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
@@ -100,6 +100,14 @@ This module is maintained by the OCA.
 OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.
+
+.. |maintainer-feketemihai| image:: https://github.com/feketemihai.png?size=40px
+    :target: https://github.com/feketemihai
+    :alt: feketemihai
+
+Current `maintainer <https://odoo-community.org/page/maintainer-role>`__:
+
+|maintainer-feketemihai| 
 
 This module is part of the `OCA/account-financial-tools <https://github.com/OCA/account-financial-tools/tree/19.0/account_nondeductible_stock>`_ project on GitHub.
 
