@@ -5,6 +5,7 @@ from collections import defaultdict
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.sql import column_exists, create_column
 
 
 class AccountNondeductibleMixin(models.AbstractModel):
@@ -66,6 +67,26 @@ class AccountNondeductibleMixin(models.AbstractModel):
         readonly=True,
         index="btree_not_null",
     )
+
+    def _auto_init(self):
+        """Create the columns of the computed fields before the ORM does: on
+        an existing database they are empty for every record (no situation
+        yet), and computing them on all the journal items or stock moves
+        would take long."""
+        if not self._abstract:
+            for fname, column_type in (
+                ("nondeductible_amount", "numeric"),
+                ("nondeductible_situation_id", "int4"),
+            ):
+                field = self._fields.get(fname)
+                if (
+                    field
+                    and field.store
+                    and field.compute
+                    and not column_exists(self.env.cr, self._table, fname)
+                ):
+                    create_column(self.env.cr, self._table, fname, column_type)
+        return super()._auto_init()
 
     # Hooks
 
