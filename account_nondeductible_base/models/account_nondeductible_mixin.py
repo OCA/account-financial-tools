@@ -375,6 +375,15 @@ class AccountNondeductibleMixin(models.AbstractModel):
                 return account
         return journal.default_account_id
 
+    def _nondeductible_self_invoice_vat_account(self):
+        """Expense account of the VAT collected by a self-invoice: the non
+        deductible account of the expense (fiscal position of the
+        situation)."""
+        self.ensure_one()
+        return self.nondeductible_situation_id.fiscal_position_id.map_account(
+            self._nondeductible_expense_account()
+        )
+
     def _nondeductible_book_self_invoice(self):
         """Goods or services given away above the legal threshold: the VAT
         is collected through a self-invoice issued to the company itself,
@@ -425,9 +434,7 @@ class AccountNondeductibleMixin(models.AbstractModel):
         # same side with storno accounting), then the VAT collected booked
         # as a non deductible expense.
         storno = company.account_storno
-        expense_account = situation.fiscal_position_id.map_account(
-            first._nondeductible_expense_account()
-        )
+        expense_account = first._nondeductible_self_invoice_vat_account()
         closing_lines = [
             {
                 "account_id": line.account_id.id,
