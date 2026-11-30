@@ -89,7 +89,10 @@ class StockMove(models.Model):
     def _nondeductible_move_vals(self):
         self.ensure_one()
         return {
-            "date": self.date.date() if self.date else fields.Date.today(),
+            # The date of the valuation entry (e.g. the accounting date of an
+            # inventory adjustment), else of the move.
+            "date": self.account_move_id.date
+            or (self.date.date() if self.date else fields.Date.today()),
             "ref": self.env._("Non deductible - %(ref)s", ref=self.reference or ""),
             "partner_id": self._get_partner_id_for_valuation_lines(),
         }

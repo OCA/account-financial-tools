@@ -170,6 +170,7 @@ class TestStock(TestStockValuationCommon):
             limit=1,
         )
         self.assertEqual(move.nondeductible_situation_id, self.situation)
+        self.assertEqual(move.nondeductible_move_id.date, move.account_move_id.date)
         self.assertEqual(self._lines(move, self.vat_expense), 6)
         self.assertFalse(quant.exists().nondeductible_situation_id)
 
