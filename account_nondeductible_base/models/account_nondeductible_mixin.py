@@ -182,10 +182,10 @@ class AccountNondeductibleMixin(models.AbstractModel):
     def _compute_nondeductible_warning(self):
         for record in self:
             record.nondeductible_warning = (
-                record.nondeductible_situation_id
+                bool(record.nondeductible_situation_id)
                 and record._nondeductible_applies()
                 and record._nondeductible_get_warning()
-            )
+            ) or False
 
     def _nondeductible_get_warning(self):
         self.ensure_one()

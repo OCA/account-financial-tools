@@ -87,6 +87,13 @@ class TestInvoice(AccountTestInvoicingCommon):
         self.assertEqual(line.account_id, self.expense)
         self.assertFalse(bill.nondeductible_warning)
 
+    def test_no_situation_no_warning(self):
+        """Without a situation the warning is empty, not the empty recordset
+        (shown as "account.nondeductible.situation()" on every entry)."""
+        bill = self._bill()
+        self.assertIs(bill.invoice_line_ids.nondeductible_warning, False)
+        self.assertFalse(bill.nondeductible_warning)
+
     def test_adjustment_entry(self):
         bill = self._bill(self.car)
         line = bill.invoice_line_ids
