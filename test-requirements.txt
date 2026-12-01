@@ -1,0 +1,1 @@
+odoo-addon-account_asset_management @ git+https://github.com/OCA/account-financial-tools@refs/pull/2408/head#subdirectory=account_asset_management
