@@ -55,7 +55,7 @@
                         <group name="left">
                             <field
                                 name="deposit_date"
-                                options="{'warn_future': true}"
+                                options="{'warning': 'future'}"
                                 readonly="state == 'done'"
                             />
                             <field
