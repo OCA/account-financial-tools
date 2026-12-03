@@ -22,6 +22,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
+[account_check_deposit](account_check_deposit/) | 20.0.1.0.0 |  | Manage deposit of checks to the bank
 [account_journal_restrict_mode](account_journal_restrict_mode/) | 20.0.1.0.0 |  | Lock All Posted Entries of Journals.
 [account_move_line_tax_editable](account_move_line_tax_editable/) | 20.0.1.0.1 |  | Allows to edit taxes on non-posted account move lines
 [account_move_post_date_user](account_move_post_date_user/) | 20.0.1.0.0 | <a href='https://github.com/JordiMForgeFlow'><img src='https://github.com/JordiMForgeFlow.png' width='32' height='32' style='border-radius:50%;' alt='JordiMForgeFlow'/></a> | Trace journal entry posting date and user.
