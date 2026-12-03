@@ -648,6 +648,31 @@ msgid "Delete/Reverse Move"
 msgstr "Radera/Reversa Flytta"
 
 #. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_depreciation_account
+msgid "Demo Accumulated Depreciation"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.journal,name:account_asset_management.demo_asset_journal
+msgid "Demo Asset Journal"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_depreciation_expense_account
+msgid "Demo Depreciation Expense"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_asset_account
+msgid "Demo Fixed Assets"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_income_account
+msgid "Demo Income from Assets"
+msgstr ""
+
+#. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_expense_depreciation_id
 msgid "Depr. Expense Account"
 msgstr "Utgiftskategorikonto"
@@ -937,7 +962,8 @@ msgstr ""
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_wiz_asset_move_reverse__journal_id
 msgid "If empty, uses the journal of the journal entry to be reversed."
-msgstr "Om den är tom, används verifikatet för det verifikat som ska återföras."
+msgstr ""
+"Om den är tom, används verifikatet för det verifikat som ska återföras."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__use_leap_years

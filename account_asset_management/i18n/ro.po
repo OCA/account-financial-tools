@@ -606,6 +606,31 @@ msgid "Delete/Reverse Move"
 msgstr ""
 
 #. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_depreciation_account
+msgid "Demo Accumulated Depreciation"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.journal,name:account_asset_management.demo_asset_journal
+msgid "Demo Asset Journal"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_depreciation_expense_account
+msgid "Demo Depreciation Expense"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_asset_account
+msgid "Demo Fixed Assets"
+msgstr ""
+
+#. module: account_asset_management
+#: model:account.account,name:account_asset_management.demo_income_account
+msgid "Demo Income from Assets"
+msgstr ""
+
+#. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_expense_depreciation_id
 msgid "Depr. Expense Account"
 msgstr "Cont de cheltuieli amortizare"
