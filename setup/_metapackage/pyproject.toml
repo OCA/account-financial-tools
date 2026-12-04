@@ -1,9 +1,10 @@
 [project]
 name = "odoo-addons-oca-account-financial-tools"
-version = "20.0.20261203.0"
+version = "20.0.20261204.0"
 dependencies = [
     "odoo-addon-account_check_deposit==20.0.*",
     "odoo-addon-account_journal_restrict_mode==20.0.*",
+    "odoo-addon-account_lock_date_update==20.0.*",
     "odoo-addon-account_move_line_tax_editable==20.0.*",
     "odoo-addon-account_move_post_date_user==20.0.*",
     "odoo-addon-account_usability==20.0.*",
