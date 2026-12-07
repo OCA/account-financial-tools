@@ -32,6 +32,11 @@ msgid "Always"
 msgstr "Всегда"
 
 #. module: account_partner_required
+#: model:ir.model,name:account_partner_required.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_partner_required
 #: model:ir.model,name:account_partner_required.model_account_move_line
 #, fuzzy
 msgid "Journal Item"
@@ -56,7 +61,6 @@ msgstr "Партнерская политика"
 #. module: account_partner_required
 #. odoo-python
 #: code:addons/account_partner_required/models/account_move_line.py:0
-#, python-format
 msgid ""
 "Partner policy is set to 'Always' on account '%(account)s' but the partner "
 "is missing on the journal item '%(move_line)s'."
@@ -67,7 +71,6 @@ msgstr ""
 #. module: account_partner_required
 #. odoo-python
 #: code:addons/account_partner_required/models/account_move_line.py:0
-#, python-format
 msgid ""
 "Partner policy is set to 'Never' on account '%(account)s' but the journal "
 "item '%(move_line)s' has the partner '%(partner)s'."

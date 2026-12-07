@@ -30,6 +30,11 @@ msgid "Always"
 msgstr "Siempre"
 
 #. module: account_partner_required
+#: model:ir.model,name:account_partner_required.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: account_partner_required
 #: model:ir.model,name:account_partner_required.model_account_move_line
 msgid "Journal Item"
 msgstr "Artículo Diario"
@@ -53,25 +58,23 @@ msgstr "Política de Socio"
 #. module: account_partner_required
 #. odoo-python
 #: code:addons/account_partner_required/models/account_move_line.py:0
-#, python-format
 msgid ""
 "Partner policy is set to 'Always' on account '%(account)s' but the partner "
 "is missing on the journal item '%(move_line)s'."
 msgstr ""
-"La política de socio está establecida en \"Siempre\" en la cuenta "
-"\"%(account)s\", pero falta el socio en la partida \"%(move_line)s\"."
+"La política de socio está establecida en \"Siempre\" en la cuenta \"%"
+"(account)s\", pero falta el socio en la partida \"%(move_line)s\"."
 
 #. module: account_partner_required
 #. odoo-python
 #: code:addons/account_partner_required/models/account_move_line.py:0
-#, python-format
 msgid ""
 "Partner policy is set to 'Never' on account '%(account)s' but the journal "
 "item '%(move_line)s' has the partner '%(partner)s'."
 msgstr ""
-"La política de socios está establecida en \"Nunca\" en la cuenta "
-"\"%(account)s\" pero el artículo del diario \"%(move_line)s\" tiene el socio "
-"\"%(partner)s\"."
+"La política de socios está establecida en \"Nunca\" en la cuenta \"%"
+"(account)s\" pero el artículo del diario \"%(move_line)s\" tiene el socio \"%"
+"(partner)s\"."
 
 #. module: account_partner_required
 #: model:ir.model.fields,help:account_partner_required.field_account_account__partner_policy
