@@ -25,14 +25,21 @@ msgstr ""
 
 #. module: account_partner_required
 #: model:ir.model.fields,field_description:account_partner_required.field_account_account__display_name
+#: model:ir.model.fields,field_description:account_partner_required.field_account_move__display_name
 #: model:ir.model.fields,field_description:account_partner_required.field_account_move_line__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: account_partner_required
 #: model:ir.model.fields,field_description:account_partner_required.field_account_account__id
+#: model:ir.model.fields,field_description:account_partner_required.field_account_move__id
 #: model:ir.model.fields,field_description:account_partner_required.field_account_move_line__id
 msgid "ID"
+msgstr ""
+
+#. module: account_partner_required
+#: model:ir.model,name:account_partner_required.model_account_move
+msgid "Journal Entry"
 msgstr ""
 
 #. module: account_partner_required
