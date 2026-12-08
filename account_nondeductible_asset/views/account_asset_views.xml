@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 NextERP Romania SRL
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="account_asset_view_form" model="ir.ui.view">
+        <field name="model">account.asset</field>
+        <field
+            name="inherit_id"
+            ref="account_asset_management.account_asset_view_form"
+        />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_nondeductible_lines"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-balance-scale"
+                    invisible="not nondeductible_move_count"
+                >
+                    <field
+                        name="nondeductible_move_count"
+                        widget="statinfo"
+                        string="Non Deductible"
+                    />
+                </button>
+            </div>
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="not nondeductible_warning"
+                >
+                    <field name="nondeductible_warning" />
+                </div>
+            </xpath>
+            <xpath
+                expr="//field[@name='depreciation_line_ids']/list/field[@name='amount']"
+                position="after"
+            >
+                <field name="nondeductible_currency_id" column_invisible="1" />
+                <field name="nondeductible_amount" optional="show" />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Deductibility" name="nondeductible">
+                    <p class="text-muted">
+                        The depreciation is booked in full; the part above the monthly cap or not used for the business is a non deductible expense for the profit tax. A change applies to the depreciation lines not posted yet.
+                    </p>
+                    <group>
+                        <field
+                            name="nondeductible_situation_id"
+                            options="{'no_create': True}"
+                        />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_asset_profile_view_form" model="ir.ui.view">
+        <field name="model">account.asset.profile</field>
+        <field
+            name="inherit_id"
+            ref="account_asset_management.account_asset_profile_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="open_asset" position="after">
+                <field
+                    name="nondeductible_situation_id"
+                    options="{'no_create': True}"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
