@@ -9,7 +9,7 @@ from datetime import date, datetime
 
 from odoo import Command, fields
 from odoo.exceptions import UserError
-from odoo.tests import Form, tagged
+from odoo.tests import Form, new_test_user, tagged
 from odoo.tools import mute_logger
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -137,6 +137,11 @@ class TestAssetManagement(AccountTestInvoicingCommon):
                 ),
                 # "account_analytic_id": cls.analytic_account.id,
             }
+        )
+        cls.accountant = new_test_user(
+            cls.env,
+            login="asset_accountant",
+            groups="account.group_account_manager,account.group_account_user",
         )
 
     def test_invoice_line_without_product(self):
@@ -1060,3 +1065,120 @@ class TestAssetManagement(AccountTestInvoicingCommon):
             }
         )
         self.assertEqual(asset.salvage_value, 5)
+
+    def _create_non_depreciable_profile(self):
+        profile_form = Form(self.asset_profile_model.with_user(self.accountant))
+        profile_form.name = "Land"
+        profile_form.method = "none"
+        profile_form.account_asset_id = self.company_data["default_account_assets"]
+        profile_form.journal_id = self.company_data["default_journal_misc"]
+        profile_form.account_residual_value_id = self.company_data[
+            "default_account_expense"
+        ]
+        return profile_form.save()
+
+    def _create_non_depreciable_asset(self):
+        asset = self.asset_model.with_user(self.accountant).create(
+            {
+                "name": "test land",
+                "profile_id": self._create_non_depreciable_profile().id,
+                "purchase_value": 1000,
+                "date_start": "2019-01-01",
+            }
+        )
+        asset.compute_depreciation_board()
+        asset.validate()
+        return asset
+
+    def _non_depreciable_removal_form(self, asset):
+        action = asset.remove()
+        wizard_form = Form(
+            self.remove_model.with_user(self.accountant).with_context(
+                **action["context"]
+            )
+        )
+        wizard_form.date_remove = "2020-06-30"
+        return wizard_form
+
+    def test_22_non_depreciable_profile_prefills_accounts(self):
+        profile = self._create_non_depreciable_profile()
+        self.assertEqual(profile.account_depreciation_id, profile.account_asset_id)
+        self.assertEqual(
+            profile.account_expense_depreciation_id, profile.account_asset_id
+        )
+
+    def test_23_non_depreciable_asset(self):
+        asset = self._create_non_depreciable_asset()
+        self.assertEqual(asset.method, "none")
+        self.assertEqual(asset.state, "open")
+        self.assertFalse(
+            asset.depreciation_line_ids.filtered(lambda x: x.type == "depreciate")
+        )
+        self.assertEqual(asset.value_residual, 1000)
+        asset.method_number = 10
+        asset.compute_depreciation_board()
+        self.assertFalse(
+            asset.depreciation_line_ids.filtered(lambda x: x.type == "depreciate")
+        )
+        self.assertEqual(asset.value_residual, 1000)
+
+    def test_24_non_depreciable_asset_scrap(self):
+        asset = self._create_non_depreciable_asset()
+        wizard_form = self._non_depreciable_removal_form(asset)
+        wizard_form.posting_regime = "residual_value"
+        wizard_form.account_residual_value_id = self.company_data[
+            "default_account_expense"
+        ]
+        wizard_form.save().remove()
+        self.assertEqual(asset.state, "removed")
+        move = asset.depreciation_line_ids.filtered(
+            lambda x: x.type == "remove"
+        ).move_id
+        self.assertRecordValues(
+            move.line_ids.sorted("debit"),
+            [
+                {
+                    "account_id": asset.profile_id.account_asset_id.id,
+                    "debit": 0.0,
+                    "credit": 1000.0,
+                },
+                {
+                    "account_id": self.company_data["default_account_expense"].id,
+                    "debit": 1000.0,
+                    "credit": 0.0,
+                },
+            ],
+        )
+
+    def test_25_non_depreciable_asset_sale(self):
+        asset = self._create_non_depreciable_asset()
+        wizard_form = self._non_depreciable_removal_form(asset)
+        wizard_form.posting_regime = "gain_loss_on_sale"
+        wizard_form.sale_value = 1200
+        wizard_form.account_sale_id = self.company_data["default_account_receivable"]
+        wizard_form.account_plus_value_id = self.company_data["default_account_revenue"]
+        wizard_form.account_min_value_id = self.company_data["default_account_expense"]
+        wizard_form.save().remove()
+        move = asset.depreciation_line_ids.filtered(
+            lambda x: x.type == "remove"
+        ).move_id
+        self.assertRecordValues(
+            move.line_ids.sorted(lambda x: (x.debit, x.credit)),
+            [
+                {
+                    "account_id": self.company_data["default_account_revenue"].id,
+                    "debit": 0.0,
+                    "credit": 200.0,
+                },
+                {
+                    "account_id": asset.profile_id.account_asset_id.id,
+                    "debit": 0.0,
+                    "credit": 1000.0,
+                },
+                {
+                    "account_id": self.company_data["default_account_receivable"].id,
+                    "debit": 1200.0,
+                    "credit": 0.0,
+                },
+            ],
+        )

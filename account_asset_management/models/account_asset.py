@@ -151,7 +151,8 @@ class AccountAsset(models.Model):
         "Degressive becomes linear when the annual linear "
         "depreciation exceeds the annual degressive depreciation.\n"
         "   * Degressive-Limit: Degressive up to Salvage Value. "
-        "The Depreciation Base is equal to the asset value.",
+        "The Depreciation Base is equal to the asset value.\n"
+        "  * Non-depreciable: No depreciation lines.",
     )
     method_number = fields.Integer(
         string="Number of Years",
@@ -877,6 +878,8 @@ class AccountAsset(models.Model):
         Localization: override this method to change the degressive-linear
         calculation logic according to local legislation.
         """
+        if self.method == "none":
+            return 0.0
         if self.method_time != "year":
             raise UserError(
                 self.env._(
@@ -1134,6 +1137,8 @@ class AccountAsset(models.Model):
 
     def _compute_depreciation_table(self):
         table = []
+        if self.method == "none":
+            return table
         if (
             self.method_time in ["year", "number"]
             and not self.method_number
