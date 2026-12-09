@@ -100,7 +100,8 @@ class AccountAssetProfile(models.Model):
         "Degressive becomes linear when the annual linear "
         "depreciation exceeds the annual degressive depreciation.\n"
         "   * Degressive-Limit: Degressive up to Salvage Value. "
-        "The Depreciation Base is equal to the asset value.",
+        "The Depreciation Base is equal to the asset value.\n"
+        "  * Non-depreciable: No depreciation lines.",
         default="linear",
     )
     method_number = fields.Integer(
@@ -186,6 +187,7 @@ class AccountAssetProfile(models.Model):
             ("degressive", self.env._("Degressive")),
             ("degr-linear", self.env._("Degressive-Linear")),
             ("degr-limit", self.env._("Degressive  up to Salvage Value")),
+            ("none", self.env._("Non-depreciable")),
         ]
 
     @api.model
@@ -211,6 +213,15 @@ class AccountAssetProfile(models.Model):
                     "Degressive-Linear is only supported for Time Method = Year."
                 )
             )
+
+    @api.onchange("method", "account_asset_id")
+    def _onchange_method_non_depreciable(self):
+        if self.method != "none":
+            return
+        if not self.account_depreciation_id:
+            self.account_depreciation_id = self.account_asset_id
+        if not self.account_expense_depreciation_id:
+            self.account_expense_depreciation_id = self.account_asset_id
 
     @api.depends("method_time")
     def _compute_prorrata(self):

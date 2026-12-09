@@ -56,12 +56,12 @@
                             <field name="account_residual_value_id" />
                             <field name="allow_reversal" />
                         </group>
-                        <group string="Depreciation Dates">
+                        <group string="Depreciation Dates" invisible="method == 'none'">
                             <field name="method_time" />
                             <field
                                 name="method_number"
                                 invisible="method_time not in ['number', 'year']"
-                                required="method_time in ['number', 'year']"
+                                required="method_time in ['number', 'year'] and method != 'none'"
                             />
                             <field name="method_period" />
                             <field name="days_calc" />
@@ -71,10 +71,14 @@
                             <field name="method" />
                             <field
                                 name="method_progress_factor"
-                                invisible="method in ['linear', 'linear-limit']"
+                                invisible="method in ['linear', 'linear-limit', 'none']"
                                 required="method in ['degressive', 'degr-linear', 'degr-limit']"
                             />
-                            <field name="prorata" readonly="method_time != 'year'" />
+                            <field
+                                name="prorata"
+                                invisible="method == 'none'"
+                                readonly="method_time != 'year'"
+                            />
                             <field name="open_asset" />
                         </group>
                         <group
