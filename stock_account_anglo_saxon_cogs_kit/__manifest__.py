@@ -3,8 +3,8 @@
 {
     "name": "Stock Account Anglo Saxon COGS Kit",
     "category": "Accounting",
-    "version": "16.0.2.0.0",
-    "depends": ["sale_mrp", "purchase_mrp"],
+    "version": "20.0.1.0.0",
+    "depends": ["sale_mrp", "purchase_mrp", "mrp_account"],
     "data": [],
     "author": "ForgeFlow, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/account-financial-tools",
