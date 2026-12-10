@@ -751,3 +751,90 @@ class TestComputeSpreadBoard(common.TransactionCase):
             sp.credit_account_id = self.expense_account
         sp.save()
         self.assertEqual(self.spread3.invoice_type, "in_invoice")
+
+    @mute_logger("odoo.models", "odoo.sql_db", "odoo.models.unlink")
+    def test_21_recompute_after_posted_line_new_total(self):
+        self.spread2.write(
+            {
+                "period_number": 2,
+                "spread_date": datetime.date(2017, 11, 1),
+                "move_line_auto_post": True,
+            }
+        )
+        self.spread2.compute_spread_board()
+        self.spread2.line_ids[0].create_move()
+        self.assertEqual(self.spread2.line_ids[0].move_id.state, "posted")
+
+        self.spread2.estimated_amount = 1200.0
+        self.spread2.compute_spread_board()
+        spread_lines = self.spread2.line_ids.sorted("date")
+        self.assertEqual(len(spread_lines), 2)
+        self.assertEqual(500.0, spread_lines[0].amount)
+        self.assertEqual(700.0, spread_lines[1].amount)
+        self.assertEqual(datetime.date(2017, 11, 30), spread_lines[0].date)
+        self.assertEqual(datetime.date(2017, 12, 31), spread_lines[1].date)
+
+    @mute_logger("odoo.models", "odoo.sql_db", "odoo.models.unlink")
+    def test_22_recompute_after_posted_lines_calc_by_days(self):
+        self.spread3.write(
+            {
+                "period_number": 3,
+                "spread_date": datetime.date(2017, 10, 1),
+                "estimated_amount": 10000.0,
+                "move_line_auto_post": True,
+            }
+        )
+        self.spread3.compute_spread_board()
+        self.spread3.line_ids[0].create_move()
+        self.spread3.line_ids[1].create_move()
+        posted_amount = sum(self.spread3.line_ids[:2].mapped("amount"))
+
+        self.spread3.estimated_amount = 12000.0
+        self.spread3.compute_spread_board()
+        spread_lines = self.spread3.line_ids.sorted("date")
+        self.assertEqual(len(spread_lines), 3)
+        self.assertEqual(datetime.date(2017, 12, 31), spread_lines[2].date)
+        self.assertAlmostEqual(12000.0 - posted_amount, spread_lines[2].amount)
+
+    @mute_logger("odoo.models", "odoo.sql_db", "odoo.models.unlink")
+    def test_23_recompute_after_posted_line_rounding(self):
+        self.spread2.write(
+            {
+                "period_number": 3,
+                "spread_date": datetime.date(2017, 10, 1),
+                "move_line_auto_post": True,
+            }
+        )
+        self.spread2.compute_spread_board()
+        spread_lines = self.spread2.line_ids
+        self.assertEqual(len(spread_lines), 3)
+        self.assertEqual(333.34, spread_lines[2].amount)
+
+        spread_lines[0].create_move()
+        self.spread2.compute_spread_board()
+        spread_lines = self.spread2.line_ids.sorted("date")
+        self.assertEqual(len(spread_lines), 3)
+        self.assertEqual(333.33, spread_lines[0].amount)
+        self.assertEqual(333.33, spread_lines[1].amount)
+        self.assertEqual(333.34, spread_lines[2].amount)
+        self.assertEqual(datetime.date(2017, 12, 31), spread_lines[2].date)
+
+    @mute_logger("odoo.models", "odoo.sql_db", "odoo.models.unlink")
+    def test_24_recompute_all_lines_posted_new_total(self):
+        self.spread2.write(
+            {
+                "period_number": 2,
+                "spread_date": datetime.date(2017, 11, 1),
+                "move_line_auto_post": True,
+            }
+        )
+        self.spread2.compute_spread_board()
+        self.spread2.line_ids.create_and_reconcile_moves()
+
+        self.spread2.estimated_amount = 1200.0
+        self.spread2.compute_spread_board()
+        spread_lines = self.spread2.line_ids.sorted("date")
+        self.assertEqual(len(spread_lines), 3)
+        self.assertEqual(200.0, spread_lines[2].amount)
+        self.assertEqual(datetime.date(2018, 1, 31), spread_lines[2].date)
+        self.assertEqual(self.spread2.unspread_amount, 200.0)
