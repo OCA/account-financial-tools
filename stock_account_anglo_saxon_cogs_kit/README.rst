@@ -1,3 +1,7 @@
+.. image:: https://odoo-community.org/readme-banner-image
+   :target: https://odoo-community.org/get-involved?utm_source=readme
+   :alt: Odoo Community Association
+
 ==================================
 Stock Account Anglo Saxon COGS Kit
 ==================================
@@ -13,34 +17,37 @@ Stock Account Anglo Saxon COGS Kit
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Faccount--financial--tools-lightgray.png?logo=github
-    :target: https://github.com/OCA/account-financial-tools/tree/16.0/stock_account_anglo_saxon_cogs_kit
+    :target: https://github.com/OCA/account-financial-tools/tree/20.0/stock_account_anglo_saxon_cogs_kit
     :alt: OCA/account-financial-tools
 .. |badge4| image:: https://img.shields.io/badge/weblate-Translate%20me-F47D42.png
-    :target: https://translation.odoo-community.org/projects/account-financial-tools-16-0/account-financial-tools-16-0-stock_account_anglo_saxon_cogs_kit
+    :target: https://translation.odoo-community.org/projects/account-financial-tools-20-0/account-financial-tools-20-0-stock_account_anglo_saxon_cogs_kit
     :alt: Translate me on Weblate
 .. |badge5| image:: https://img.shields.io/badge/runboat-Try%20me-875A7B.png
-    :target: https://runboat.odoo-community.org/builds?repo=OCA/account-financial-tools&target_branch=16.0
+    :target: https://runboat.odoo-community.org/builds?repo=OCA/account-financial-tools&target_branch=20.0
     :alt: Try me on Runboat
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-The Odoo Official documentation recommends to use consumable for kit products and only to be
-storable in case Anglosaxon accounting:
+The Odoo Official documentation recommends to use consumable for kit
+products and only to be storable in case Anglosaxon accounting:
 
 https://www.odoo.com/documentation/16.0/applications/inventory_and_mrp/manufacturing/management/kit_shipping.html
 
-"Although kits should almost always be set to Consumable,
-companies using Anglo-Saxon accounting might need to create kits as a Storable Product. This is 
-because when processing invoices for kits, the Cost of Goods Sold (COGS) will be posted in accounting journals."
+"Although kits should almost always be set to Consumable, companies
+using Anglo-Saxon accounting might need to create kits as a Storable
+Product. This is because when processing invoices for kits, the Cost of
+Goods Sold (COGS) will be posted in accounting journals."
 
-However, that forces companies to track quantities for kits, and that is not always desirable. 
+However, that forces companies to track quantities for kits, and that is
+not always desirable.
 
-With this module companies using Anglo-Saxon accounting don't need to set the kit products to be
-storable if they don't want to track quantities for the kit.
+With this module companies using Anglo-Saxon accounting don't need to
+set the kit products to be storable if they don't want to track
+quantities for the kit.
 
 **Table of contents**
 
@@ -53,7 +60,7 @@ Bug Tracker
 Bugs are tracked on `GitHub Issues <https://github.com/OCA/account-financial-tools/issues>`_.
 In case of trouble, please check there if your issue has already been reported.
 If you spotted it first, help us to smash it by providing a detailed and welcomed
-`feedback <https://github.com/OCA/account-financial-tools/issues/new?body=module:%20stock_account_anglo_saxon_cogs_kit%0Aversion:%2016.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
+`feedback <https://github.com/OCA/account-financial-tools/issues/new?body=module:%20stock_account_anglo_saxon_cogs_kit%0Aversion:%2020.0%0A%0A**Steps%20to%20reproduce**%0A-%20...%0A%0A**Current%20behavior**%0A%0A**Expected%20behavior**>`_.
 
 Do not contact contributors directly about support or help with technical issues.
 
@@ -61,19 +68,20 @@ Credits
 =======
 
 Authors
-~~~~~~~
+-------
 
 * ForgeFlow
 
 Contributors
-~~~~~~~~~~~~
+------------
 
-* ForgeFlow, S.L. (https://www.forgeflow.com)
-  * Marina Alapont <marina.alapont@forgeflow.com>
-  * Aaron Henriquez <aaron.henriquez@forgeflow.com>
+- ForgeFlow, S.L. (https://www.forgeflow.com)
+
+  - Marina Alapont <marina.alapont@forgeflow.com>
+  - Aaron Henriquez <aaron.henriquez@forgeflow.com>
 
 Maintainers
-~~~~~~~~~~~
+-----------
 
 This module is maintained by the OCA.
 
@@ -96,6 +104,6 @@ Current `maintainers <https://odoo-community.org/page/maintainer-role>`__:
 
 |maintainer-MarinaAForgeFlow| |maintainer-AaronHForgeFlow| 
 
-This module is part of the `OCA/account-financial-tools <https://github.com/OCA/account-financial-tools/tree/16.0/stock_account_anglo_saxon_cogs_kit>`_ project on GitHub.
+This module is part of the `OCA/account-financial-tools <https://github.com/OCA/account-financial-tools/tree/20.0/stock_account_anglo_saxon_cogs_kit>`_ project on GitHub.
 
 You are welcome to contribute. To learn how please visit https://odoo-community.org/page/Contribute.

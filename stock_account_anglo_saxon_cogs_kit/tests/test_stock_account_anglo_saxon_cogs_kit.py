@@ -9,7 +9,7 @@ from odoo.tests import Form, common
 class TestStockAccountAngloSaxonCogsKit(common.TransactionCase):
     @classmethod
     def setUpClass(cls):
-        super(TestStockAccountAngloSaxonCogsKit, cls).setUpClass()
+        super().setUpClass()
         # Useful models
         cls.StockMove = cls.env["stock.move"]
         cls.UoM = cls.env["uom.uom"]
@@ -219,15 +219,19 @@ class TestStockAccountAngloSaxonCogsKit(common.TransactionCase):
         # created and not the component
         self.assertNotEqual(
             aml.filtered(
-                lambda ml: ml.product_id == self.finished_product
-                and ml.account_id == self.account_expense
+                lambda ml: (
+                    ml.product_id == self.finished_product
+                    and ml.account_id == self.account_expense
+                )
             ),
             self.env["account.move.line"],
         )
         self.assertEqual(
             aml.filtered(
-                lambda ml: ml.product_id == self.component1
-                and ml.account_id == self.account_expense
+                lambda ml: (
+                    ml.product_id == self.component1
+                    and ml.account_id == self.account_expense
+                )
             ),
             self.env["account.move.line"],
         )
