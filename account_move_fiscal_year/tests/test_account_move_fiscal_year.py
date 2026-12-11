@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo.fields import Date
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
 
 
 class TestAccountMoveFiscalYear(TransactionCase):
@@ -165,3 +165,39 @@ class TestAccountMoveFiscalYear(TransactionCase):
                 ]
             )
         )
+
+    def test_03_date_range_fy_id_hidden_without_fiscal_year_access(self):
+        billing_user = new_test_user(
+            self.env, login="billing_user", groups="account.group_account_invoice"
+        )
+        accountant = new_test_user(
+            self.env, login="accountant", groups="account.group_account_user"
+        )
+        billing_manager = new_test_user(
+            self.env, login="billing_manager", groups="account.group_account_manager"
+        )
+        views = {
+            "account.move": [
+                (self.env.ref("account.view_invoice_tree").id, "list"),
+                (self.env.ref("account.view_move_form").id, "form"),
+                (self.env.ref("account.view_account_move_filter").id, "search"),
+            ],
+            "account.move.line": [
+                (self.env.ref("account.view_move_line_tree").id, "list"),
+                (self.env.ref("account.view_move_line_form").id, "form"),
+                (self.env.ref("account.view_account_move_line_filter").id, "search"),
+            ],
+        }
+        for model, model_views in views.items():
+            for user, visible in (
+                (billing_user, False),
+                (accountant, True),
+                (billing_manager, True),
+            ):
+                result = self.env[model].with_user(user).get_views(model_views)
+                for view_type, view in result["views"].items():
+                    self.assertEqual(
+                        'name="date_range_fy_id"' in view["arch"],
+                        visible,
+                        msg=f"{model} {view_type} view for {user.login}",
+                    )
