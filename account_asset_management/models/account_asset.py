@@ -14,6 +14,8 @@ from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG
+
 _logger = logging.getLogger(__name__)
 
 
@@ -459,7 +461,7 @@ class AccountAsset(models.Model):
             if self.env.context.get("create_asset_from_move_line"):
                 asset_line.move_id = self.env.context["move_id"]
 
-    def unlink(self):
+    def _check_unlink(self):
         for asset in self:
             if asset.state != "draft":
                 raise UserError(
@@ -474,6 +476,10 @@ class AccountAsset(models.Model):
                         "posted depreciation lines."
                     )
                 )
+
+    def unlink(self):
+        if not self.env.context.get(MODULE_UNINSTALL_FLAG):
+            self._check_unlink()
         # update accounting entries linked to lines of type 'create'
         amls = self.with_context(allow_asset_removal=True).mapped(
             "account_move_line_ids"
