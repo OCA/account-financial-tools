@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 NextERP Romania SRL
+     License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl.html). -->
+<odoo>
+    <record id="view_move_form" model="ir.ui.view">
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="not nondeductible_warning"
+                >
+                    <field name="nondeductible_warning" />
+                </div>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button
+                    name="action_view_nondeductible_lines"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-balance-scale"
+                    invisible="not nondeductible_move_count"
+                >
+                    <field
+                        name="nondeductible_move_count"
+                        widget="statinfo"
+                        string="Non Deductible"
+                    />
+                </button>
+            </div>
+            <xpath
+                expr="//field[@name='invoice_line_ids']//field[@name='price_subtotal']"
+                position="before"
+            >
+                <field
+                    name="nondeductible_situation_id"
+                    column_invisible="parent.move_type not in ('in_invoice', 'in_refund', 'in_receipt')"
+                    string="Non Deductible"
+                    optional="show"
+                    options="{'no_create': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
