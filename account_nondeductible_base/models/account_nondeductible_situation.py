@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools import float_compare
+from odoo.tools import float_compare, float_is_zero
 
 PERIOD_MONTHS = {"month": 1, "quarter": 3, "year": 12}
 EXPENSE_TYPES = ("expense", "expense_depreciation", "expense_direct_cost")
@@ -28,6 +28,17 @@ class AccountNondeductibleSituation(models.Model):
 
     It also gives the non deductible share of the expense for the profit tax
     and a monthly cap of the deductible amount (e.g. car depreciation).
+
+    Three independent settings:
+
+    * VAT (``vat_treatment``): deductible, non deductible, or collected
+      through a self-invoice;
+    * expense (``expense_treatment``, ``vat_expense_treatment``): what is not
+      deductible for the profit tax, the expense and the non deductible VAT
+      booked as an expense separately;
+    * booking (``booking_mode``, ``move_expense_account``): an entry or only
+      the profit tax report, and whether the expense is moved to its non
+      deductible account.
     """
 
     _name = "account.nondeductible.situation"
@@ -58,22 +69,38 @@ class AccountNondeductibleSituation(models.Model):
         help="Journal of the non deductible adjustment entries. Empty: no "
         "adjustment entry.",
     )
+    # VAT: how the VAT of the document is treated.
+    vat_treatment = fields.Selection(
+        [
+            ("deductible", "Deductible"),
+            ("nondeductible", "Non Deductible"),
+            ("self_invoice", "Collected Through A Self-Invoice"),
+        ],
+        string="VAT",
+        required=True,
+        default="nondeductible",
+        help="Deductible: the VAT is not changed.\n"
+        "Non Deductible: in the adjustment entry the regular taxes are swapped "
+        "for the non deductible taxes of the tax mapping, which give how much "
+        "of the VAT is not deducted (e.g. 50% for a car with mixed use).\n"
+        "Collected Through A Self-Invoice: goods or services given away free "
+        "of charge above the legal threshold; the VAT is collected through a "
+        "self-invoice issued to the company, with the sale taxes of the tax "
+        "mapping, and a closing entry books it as an expense.",
+    )
     adjust_vat = fields.Boolean(
         string="Adjust VAT",
-        default=True,
-        help="Swap the regular taxes for the non deductible taxes of the tax "
-        "mapping in the adjustment entry. The non deductible taxes give how "
-        "much of the VAT is not deducted, e.g. a tax leaving 50% of its VAT "
-        "non deductible for a car with mixed use.",
+        compute="_compute_vat_flags",
+        inverse="_inverse_vat_flags",
+        store=True,
+        help="Technical: the VAT is non deductible (see VAT).",
     )
     self_invoice = fields.Boolean(
         string="Issue A Self-Invoice",
-        help="Goods or services given away free of charge above the legal "
-        "threshold: instead of the adjustment entry, the VAT is collected "
-        "through a self-invoice issued to the company, with the sale taxes of "
-        "the tax mapping (regular purchase tax to collected VAT). A closing "
-        "entry reverses the self-invoice and books the VAT collected as a "
-        "non deductible expense (expense account of the fiscal position).",
+        compute="_compute_vat_flags",
+        inverse="_inverse_vat_flags",
+        store=True,
+        help="Technical: the VAT is collected through a self-invoice (see VAT).",
     )
     self_invoice_journal_id = fields.Many2one(
         "account.journal",
@@ -89,18 +116,73 @@ class AccountNondeductibleSituation(models.Model):
         "closing entry, e.g. other operating income. Empty: the income "
         "account of the product, or of the journal.",
     )
+    # Expense: how the expense is treated for the profit tax.
+    expense_treatment = fields.Selection(
+        [
+            ("deductible", "Deductible"),
+            ("limited", "Non Deductible Or Limited"),
+        ],
+        string="Expense",
+        compute="_compute_expense_treatment",
+        store=True,
+        readonly=False,
+        precompute=True,
+        help="Deductible: the expense is deductible for the profit tax, "
+        "whatever happens to the VAT.\n"
+        "Non Deductible Or Limited: a percent of the expense is not "
+        "deductible, and/or the deductible part is capped per month.",
+    )
     expense_nondeductible_percent = fields.Float(
         string="Non Deductible Expense (%)",
         default=100.0,
         digits=(16, 2),
-        help="Share of the expense, the non deductible VAT included, that is "
-        "not deductible for the profit tax.",
+        help="Share of the expense that is not deductible for the profit tax.",
     )
     monthly_cap = fields.Monetary(
         string="Deductible Monthly Cap",
         currency_field="currency_id",
         help="Deductible amount per month at most, e.g. the depreciation of "
         "a passenger car. Empty: no cap.",
+    )
+    vat_expense_treatment = fields.Selection(
+        [
+            ("expense", "Like The Expense"),
+            ("deductible", "Deductible"),
+            ("nondeductible", "Non Deductible"),
+        ],
+        string="Non Deductible VAT For Profit Tax",
+        required=True,
+        default="expense",
+        help="The non deductible VAT (or the VAT collected through a "
+        "self-invoice) becomes an expense. For the profit tax it is:\n"
+        "Like The Expense: deductible for the deductible share of the "
+        "expense, non deductible for the rest.\n"
+        "Deductible: always deductible, e.g. VAT not deductible for an "
+        "expense that is deductible.\n"
+        "Non Deductible: never deductible.",
+    )
+    # Booking: what is booked in the accounting.
+    booking_mode = fields.Selection(
+        [
+            ("report", "Profit Tax Only"),
+            ("entry", "Accounting Entry"),
+        ],
+        string="Booking",
+        compute="_compute_booking_mode",
+        store=True,
+        readonly=False,
+        precompute=True,
+        help="Profit Tax Only: nothing is booked; the non deductible expense "
+        "is only reported for the profit tax.\n"
+        "Accounting Entry: the non deductible VAT and expense are booked in "
+        "an adjustment entry (or a self-invoice and its closing entry).",
+    )
+    move_expense_account = fields.Boolean(
+        string="Move The Non Deductible Expense",
+        default=True,
+        help="Move the non deductible share of the expense to its non "
+        "deductible account (account mapping of the fiscal position), "
+        "e.g. 6231 to 6231.ND.",
     )
     note = fields.Text()
 
@@ -116,9 +198,86 @@ class AccountNondeductibleSituation(models.Model):
                     self.env._("A percent must be between 0 and 100.")
                 )
 
-    @api.constrains("self_invoice", "self_invoice_journal_id", "journal_id")
+    @api.depends("vat_treatment")
+    def _compute_vat_flags(self):
+        for situation in self:
+            situation.adjust_vat = situation.vat_treatment == "nondeductible"
+            situation.self_invoice = situation.vat_treatment == "self_invoice"
+
+    def _inverse_vat_flags(self):
+        """Compatibility: the flags written (e.g. by a setup) give the
+        treatment of the VAT."""
+        for situation in self:
+            if situation.self_invoice:
+                situation.vat_treatment = "self_invoice"
+            elif situation.adjust_vat:
+                situation.vat_treatment = "nondeductible"
+            else:
+                situation.vat_treatment = "deductible"
+
+    @api.depends("expense_nondeductible_percent", "monthly_cap")
+    def _compute_expense_treatment(self):
+        for situation in self:
+            if float_is_zero(situation.monthly_cap, precision_digits=2) and (
+                float_compare(
+                    situation.expense_nondeductible_percent, 0, precision_digits=2
+                )
+                <= 0
+            ):
+                situation.expense_treatment = "deductible"
+            else:
+                situation.expense_treatment = "limited"
+
+    @api.depends("journal_id")
+    def _compute_booking_mode(self):
+        for situation in self:
+            situation.booking_mode = "entry" if situation.journal_id else "report"
+
+    @api.onchange("vat_treatment")
+    def _onchange_vat_treatment(self):
+        if self.vat_treatment == "self_invoice":
+            self.booking_mode = "entry"
+
+    def _get_expense_percent(self):
+        """Non deductible percent of the expense for the profit tax."""
+        self.ensure_one()
+        if self.expense_treatment == "deductible":
+            return 0.0
+        return self.expense_nondeductible_percent
+
+    def _get_vat_expense_percent(self):
+        """Non deductible percent, for the profit tax, of the non deductible
+        VAT booked as an expense."""
+        self.ensure_one()
+        if self.vat_expense_treatment == "deductible":
+            return 0.0
+        if self.vat_expense_treatment == "nondeductible":
+            return 100.0
+        return self._get_expense_percent()
+
+    def _has_entry(self):
+        """Whether the situation books an entry."""
+        self.ensure_one()
+        return self.booking_mode == "entry" and bool(self.journal_id)
+
+    @api.constrains("booking_mode", "vat_treatment")
+    def _check_booking_mode(self):
+        for situation in self:
+            if (
+                situation.vat_treatment == "self_invoice"
+                and situation.booking_mode != "entry"
+            ):
+                raise ValidationError(
+                    self.env._(
+                        "The situation %(situation)s collects the VAT through a "
+                        "self-invoice: its booking must be an accounting entry.",
+                        situation=situation.display_name,
+                    )
+                )
+
+    @api.constrains("vat_treatment", "self_invoice_journal_id", "journal_id")
     def _check_self_invoice(self):
-        for situation in self.filtered("self_invoice"):
+        for situation in self.filtered(lambda s: s.vat_treatment == "self_invoice"):
             if not (situation.self_invoice_journal_id and situation.journal_id):
                 raise ValidationError(
                     self.env._(
@@ -164,17 +323,26 @@ class AccountNondeductibleSituation(models.Model):
         """Taxes without a non deductible tax in the fiscal position."""
         self.ensure_one()
         position = self.fiscal_position_id
-        if not (self.adjust_vat or self.self_invoice):
+        if self.vat_treatment == "deductible":
             return self.env["account.tax"]
         tax_map = position.tax_map or {}
         return taxes.filtered(
             lambda t: t.amount_type != "fixed" and t.id not in tax_map
         )
 
+    def _map_expense_account(self, account):
+        """Non deductible account of the expense ``account`` (account mapping
+        of the fiscal position), or ``account`` when the situation does not
+        move the expense."""
+        self.ensure_one()
+        if not self.move_expense_account:
+            return account
+        return self.fiscal_position_id.map_account(account)
+
     def get_unmapped_accounts(self, accounts):
         self.ensure_one()
         lines = self.fiscal_position_id.account_ids
-        if not lines:
+        if not lines or not self.move_expense_account:
             return self.env["account.account"]
         return accounts - lines.account_src_id - lines.account_dest_id
 
@@ -188,7 +356,7 @@ class AccountNondeductibleSituation(models.Model):
     def get_capped_amount(self, amount, months=1):
         """``amount`` limited to the monthly cap over ``months``."""
         self.ensure_one()
-        if not self.monthly_cap:
+        if not self.monthly_cap or self.expense_treatment == "deductible":
             return amount
         cap = self.monthly_cap * months
         return max(min(amount, cap), -cap)
@@ -197,8 +365,10 @@ class AccountNondeductibleSituation(models.Model):
         """Non deductible part of an expense ``amount`` over ``months``: the
         part above the cap, plus the non deductible percent of the rest."""
         self.ensure_one()
+        if self.expense_treatment == "deductible":
+            return 0.0
         capped = self.get_capped_amount(amount, months)
-        deductible = capped * (100.0 - self.expense_nondeductible_percent) / 100.0
+        deductible = capped * (100.0 - self._get_expense_percent()) / 100.0
         return self.currency_id.round(amount - deductible)
 
     # Reporting

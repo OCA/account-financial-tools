@@ -8,9 +8,19 @@
             <list>
                 <field name="sequence" widget="handle" />
                 <field name="name" />
-                <field name="adjust_vat" />
-                <field name="expense_nondeductible_percent" />
-                <field name="monthly_cap" optional="show" />
+                <field name="vat_treatment" />
+                <field name="expense_treatment" />
+                <field
+                    name="expense_nondeductible_percent"
+                    invisible="expense_treatment == 'deductible'"
+                />
+                <field
+                    name="monthly_cap"
+                    optional="show"
+                    invisible="expense_treatment == 'deductible'"
+                />
+                <field name="vat_expense_treatment" optional="hide" />
+                <field name="booking_mode" />
                 <field name="currency_id" column_invisible="1" />
                 <field
                     name="company_id"
@@ -39,25 +49,44 @@
                     </div>
                     <group>
                         <group string="VAT">
-                            <field name="adjust_vat" invisible="self_invoice" />
-                            <field name="self_invoice" />
+                            <field name="vat_treatment" widget="radio" />
                             <field
                                 name="self_invoice_journal_id"
-                                invisible="not self_invoice"
-                                required="self_invoice"
+                                invisible="vat_treatment != 'self_invoice'"
+                                required="vat_treatment == 'self_invoice'"
                             />
                             <field
                                 name="self_invoice_account_id"
-                                invisible="not self_invoice"
+                                invisible="vat_treatment != 'self_invoice'"
                             />
                         </group>
-                        <group string="Expense">
-                            <field name="expense_nondeductible_percent" />
-                            <field name="monthly_cap" />
+                        <group string="Expense (Profit Tax)">
+                            <field name="expense_treatment" widget="radio" />
+                            <field
+                                name="expense_nondeductible_percent"
+                                invisible="expense_treatment == 'deductible'"
+                            />
+                            <field
+                                name="monthly_cap"
+                                invisible="expense_treatment == 'deductible'"
+                            />
+                            <field
+                                name="vat_expense_treatment"
+                                invisible="vat_treatment == 'deductible'"
+                            />
                         </group>
                         <group string="Booking">
+                            <field name="booking_mode" widget="radio" />
+                            <field
+                                name="journal_id"
+                                invisible="booking_mode != 'entry'"
+                                required="booking_mode == 'entry'"
+                            />
+                            <field
+                                name="move_expense_account"
+                                invisible="booking_mode != 'entry'"
+                            />
                             <field name="fiscal_position_id" />
-                            <field name="journal_id" />
                         </group>
                         <group>
                             <field name="active" invisible="1" />

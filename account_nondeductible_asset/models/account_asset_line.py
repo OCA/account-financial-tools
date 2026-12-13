@@ -24,6 +24,7 @@ class AccountAssetLine(models.Model):
             "asset_id.method_period",
             "asset_id.nondeductible_situation_id.monthly_cap",
             "asset_id.nondeductible_situation_id.expense_nondeductible_percent",
+            "asset_id.nondeductible_situation_id.expense_treatment",
         ]
 
     def _nondeductible_compute_amount(self):

@@ -112,3 +112,85 @@ class TestSituation(AccountTestInvoicingCommon):
     def test_percent(self):
         with self.assertRaises(ValidationError):
             self.situation.expense_nondeductible_percent = 120
+
+    def test_vat_treatment_flags(self):
+        situation = self.situation
+        self.assertEqual(situation.vat_treatment, "nondeductible")
+        self.assertTrue(situation.adjust_vat)
+        situation.vat_treatment = "deductible"
+        self.assertFalse(situation.adjust_vat or situation.self_invoice)
+        # The former flags still set the treatment (compatibility).
+        situation.adjust_vat = True
+        self.assertEqual(situation.vat_treatment, "nondeductible")
+        situation.write(
+            {
+                "journal_id": self.company_data["default_journal_misc"].id,
+                "self_invoice_journal_id": self.company_data["default_journal_sale"].id,
+            }
+        )
+        situation.self_invoice = True
+        self.assertEqual(situation.vat_treatment, "self_invoice")
+
+    def test_vat_nondeductible_expense_deductible(self):
+        """VAT not deductible, expense deductible: the swap of the taxes is
+        booked, nothing is non deductible for the profit tax and the expense
+        stays on its account."""
+        self._map(self.nd_tax_100)
+        situation = self.situation
+        situation.write({"expense_treatment": "deductible", "monthly_cap": 1500})
+        self.assertEqual(situation.get_nondeductible_expense(3000), 0)
+        self.assertEqual(situation.get_capped_amount(3000), 3000)
+        self.assertEqual(situation._map_expense_account(self.expense), self.nd_expense)
+        vals = self.mixin._nondeductible_adjustment_vals(
+            situation, self.expense, 1000, self.tax, name="Test"
+        )
+        # Base reversed with the regular tax and booked again with the non
+        # deductible tax, nothing moved to the non deductible account.
+        self.assertFalse([v for v in vals if v["account_id"] == self.nd_expense.id])
+        self.assertEqual(len(vals), 2)
+        # The non deductible VAT, an expense, follows the expense.
+        self.assertEqual(situation._get_vat_expense_percent(), 0)
+        situation.vat_expense_treatment = "nondeductible"
+        self.assertEqual(situation._get_vat_expense_percent(), 100)
+
+    def test_vat_deductible_expense_nondeductible(self):
+        situation = self.situation
+        situation.write(
+            {"vat_treatment": "deductible", "expense_nondeductible_percent": 100}
+        )
+        self._map(self.nd_tax_100)
+        self.assertFalse(self.mixin._nondeductible_tax_split(situation, self.tax))
+        vals = self.mixin._nondeductible_adjustment_vals(
+            situation, self.expense, 1000, self.tax, name="Test"
+        )
+        self.assertEqual(
+            {(v["account_id"], v["balance"]) for v in vals},
+            {(self.nd_expense.id, 1000), (self.expense.id, -1000)},
+        )
+        # The expense is not moved: no line at all.
+        situation.move_expense_account = False
+        self.assertFalse(
+            self.mixin._nondeductible_adjustment_vals(
+                situation, self.expense, 1000, self.tax, name="Test"
+            )
+        )
+
+    def test_booking_mode(self):
+        situation = self.situation
+        self.assertEqual(situation.booking_mode, "report")
+        self.assertFalse(situation._has_entry())
+        journal = self.company_data["default_journal_misc"]
+        situation.journal_id = journal
+        self.assertEqual(situation.booking_mode, "entry")
+        self.assertTrue(situation._has_entry())
+        situation.booking_mode = "report"
+        self.assertFalse(situation._has_entry())
+        with self.assertRaises(ValidationError):
+            situation.vat_treatment = "self_invoice"
+
+    def test_expense_treatment_computed(self):
+        situation = self.env["account.nondeductible.situation"].create(
+            {"name": "VAT only", "expense_nondeductible_percent": 0}
+        )
+        self.assertEqual(situation.expense_treatment, "deductible")
+        self.assertEqual(self.situation.expense_treatment, "limited")

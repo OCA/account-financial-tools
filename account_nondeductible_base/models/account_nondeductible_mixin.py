@@ -127,8 +127,9 @@ class AccountNondeductibleMixin(models.AbstractModel):
         return ["nondeductible_situation_id"]
 
     def _nondeductible_compute_amount(self):
-        """The non deductible expense percent of the expense and of its non
-        deductible VAT."""
+        """The non deductible percent of the expense, plus the non deductible
+        percent of its non deductible VAT booked as an expense (each set
+        separately on the situation)."""
         self.ensure_one()
         situation = self.nondeductible_situation_id
         base = self._nondeductible_base()
@@ -136,7 +137,8 @@ class AccountNondeductibleMixin(models.AbstractModel):
             situation, base, self._nondeductible_get_taxes(), self.company_id
         )
         return self.company_id.currency_id.round(
-            (base + vat) * situation.expense_nondeductible_percent / 100
+            base * situation._get_expense_percent() / 100
+            + vat * situation._get_vat_expense_percent() / 100
         )
 
     def _nondeductible_move_line_vals(self):
@@ -233,7 +235,7 @@ class AccountNondeductibleMixin(models.AbstractModel):
         """Non deductible ``amount`` of an expense moved from ``account`` to
         its non deductible account (fiscal position of the situation); a
         negative amount (a return, a refund) the other way."""
-        dest = situation.fiscal_position_id.map_account(account)
+        dest = situation._map_expense_account(account)
         if not account or dest == account or not amount:
             return []
         return [
@@ -245,7 +247,7 @@ class AccountNondeductibleMixin(models.AbstractModel):
     def _nondeductible_tax_split(self, situation, taxes):
         """``[(regular tax, non deductible tax)]``: the taxes swapped in the
         adjustment entry, on the whole base."""
-        if not (situation.adjust_vat or situation.self_invoice):
+        if situation.vat_treatment == "deductible":
             return []
         result = []
         for tax in taxes.filtered(lambda t: t.amount_type != "fixed"):
@@ -272,12 +274,10 @@ class AccountNondeductibleMixin(models.AbstractModel):
         if not account or not base:
             return []
         currency = situation.currency_id
-        dest = situation.fiscal_position_id.map_account(account)
+        dest = situation._map_expense_account(account)
         expense = 0.0
         if dest != account:
-            expense = currency.round(
-                base * situation.expense_nondeductible_percent / 100
-            )
+            expense = currency.round(base * situation._get_expense_percent() / 100)
         vals = []
 
         def line(acc, balance, tax=None):
@@ -343,7 +343,7 @@ class AccountNondeductibleMixin(models.AbstractModel):
             )
         groups = defaultdict(lambda: self.browse())
         for record in records.filtered(
-            lambda r: r.nondeductible_situation_id.journal_id
+            lambda r: r.nondeductible_situation_id._has_entry()
             and not r.nondeductible_move_id
         ):
             situation = record.nondeductible_situation_id
@@ -401,7 +401,7 @@ class AccountNondeductibleMixin(models.AbstractModel):
         deductible account of the expense (fiscal position of the
         situation)."""
         self.ensure_one()
-        return self.nondeductible_situation_id.fiscal_position_id.map_account(
+        return self.nondeductible_situation_id._map_expense_account(
             self._nondeductible_expense_account()
         )
 
