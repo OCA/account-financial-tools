@@ -6,260 +6,308 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 16:16+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__warn_type__above
+#, fuzzy
 msgid "Above Maximum"
-msgstr ""
+msgstr "Por riba do máximo"
 
 #. module: account_dashboard_banner
 #: model:ir.model,name:account_dashboard_banner.model_account_dashboard_banner_cell
+#, fuzzy
 msgid "Accounting Dashboard Banner Cell"
-msgstr ""
+msgstr "Cela do banner do panel de control contable"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__fiscalyear_lock_date
+#, fuzzy
 msgid "All Users Lock Date"
-msgstr ""
+msgstr "Data de bloqueo para todos os usuarios"
 
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Balance of account(s) {account_codes} since %s."
-msgstr ""
+msgstr "Saldo das contas {account_codes} desde %s."
 
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Balance of account(s) {account_codes}."
-msgstr ""
+msgstr "Saldo das contas {account_codes}."
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__warn_type__inside
+#, fuzzy
 msgid "Between Minimum and Maximum"
-msgstr ""
+msgstr "Entre o mínimo e o máximo"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__cell_type
+#, fuzzy
 msgid "Cell Type"
-msgstr ""
+msgstr "Tipo de cela"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__custom_label
+#, fuzzy
 msgid "Custom Label"
-msgstr ""
+msgstr "Etiqueta personalizada"
 
 #. module: account_dashboard_banner
 #: model_terms:ir.ui.view,arch_db:account_dashboard_banner.account_dashboard_banner_cell_form
 #: model_terms:ir.ui.view,arch_db:account_dashboard_banner.account_dashboard_banner_cell_list
+#, fuzzy
 msgid "Custom Label (optional)"
-msgstr ""
+msgstr "Etiqueta personalizada (opcional)"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__custom_tooltip
+#, fuzzy
 msgid "Custom Tooltip"
-msgstr ""
+msgstr "Información personalizada"
 
 #. module: account_dashboard_banner
 #: model_terms:ir.ui.view,arch_db:account_dashboard_banner.account_dashboard_banner_cell_form
+#, fuzzy
 msgid "Custom Tooltip (optional)"
-msgstr ""
+msgstr "Información personalizada (opcional)"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__customer_debt
+#, fuzzy
 msgid "Customer Debt"
-msgstr ""
+msgstr "Cobros pendentes"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__customer_overdue
+#, fuzzy
 msgid "Customer Overdue"
-msgstr ""
+msgstr "Cobros vencidos"
 
 #. module: account_dashboard_banner
 #: model:ir.ui.menu,name:account_dashboard_banner.account_dashboard_config
+#, fuzzy
 msgid "Dashboard"
-msgstr ""
+msgstr "Taboleiro"
 
 #. module: account_dashboard_banner
 #: model:ir.actions.act_window,name:account_dashboard_banner.account_dashboard_banner_cell_action
 #: model:ir.ui.menu,name:account_dashboard_banner.account_dashboard_banner_cell_menu
+#, fuzzy
 msgid "Dashboard Banner Cells"
-msgstr ""
+msgstr "Celas do banner do panel"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__income_fiscalyear
+#, fuzzy
 msgid "Fiscal Year-to-date Income"
-msgstr ""
+msgstr "Ingresos acumulados no exercicio fiscal"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_dashboard_banner
 #: model:ir.actions.act_window,name:account_dashboard_banner.action_overdue_out_invoice
+#, fuzzy
 msgid "Invoices"
-msgstr ""
+msgstr "Facturas"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__period_lock_date
+#, fuzzy
 msgid "Journals Entries Lock Date"
-msgstr ""
+msgstr "Data de bloqueo de asentos contables"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__liquidity
+#, fuzzy
 msgid "Liquidity"
-msgstr ""
+msgstr "Liquidez"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__warn_max
+#, fuzzy
 msgid "Maximum"
-msgstr ""
+msgstr "Máximo"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__warn_min
+#, fuzzy
 msgid "Minimum"
-msgstr ""
+msgstr "Mínimo"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__income_month
+#, fuzzy
 msgid "Month-to-date Income"
-msgstr ""
+msgstr "Ingresos mensuais ata a data"
 
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "None"
-msgstr ""
+msgstr "Ningún"
 
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "On cell '%(cell_type)s' with warning enabled, the minimum (%(warn_min)s) "
 "must be under the maximum (%(warn_max)s)."
 msgstr ""
+"Na cela «%(cell_type)s» coa advertencia activada, o mínimo (%(warn_min)s) "
+"debe ser inferior ao máximo (%(warn_max)s)."
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__income_quarter
+#, fuzzy
 msgid "Quarter-to-date Income"
-msgstr ""
+msgstr "Ingresos do trimestre ata a data"
 
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Residual amount of account(s) {account_codes} with due date in the past."
 msgstr ""
+"Importe residual das contas {account_codes} coa data de vencemento no pasado."
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__supplier_debt
+#, fuzzy
 msgid "Supplier Debt"
-msgstr ""
+msgstr "Gastos acumulados no exercicio fiscal"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__tax_lock_date
+#, fuzzy
 msgid "Tax Return Lock Date"
-msgstr ""
+msgstr "Data de bloqueo da declaración de impostos"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__warn_type__under
+#, fuzzy
 msgid "Under Minimum"
-msgstr ""
+msgstr "Por baixo do mínimo"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__warn_type__outside
+#, fuzzy
 msgid "Under Minimum or Above Maximum"
-msgstr ""
+msgstr "Por baixo do mínimo ou por riba do máximo"
 
 #. module: account_dashboard_banner
 #: model_terms:ir.ui.view,arch_db:account_dashboard_banner.account_dashboard_banner_cell_form
+#, fuzzy
 msgid "Warn If"
-msgstr ""
+msgstr "Advertir se"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__warn_lock_date_days
+#, fuzzy
 msgid "Warn Lock Date Days"
-msgstr ""
+msgstr "Días da data de bloqueo da advertencia"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__warn_type
+#, fuzzy
 msgid "Warn Type"
-msgstr ""
+msgstr "Tipo de advertencia"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__warn_type_show
+#, fuzzy
 msgid "Warn Type Show"
-msgstr ""
+msgstr "Tipo de advertencia a mostrar"
 
 #. module: account_dashboard_banner
 #: model_terms:ir.ui.view,arch_db:account_dashboard_banner.account_dashboard_banner_cell_form
+#, fuzzy
 msgid "Warn if lock date is older than"
-msgstr ""
+msgstr "Advertir se a data de bloqueo é anterior a"
 
 #. module: account_dashboard_banner
 #: model:ir.model.constraint,message:account_dashboard_banner.constraint_account_dashboard_banner_cell_warn_lock_date_days_positive
+#, fuzzy
 msgid "Warn if lock date is older than N days must be positive or null."
 msgstr ""
+"Advertir se a data de bloqueo é anterior a N días debe ser positivo ou nulo."
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields,field_description:account_dashboard_banner.field_account_dashboard_banner_cell__warn
+#, fuzzy
 msgid "Warning"
-msgstr ""
+msgstr "Advertencia"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__income_year
+#, fuzzy
 msgid "Year-to-date Income"
-msgstr ""
+msgstr "Ingresos acumulados no que vai de ano"
 
 #. module: account_dashboard_banner
 #: model_terms:ir.ui.view,arch_db:account_dashboard_banner.account_dashboard_banner_cell_form
+#, fuzzy
 msgid "days"
-msgstr ""
+msgstr "días"
