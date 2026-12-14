@@ -25,28 +25,33 @@ msgstr ""
 "Project-Id-Version: account-financial-tools (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-03-10 23:23+0000\n"
-"PO-Revision-Date: 2017-04-25 10:39+0000\n"
-"Last-Translator: César Castro Cruz <ulmroan@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (http://www.transifex.com/oca/OCA-account-financial-"
 "tools-8-0/language/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid ""
 "\n"
 "Error while processing asset '{ref}': {exception}"
 msgstr ""
+"\n"
+"Erro mentres se procesa o activo '{ref}': {exception}"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__depreciation_count
+#, fuzzy
 msgid "# of Depreciation Lines"
-msgstr ""
+msgstr "Nº de liñas de amortización"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
@@ -57,8 +62,9 @@ msgstr ""
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_move_form
+#, fuzzy
 msgid "<span class=\"o_stat_text\"> Asset(s)</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\"> Activo(s)</span>"
 
 #. module: account_asset_management
 #. odoo-python
@@ -69,13 +75,15 @@ msgstr "Conta"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__carry_forward_missed_depreciations
+#, fuzzy
 msgid "Accumulate missed depreciations"
-msgstr ""
+msgstr "Acumular amortizacións pendentes"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__active
@@ -86,28 +94,33 @@ msgstr "Activo"
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Active Assets"
-msgstr ""
+msgstr "Activos en curso"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
@@ -116,53 +129,64 @@ msgstr "Engadir nota interna..."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_compute__date_end
+#, fuzzy
 msgid "All depreciation lines prior to this date will be automatically posted"
 msgstr ""
+"Todas as liñas de amortización anteriores a esta data publicaranse "
+"automaticamente"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__allow_reversal
+#, fuzzy
 msgid "Allow Reversal of journal entries"
-msgstr ""
+msgstr "Autorizar desfacer asentos contables"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__depreciated_value
+#, fuzzy
 msgid "Amount Already Depreciated"
-msgstr ""
+msgstr "Importe xa amortizado"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__depreciation_value
+#, fuzzy
 msgid "Amount of Depreciation Lines"
-msgstr ""
+msgstr "Número de liñas de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__analytic_distribution
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__analytic_distribution
+#, fuzzy
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribución analítica"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
+#, fuzzy
 msgid "Analytic Information"
-msgstr ""
+msgstr "Información analítica"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__analytic_precision
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__analytic_precision
+#, fuzzy
 msgid "Analytic Precision"
-msgstr ""
+msgstr "Precisión analítica"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_search
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
@@ -175,14 +199,16 @@ msgstr "Está seguro?"
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__asset_id
 #: model:ir.model.fields,field_description:account_asset_management.field_account_move_line__asset_id
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Asset"
-msgstr ""
+msgstr "Activo"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_remove.py:0
+#, fuzzy
 msgid "Asset '%s' Removal Journal Entry"
-msgstr ""
+msgstr "Asento de eliminación do activo '%s'"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_asset_id
@@ -192,8 +218,9 @@ msgstr "Conta do activo"
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_bank_statement_line__asset_count
 #: model:ir.model.fields,field_description:account_asset_management.field_account_move__asset_count
+#, fuzzy
 msgid "Asset Count"
-msgstr ""
+msgstr "Número de activos"
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_account_asset_group
@@ -216,13 +243,15 @@ msgstr "Categorías de activos"
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_asset_move_reverse__line_id
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Asset Line"
-msgstr ""
+msgstr "Liña de activo"
 
 #. module: account_asset_management
 #: model:ir.actions.server,name:account_asset_management.ir_cron_assets_generator_ir_actions_server
+#, fuzzy
 msgid "Asset Management: Generate assets"
-msgstr ""
+msgstr "Xestión de activos: xerar activos"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__name
@@ -248,39 +277,45 @@ msgstr "Categorías de activos"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_line__type__remove
+#, fuzzy
 msgid "Asset Removal"
-msgstr ""
+msgstr "Eliminación de activo"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__date_remove
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__date_remove
+#, fuzzy
 msgid "Asset Removal Date"
-msgstr ""
+msgstr "Data de eliminación do activo"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__account_sale_id
+#, fuzzy
 msgid "Asset Sale Account"
-msgstr ""
+msgstr "Conta de venda do activo"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__date_start
+#, fuzzy
 msgid "Asset Start Date"
-msgstr ""
+msgstr "Data de inicio do activo"
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_account_asset_line
+#, fuzzy
 msgid "Asset depreciation table line"
-msgstr ""
+msgstr "Liña da táboa de amortización do activo"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_move.py:0
+#, fuzzy
 msgid "Asset name must be set in the label of the line."
-msgstr ""
+msgstr "O nome do activo debe establecerse na etiqueta da liña."
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_account_asset_profile
@@ -291,21 +326,24 @@ msgstr "Valor do activo"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Asset removal."
-msgstr ""
+msgstr "Eliminación do activo."
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_account_asset_recompute_trigger
+#, fuzzy
 msgid "Asset table recompute triggers"
-msgstr ""
+msgstr "Lanzadores de recálculo da táboa do activo"
 
 #. module: account_asset_management
 #: model:ir.actions.act_window,name:account_asset_management.account_asset_action
 #: model:ir.ui.menu,name:account_asset_management.account_asset_menu
 #: model:ir.ui.menu,name:account_asset_management.menu_finance_assets
 #: model:ir.ui.menu,name:account_asset_management.menu_finance_config_assets
+#, fuzzy
 msgid "Assets"
-msgstr ""
+msgstr "Activos"
 
 #. module: account_asset_management
 #: model:ir.actions.act_window,name:account_asset_management.action_account_asset_report
@@ -313,49 +351,61 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_asset_management.action_account_asset_report_graph
 #: model_terms:ir.ui.view,arch_db:account_asset_management.action_account_asset_report_pivot
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Assets Analysis"
-msgstr ""
+msgstr "Análise de activos"
 
 #. module: account_asset_management
 #: model:ir.ui.menu,name:account_asset_management.menu_action_account_asset_report
+#, fuzzy
 msgid "Assets analysis"
-msgstr ""
+msgstr "Análise de activos"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Assets in draft state"
-msgstr ""
+msgstr "Activos en estado borrador"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Assets in running state"
-msgstr ""
+msgstr "Activos en estado en execución"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Assets to be corrected"
-msgstr ""
+msgstr "Activos para corrixir"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__asset_product_item
+#, fuzzy
 msgid ""
 "By default during the validation of an invoice, an asset is created by "
 "invoice line as long as an accounting entry is created by invoice line. With "
 "this setting, an accounting entry will be created by product item. So, there "
 "will be an asset by product item."
 msgstr ""
+"De forma predeterminada, durante a validación dunha factura créase un activo "
+"por liña de factura así como un apunte por liña de factura. Con esta "
+"configuración crearase un apunte contable por artigo de produto. Polo tanto, "
+"haberá un activo por produto."
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__days_calc
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__days_calc
+#, fuzzy
 msgid "Calculate by days"
-msgstr ""
+msgstr "Calcular por días"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_compute_view_form
@@ -368,19 +418,24 @@ msgstr "Cancelar"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__open_asset
+#, fuzzy
 msgid ""
 "Check this if you want to automatically confirm the assets of this profile "
 "when created by invoices."
 msgstr ""
+"Marque isto se desexa confirmar automaticamente os activos deste perfil "
+"cando se crean desde as facturas."
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_group__child_ids
+#, fuzzy
 msgid "Child Asset Groups"
-msgstr ""
+msgstr "Grupos de subcontas de activos"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__method_time
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__method_time
+#, fuzzy
 msgid ""
 "Choose the method to use to compute the dates and number of depreciation "
 "lines.\n"
@@ -388,10 +443,16 @@ msgid ""
 "  * Number of Depreciations: Fix the number of depreciation lines and the "
 "time between 2 depreciations.\n"
 msgstr ""
+"Seleccione o método para calcular as datas e o número de liñas de "
+"amortización.\n"
+"   * Número de anos: especifique o número de anos da amortización.\n"
+"   * Número de amortizacións: fixe o número de liñas de amortización e o "
+"tempo entre 2 amortizacións.\n"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__method
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__method
+#, fuzzy
 msgid ""
 "Choose the method to use to compute the depreciation lines.\n"
 "  * Linear: Calculated on basis of: Depreciation Base / Number of "
@@ -405,6 +466,18 @@ msgid ""
 "   * Degressive-Limit: Degressive up to Salvage Value. The Depreciation Base "
 "is equal to the asset value."
 msgstr ""
+"Seleccione o método para calcular as liñas de amortización.\n"
+"  * Lineal: Calculado en base a: Base amortizable / Número de amortizacións. "
+"Base amortizable = Valor de compra - Valor residual.\n"
+"  * Lineal-Limit: Lineal ata o Valor de rescate. Base amortizable = Valor de "
+"compra.\n"
+"  * Decrecente: Calculado en base a: Valor residual * Coeficiente de "
+"amortización.\n"
+"  * Decrecente-Lineal (só para Período de tempo = Ano): Decrecente "
+"convértese en lineal cando a amortización lineal anual supera a amortización "
+"decrecente anual.\n"
+"   * Decrecente-Limit: Decrecente ata o Valor de rescate. A Base amortizable "
+"é igual ao valor do activo."
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset__state__close
@@ -414,8 +487,9 @@ msgstr "Pechar"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_group__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__company_id
@@ -439,14 +513,16 @@ msgstr "Divisa da compañía"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_recompute_trigger__date_completed
+#, fuzzy
 msgid "Completion Date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Comput. Method"
-msgstr ""
+msgstr "Método de cálculo"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__method
@@ -466,25 +542,29 @@ msgstr "Calcular"
 #: model:ir.actions.act_window,name:account_asset_management.account_asset_compute_action
 #: model:ir.model,name:account_asset_management.model_account_asset_compute
 #: model:ir.ui.menu,name:account_asset_management.account_asset_compute_menu
+#, fuzzy
 msgid "Compute Assets"
-msgstr ""
+msgstr "Calcular amortizacións"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_compute.py:0
+#, fuzzy
 msgid "Compute Assets errors"
-msgstr ""
+msgstr "Erros no cálculo dos activos"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_compute.py:0
+#, fuzzy
 msgid "Compute Assets result"
-msgstr ""
+msgstr "Calcular resultado de activos"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.wiz_asset_move_reverse_view_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
@@ -493,19 +573,22 @@ msgstr "Confirmar activo"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Create Move"
-msgstr ""
+msgstr "Crear asento"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__asset_product_item
+#, fuzzy
 msgid "Create an asset by product item"
-msgstr ""
+msgstr "Crear un activo por artigo de produto"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_compute.py:0
+#, fuzzy
 msgid "Created Asset Moves"
-msgstr ""
+msgstr "Asentos de activos creados"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__create_uid
@@ -542,109 +625,131 @@ msgstr "Data"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Date of asset purchase"
-msgstr ""
+msgstr "Data de compra do activo"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Date of depreciation"
-msgstr ""
+msgstr "Data de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_recompute_trigger__date_trigger
+#, fuzzy
 msgid "Date of the event triggering the need to recompute the Asset Tables."
-msgstr ""
+msgstr "Data do evento que fai recalcular as táboas do activo."
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__line_days
+#, fuzzy
 msgid "Days"
-msgstr ""
+msgstr "Días"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_account__asset_profile_id
+#, fuzzy
 msgid "Default Asset Profile when creating invoice lines with this account."
 msgstr ""
+"Perfil de activo predeterminado cando se creen liñas de factura con esta "
+"conta."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Degressive"
-msgstr ""
+msgstr "Decrecente"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Degressive  up to Salvage Value"
-msgstr ""
+msgstr "Regresivo ata o valor de rescate"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__method_progress_factor
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__method_progress_factor
+#, fuzzy
 msgid "Degressive Factor"
-msgstr ""
+msgstr "Factor decrecente"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Degressive-Linear"
-msgstr ""
+msgstr "Decrecente-Lineal"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Degressive-Linear is only supported for Time Method = Year."
-msgstr ""
+msgstr "Decrecente-Lineal só está soportado para o método de tempo = Ano."
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Delete/Reverse Move"
-msgstr ""
+msgstr "Borrar/Desfacer movemento"
 
 #. module: account_asset_management
 #: model:account.account,name:account_asset_management.demo_depreciation_account
+#, fuzzy
 msgid "Demo Accumulated Depreciation"
-msgstr ""
+msgstr "Amortización acumulada de demostración"
 
 #. module: account_asset_management
 #: model:account.journal,name:account_asset_management.demo_asset_journal
+#, fuzzy
 msgid "Demo Asset Journal"
-msgstr ""
+msgstr "Diario de activos de demostración"
 
 #. module: account_asset_management
 #: model:account.account,name:account_asset_management.demo_depreciation_expense_account
+#, fuzzy
 msgid "Demo Depreciation Expense"
-msgstr ""
+msgstr "Gasto de amortización de demostración"
 
 #. module: account_asset_management
 #: model:account.account,name:account_asset_management.demo_asset_account
+#, fuzzy
 msgid "Demo Fixed Assets"
-msgstr ""
+msgstr "Activos fixos de demostración"
 
 #. module: account_asset_management
 #: model:account.account,name:account_asset_management.demo_income_account
+#, fuzzy
 msgid "Demo Income from Assets"
-msgstr ""
+msgstr "Ingresos de activos de demostración"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_expense_depreciation_id
+#, fuzzy
 msgid "Depr. Expense Account"
-msgstr ""
+msgstr "Conta de gastos de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__value_depreciated
+#, fuzzy
 msgid "Depreciated Value"
-msgstr ""
+msgstr "Valor amortizado"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_line__type__depreciate
+#, fuzzy
 msgid "Depreciation"
-msgstr ""
+msgstr "Depreciación"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_depreciation_id
+#, fuzzy
 msgid "Depreciation Account"
-msgstr ""
+msgstr "Conta de amortización"
 
 #. module: account_asset_management
 #. odoo-python
@@ -652,50 +757,59 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__depreciation_base
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__depreciation_base
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_line__type__create
+#, fuzzy
 msgid "Depreciation Base"
-msgstr ""
+msgstr "Base de amortización"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Depreciation Board"
-msgstr ""
+msgstr "Táboa de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__depreciation_date
+#, fuzzy
 msgid "Depreciation Date"
-msgstr ""
+msgstr "Data de amortización"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Depreciation Dates"
-msgstr ""
+msgstr "Datas de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__move_id
+#, fuzzy
 msgid "Depreciation Entry"
-msgstr ""
+msgstr "Asento de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__depreciation_line_ids
+#, fuzzy
 msgid "Depreciation Lines"
-msgstr ""
+msgstr "Liñas de amortización"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Depreciation Method"
-msgstr ""
+msgstr "Método de amortización"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Depreciation Month"
-msgstr ""
+msgstr "Mes de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__name
+#, fuzzy
 msgid "Depreciation Name"
-msgstr ""
+msgstr "Nome da amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__display_name
@@ -708,19 +822,22 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__display_name
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_account_asset_report__display_name
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_asset_move_reverse__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__distribution_analytic_account_ids
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__distribution_analytic_account_ids
+#, fuzzy
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Conta analítica de distribución"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_recompute_trigger__state__done
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset__state__draft
@@ -732,134 +849,164 @@ msgstr "Borrador"
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Duplicate reporting entries"
-msgstr ""
+msgstr "Duplicar asentos no informe"
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_report_account_asset_management_asset_report_xls
+#, fuzzy
 msgid "Dynamic XLS asset report generator"
-msgstr ""
+msgstr "Xerador dinámico de informes de activos en XLS"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_account_asset_report__date_to
+#, fuzzy
 msgid "End Date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__method_end
+#, fuzzy
 msgid "Ending Date"
-msgstr ""
+msgstr "Data de fin"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__account_move_line_ids
+#, fuzzy
 msgid "Entries"
-msgstr ""
+msgstr "Asentos"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid ""
 "Error while processing asset '{ref}': \n"
 "\n"
 "{tb}"
 msgstr ""
+"Erro ao procesar o activo '{ref}': \n"
+"\n"
+"{tb}"
 
 #. module: account_asset_management
 #: model:ir.ui.menu,name:account_asset_management.account_asset_report_menu
+#, fuzzy
 msgid "Financial Assets"
-msgstr ""
+msgstr "Activos financeiros"
 
 #. module: account_asset_management
 #: model:ir.actions.act_window,name:account_asset_management.wiz_account_asset_report_action
 #: model:ir.model,name:account_asset_management.model_wiz_account_asset_report
 #: model:ir.ui.menu,name:account_asset_management.wiz_account_asset_report_menu
+#, fuzzy
 msgid "Financial Assets report"
-msgstr ""
+msgstr "Informe de activos financeiros"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_profile__salvage_type__fixed
+#, fuzzy
 msgid "Fixed"
-msgstr ""
+msgstr "Fixo"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__force_date
+#, fuzzy
 msgid "Force accounting date"
-msgstr ""
+msgstr "Forzar data contable"
 
 #. module: account_asset_management
 #: model_terms:ir.actions.act_window,help:account_asset_management.action_account_asset_report
+#, fuzzy
 msgid ""
 "From this report, you can have an overview on all depreciations. The\n"
 "            search bar can also be used to personalize your assets "
 "depreciation reporting."
 msgstr ""
+"Desde este informe, pode ter unha visión xeral de todas as amortizacións. A\n"
+"barra de busca tamén se pode utilizar para personalizar os informes de "
+"amortización de activos."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_remove.py:0
+#, fuzzy
 msgid "Gain/Loss on Sale"
-msgstr ""
+msgstr "Ganancia/Perda na venda"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "General"
-msgstr ""
+msgstr "Xeral"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid "Generate Asset Removal entries"
-msgstr ""
+msgstr "Xerar asentos de eliminación de activo"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_remove_view_form
+#, fuzzy
 msgid "Generate Removal entries"
-msgstr ""
+msgstr "Xerar asentos de eliminación"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.wiz_account_asset_report_view_form
+#, fuzzy
 msgid "Generate Report"
-msgstr ""
+msgstr "Xerar informe"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__gross_value
+#, fuzzy
 msgid "Gross Amount"
-msgstr ""
+msgstr "Importe bruto"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__move_line_check
+#, fuzzy
 msgid "Has accounting entries"
-msgstr ""
+msgstr "Ten asentos contables"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "History"
-msgstr ""
+msgstr "Historial"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__id
@@ -877,26 +1024,31 @@ msgstr "ID"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__carry_forward_missed_depreciations
+#, fuzzy
 msgid ""
 "If create an asset in a fiscal period that is now closed\n"
 "        the accumulated amount of depreciations that cannot be posted will "
@@ -904,15 +1056,23 @@ msgid ""
 "        carried forward to the first depreciation line of the current open\n"
 "        period."
 msgstr ""
+"Se se crea un activo nun período fiscal xa pechado,\n"
+"        a cantidade de amortización acumulada que non se puidese rexistrar "
+"será\n"
+"        levada á primeira liña de amortización do período actualmente\n"
+"        aberto."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_wiz_asset_move_reverse__journal_id
+#, fuzzy
 msgid "If empty, uses the journal of the journal entry to be reversed."
 msgstr ""
+"Se está baleiro, utiliza o diario do asento contable que se vai reverter."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__use_leap_years
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__use_leap_years
+#, fuzzy
 msgid ""
 "If not set, the system will distribute evenly the amount to amortize across "
 "the years, based on the number of years. So the amount per year will be the "
@@ -921,56 +1081,78 @@ msgid ""
 "amount to depreciate per year will be calculated as depreciation base / "
 "(depreciation end date - start date + 1) * days in the current year."
 msgstr ""
+"Se non se marca, o sistema distribuirá de xeito uniforme o importe a "
+"amortizar ao longo dos anos, en función da cantidade de anos. Polo tanto, a "
+"cantidade por ano será a base de amortización / número de anos.\n"
+" Se se marca, o sistema considerará se o ano actual é bisiesto. O importe a "
+"amortizar por ano calcularase como base de amortización / (data final da "
+"amortización - data inicial + 1) * días no ano actual."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__allow_reversal
+#, fuzzy
 msgid ""
 "If set, when pressing the Delete/Reverse Move button in a posted "
 "depreciation line will prompt the option to reverse the journal entry, "
 "instead of deleting them."
 msgstr ""
+"Se se marca, cando se prema o botón Borrar/Retroceder Movemento nunha liña "
+"de amortización xa publicada, amosarase a opción de modificar o asento en "
+"lugar de borralo."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid "Illegal value %s in asset.method."
-msgstr ""
+msgstr "Valor ilegal %s en asset.method."
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_account_asset_report__draft
+#, fuzzy
 msgid "Include draft assets"
-msgstr ""
+msgstr "Incluir activos en borrador"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid ""
 "Inconsistent reporting structure.\n"
 "Please correct Asset Group '{group}' (id {id})"
 msgstr ""
+"Estrutura de informes inconsistente.\n"
+"Corrixa o grupo de activos '{group}' (id {id})"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__prorata
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__prorata
+#, fuzzy
 msgid ""
 "Indicates that the first depreciation entry for this asset has to be done "
 "from the depreciation start date instead of the first day of the fiscal year."
 msgstr ""
+"Indica que o primeiro asento de amortización para este activo ten que "
+"realizarse desde a data de inicio da amortización en lugar do primeiro día "
+"do exercicio fiscal."
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Init"
-msgstr ""
+msgstr "Inicio"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__init_entry
+#, fuzzy
 msgid "Initial Balance Entry"
-msgstr ""
+msgstr "Asento de saldo inicial"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__journal_id
@@ -981,25 +1163,29 @@ msgstr "Diario"
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Journal Entries"
-msgstr ""
+msgstr "Asentos contables"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
 #: model:ir.model,name:account_asset_management.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_asset_management
 #: model:ir.actions.act_window,name:account_asset_management.act_entries_open
+#, fuzzy
 msgid "Journal Items"
-msgstr ""
+msgstr "Apuntes contables"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__write_uid
@@ -1030,167 +1216,196 @@ msgstr "Última actualización en"
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Linear"
-msgstr ""
+msgstr "Lineal"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Linear up to Salvage Value"
-msgstr ""
+msgstr "Lineal ata valor de rescate"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_min_value_id
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__account_min_value_id
+#, fuzzy
 msgid "Min-Value Account"
-msgstr ""
+msgstr "Conta para perda de valor"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Missing depreciation table"
-msgstr ""
+msgstr "Falta a táboa de amortización"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Month"
-msgstr ""
+msgstr "Mes"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_group__name
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "New Acquisitions"
-msgstr ""
+msgstr "Adquisicións novas"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__remaining_value
+#, fuzzy
 msgid "Next Period Depreciation"
-msgstr ""
+msgstr "Amortización do seguinte período"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "No"
-msgstr ""
+msgstr "Non"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Not archived"
-msgstr ""
+msgstr "Non arquivado"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__note
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_compute__note
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__note
+#, fuzzy
 msgid "Note"
-msgstr ""
+msgstr "Nota"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__note
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_remove_view_form
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Number of Depreciations"
-msgstr ""
+msgstr "Número de amortizacións"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__method_number
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__method_number
+#, fuzzy
 msgid "Number of Years"
-msgstr ""
+msgstr "Número de anos"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Number of Years or end date"
-msgstr ""
+msgstr "Número de anos ou data de finalización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_recompute_trigger__state__open
+#, fuzzy
 msgid "Open"
-msgstr ""
+msgstr "Aberto"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Other Information"
-msgstr ""
+msgstr "Outra información"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_group__parent_id
+#, fuzzy
 msgid "Parent Asset Group"
-msgstr ""
+msgstr "Grupo de activos pai"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_group__parent_path
+#, fuzzy
 msgid "Parent Path"
-msgstr ""
+msgstr "Ruta pai"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__partner_id
@@ -1200,105 +1415,122 @@ msgstr "Empresa"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_profile__salvage_type__percent
+#, fuzzy
 msgid "Percentage of Price"
-msgstr ""
+msgstr "Porcentaxe do prezo"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Period Depreciation"
-msgstr ""
+msgstr "Período de amortización"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Period End Value"
-msgstr ""
+msgstr "Valor ao final do período"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__method_period
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__method_period
+#, fuzzy
 msgid "Period Length"
-msgstr ""
+msgstr "Lonxitude do período"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Period Start Value"
-msgstr ""
+msgstr "Valor ao comezo do período"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__method_period
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__method_period
+#, fuzzy
 msgid "Period length for the depreciation accounting entries"
-msgstr ""
+msgstr "Lonxitude do período para os asentos de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_plus_value_id
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__account_plus_value_id
+#, fuzzy
 msgid "Plus-Value Account"
-msgstr ""
+msgstr "Conta para ganancia de valor"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__move_check
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__move_check
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Posted"
-msgstr ""
+msgstr "Publicado"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__posted_value
+#, fuzzy
 msgid "Posted Amount"
-msgstr ""
+msgstr "Importe contabilizado"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Posted depreciation lines"
-msgstr ""
+msgstr "Liñas de amortización contabilizadas"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__previous_id
+#, fuzzy
 msgid "Previous Depreciation Line"
-msgstr ""
+msgstr "Liña de amortización previa"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_search
+#, fuzzy
 msgid "Profile"
-msgstr ""
+msgstr "Perfil"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__prorata
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__prorata
+#, fuzzy
 msgid "Prorata Temporis"
-msgstr ""
+msgstr "Tempo prorrateado"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Purchase Month"
-msgstr ""
+msgstr "Mes de compra"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__purchase_value
+#, fuzzy
 msgid "Purchase Value"
-msgstr ""
+msgstr "Valor da compra"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Quarter"
-msgstr ""
+msgstr "Trimestre"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_recompute_trigger__reason
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_asset_move_reverse__reason
+#, fuzzy
 msgid "Reason"
-msgstr ""
+msgstr "Motivo"
 
 #. module: account_asset_management
 #. odoo-python
@@ -1309,11 +1541,13 @@ msgstr "Referencia"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__posting_regime
+#, fuzzy
 msgid "Removal Entry Policy"
-msgstr ""
+msgstr "Política para o asento de eliminación"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_remove__posting_regime
+#, fuzzy
 msgid ""
 "Removal Entry Policy \n"
 "  * Residual Value: The non-depreciated value will be posted on the "
@@ -1321,140 +1555,173 @@ msgid ""
 "  * Gain/Loss on Sale: The Gain or Loss will be posted on the 'Plus-Value "
 "Account' or 'Min-Value Account' "
 msgstr ""
+"Política para o asento de eliminación\n"
+"  * Valor residual: o valor non amortizado será levado á \"Conta de valor "
+"residual\"\n"
+"  * Ganancia/Perda na venda: a ganancia ou perda será levada á \"Conta para "
+"ganancia de valor\" ou á \"Conta para perda de valor\" "
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_remove__date_remove
+#, fuzzy
 msgid ""
 "Removal date must be after the last posted entry in case of early removal"
 msgstr ""
+"A data de eliminación debe ser posterior á do último asento contabilizado en "
+"caso de eliminación temperá"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Remove"
-msgstr ""
+msgstr "Retirar"
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_account_asset_remove
+#, fuzzy
 msgid "Remove Asset"
-msgstr ""
+msgstr "Eliminar activo"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset__state__removed
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_search
+#, fuzzy
 msgid "Removed"
-msgstr ""
+msgstr "Eliminado"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Removed Assets"
-msgstr ""
+msgstr "Activos eliminados"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_remove.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__value_residual
+#, fuzzy
 msgid "Residual Value"
-msgstr ""
+msgstr "Valor residual"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_residual_value_id
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__account_residual_value_id
+#, fuzzy
 msgid "Residual Value Account"
-msgstr ""
+msgstr "Conta de valor residual"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_compute_view_form_result
+#, fuzzy
 msgid "Results :"
-msgstr ""
+msgstr "Resultados:"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_asset_move_reverse__date_reversal
+#, fuzzy
 msgid "Reversal date"
-msgstr ""
+msgstr "Data de reversión"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.wiz_asset_move_reverse_view_form
+#, fuzzy
 msgid "Reverse Journal Entry"
-msgstr ""
+msgstr "Revertir asento contable"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
+#, fuzzy
 msgid "Reverse Move"
-msgstr ""
+msgstr "Reverter movemento"
 
 #. module: account_asset_management
 #: model:ir.model,name:account_asset_management.model_wiz_asset_move_reverse
+#, fuzzy
 msgid "Reverse posted journal entry on depreciation line"
-msgstr ""
+msgstr "Reverter asento publicado na liña de amortización"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset__state__open
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_search
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
+#, fuzzy
 msgid "Running"
-msgstr ""
+msgstr "En curso"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_remove__sale_value
+#, fuzzy
 msgid "Sale Value"
-msgstr ""
+msgstr "Valor de venda"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__salvage_type
+#, fuzzy
 msgid "Salvage Type"
-msgstr ""
+msgstr "Tipo de valor residual"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__salvage_value
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__salvage_value
+#, fuzzy
 msgid "Salvage Value"
-msgstr ""
+msgstr "Valor de rescate"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_group_view_search
+#, fuzzy
 msgid "Search Asset Group"
-msgstr ""
+msgstr "Buscar grupo de activo"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_line__init_entry
+#, fuzzy
 msgid ""
 "Set this flag for entries of previous fiscal years for which Odoo has not "
 "generated accounting entries."
 msgstr ""
+"Marque esta casela para as entradas de exercicios fiscais anteriores para as "
+"que non se xeraron asentos contables."
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Set to Draft"
-msgstr ""
+msgstr "Establecer como borrador"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__open_asset
+#, fuzzy
 msgid "Skip Draft State"
-msgstr ""
+msgstr "Omitir estado borrador"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_account_asset_report__date_from
+#, fuzzy
 msgid "Start Date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_recompute_trigger__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__parent_state
+#, fuzzy
 msgid "State of Asset"
-msgstr ""
+msgstr "Estado do activo"
 
 #. module: account_asset_management
 #. odoo-python
@@ -1467,75 +1734,97 @@ msgstr "Estado"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid ""
 "The '_compute_year_amount' method is only intended for Time Method 'Number "
 "of Years'."
 msgstr ""
+"O método '_compute_year_amount' só está destinado ao método de tempo 'Número "
+"de anos'."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "The 'account' field is a mandatory entry of the '_xls_%s_fields' list !"
-msgstr ""
+msgstr "O campo 'conta' é unha entrada obrigatoria na lista '_xls_%s_fields'!"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_account.py:0
+#, fuzzy
 msgid ""
 "The Asset Account defined in the Asset Profile must be equal to the account."
 msgstr ""
+"A conta do activo definida na categoría de activo debe ser igual á conta."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_remove.py:0
+#, fuzzy
 msgid "The Sale Value must be positive!"
-msgstr ""
+msgstr "O valor de venda debe ser positivo!"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
 #: code:addons/account_asset_management/wizard/wiz_account_asset_report.py:0
+#, fuzzy
 msgid "The Start Date must precede the Ending Date."
-msgstr ""
+msgstr "A data de inicio debe ser anterior á data de finalización."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid ""
 "The duration of the asset conflicts with the posted depreciation table entry "
 "dates."
 msgstr ""
+"A duración do activo entra en conflito coas datas dos asentos contabilizados "
+"da táboa de amortización."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__salvage_value
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__salvage_value
+#, fuzzy
 msgid ""
 "The estimated value that an asset will realize upon its sale at the end of "
 "its useful life.\n"
 "This value is used to determine the depreciation amounts."
 msgstr ""
+"O valor estimado que un activo terá ata a súa venda ao final da súa vida "
+"útil.\n"
+"Este valor usarase para determinar os importes de amortización."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__method_number
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__method_number
+#, fuzzy
 msgid "The number of years needed to depreciate your asset"
-msgstr ""
+msgstr "O número de anos necesario para amortizar o seu activo"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_remove.py:0
+#, fuzzy
 msgid "The removal date must be after the last depreciation date."
-msgstr ""
+msgstr "A data de eliminación debe ser posterior á última data de amortización."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__depreciation_base
@@ -1564,98 +1853,116 @@ msgstr ""
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_move.py:0
+#, fuzzy
 msgid "This invoice created the asset(s): %s"
-msgstr ""
+msgstr "Esta factura creou os activos: %s"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__method_time
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__method_time
+#, fuzzy
 msgid "Time Method"
-msgstr ""
+msgstr "Método de tempo"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Tot. Depreciation"
-msgstr ""
+msgstr "Amortización total"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "Total Days"
-msgstr ""
+msgstr "Total de días"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Totals"
-msgstr ""
+msgstr "Totais"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_recompute_trigger__date_trigger
+#, fuzzy
 msgid "Trigger Date"
-msgstr ""
+msgstr "Data de activación"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/report/account_asset_report_xls.py:0
+#, fuzzy
 msgid "Undetermined error"
-msgstr ""
+msgstr "Error indeterminado"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__unposted_value
+#, fuzzy
 msgid "Unposted Amount"
-msgstr ""
+msgstr "Importe non contabilizado"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__use_leap_years
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__use_leap_years
+#, fuzzy
 msgid "Use Leap Years"
-msgstr ""
+msgstr "Usar anos bisestos"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_wiz_asset_move_reverse__journal_id
+#, fuzzy
 msgid "Use Specific Journal"
-msgstr ""
+msgstr "Usar diario específico"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__days_calc
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_profile__days_calc
+#, fuzzy
 msgid "Use number of days to calculate depreciation amount"
-msgstr ""
+msgstr "Usar o número de días para calcular o importe da amortización"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_compute_view_form_result
+#, fuzzy
 msgid "View Asset Moves"
-msgstr ""
+msgstr "Ver asentos de activos"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
+#, fuzzy
 msgid "View Move"
-msgstr ""
+msgstr "Ver asento"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__state
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_line__parent_state
+#, fuzzy
 msgid ""
 "When an asset is created, the status is 'Draft'.\n"
 "If the asset is confirmed, the status goes in 'Running' and the depreciation "
@@ -1665,119 +1972,164 @@ msgid ""
 "When the removal entries are generated, the asset goes into the 'Removed' "
 "status."
 msgstr ""
+"Cando se crea un activo, o seu estado é 'Borrador'.\n"
+"Se o activo se confirma, o seu estado pasa a 'En execución' e as liñas de "
+"amortización poden publicarse na contabilidade.\n"
+"Se a última liña de amortización se publica, o activo pasa ao estado "
+"'Pechado'.\n"
+"Cando se xeran os asentos de eliminación, o activo pasa ao estado "
+"'Eliminado'."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_profile.py:0
+#, fuzzy
 msgid "Year"
-msgstr ""
+msgstr "Ano"
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You are not allowed to link an accounting entry to an asset.\n"
 "You should generate such entries from the asset."
 msgstr ""
+"Non está autorizado a ligar un asento contable a un activo.\n"
+"Debe xerar os asentos desde o activo."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
 #: code:addons/account_asset_management/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You are not allowed to remove an accounting entry linked to an asset.\n"
 "You should remove such entries from the asset."
 msgstr ""
+"Non está autorizado a eliminar un asento contable ligado a un activo.\n"
+"Debe eliminalo desde o activo."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid "You can only delete assets in draft state."
-msgstr ""
+msgstr "Só pode eliminar activos en estado borrador."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_remove.py:0
+#, fuzzy
 msgid ""
 "You can't make an early removal if all the depreciation lines for previous "
 "periods are not posted."
 msgstr ""
+"Non pode realizar unha eliminación temperá se todos os asentos das liñas de "
+"amortización dos períodos anteriores non están xerados."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
+#, fuzzy
 msgid ""
 "You cannot change a depreciation line with an associated accounting entry."
 msgstr ""
+"Non pode cambiar unha liña de amortización cun asento contable asociado."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You cannot change an accounting entry linked to an asset depreciation line."
 msgstr ""
+"Non pode cambiar un asento contable ligado a unha liña de amortización dun "
+"activo."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You cannot change an accounting item linked to an asset depreciation line."
 msgstr ""
+"Non pode cambiar un apunte contable ligado a unha liña de amortización de "
+"activo."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid "You cannot change the profile of an asset with accounting entries."
-msgstr ""
+msgstr "Non pode cambiar o perfil dun activo con asentos contables."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
+#, fuzzy
 msgid ""
 "You cannot delete a depreciation line with an associated accounting entry."
-msgstr ""
+msgstr "Non pode eliminar unha liña de amortización cun asento ligado."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset.py:0
+#, fuzzy
 msgid "You cannot delete an asset that contains posted depreciation lines."
 msgstr ""
+"Non pode eliminar un activo que conteña liñas de amortización contabilizadas."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
+#, fuzzy
 msgid "You cannot remove an asset line of type 'Depreciation Base'."
 msgstr ""
+"Non pode eliminar unha liña de amortización de tipo 'Base de amortización'."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
+#, fuzzy
 msgid ""
 "You cannot set the 'Initial Balance Entry' flag on a depreciation line with "
 "prior posted entries."
 msgstr ""
+"Non pode establecer a casilla 'Asento de saldo inicial' nunha liña de "
+"amortización con asentos anteriores xa xerados."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
+#, fuzzy
 msgid "You cannot set the Asset Start Date after already posted entries."
 msgstr ""
+"Non pode establecer a data de inicio posterior a amortizacións xa "
+"contabilizadas."
 
 #. module: account_asset_management
 #. odoo-python
 #: code:addons/account_asset_management/models/account_asset_line.py:0
+#, fuzzy
 msgid ""
 "You cannot set the date on a depreciation line prior to already posted "
 "entries."
 msgstr ""
+"Non pode establecer a data da liña de amortización anterior aos asentos xa "
+"xerados."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__date_start
+#, fuzzy
 msgid ""
 "You should manually add depreciation lines with the depreciations of "
 "previous fiscal years if the Depreciation Start Date is different from the "
 "date for which accounting entries need to be generated."
 msgstr ""
+"Debe engadir manualmente as liñas de amortización coas amortizacións de "
+"exercicios fiscais anteriores se a data de inicio da amortización é "
+"diferente da data para a cal se deben xerar asentos contables."
 
 #~ msgid "Account Asset"
 #~ msgstr "Conta do activo"
