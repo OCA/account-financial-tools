@@ -7,15 +7,15 @@ msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-07-06 14:17+0000\n"
-"PO-Revision-Date: 2025-09-05 00:42+0000\n"
-"Last-Translator: Alexis de Lattre <alexis@via.ecp.fr>\n"
+"PO-Revision-Date: 2026-12-14 06:46+0000\n"
+"Last-Translator: Guillaume Masson <guillaume.masson@meta-it.fr>\n"
 "Language-Team: \n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.10.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__warn_type__above
@@ -31,13 +31,13 @@ msgstr "Cellule du bandeau du tableau de bord de la comptabilité"
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
 msgid "Balance of account(s) {account_codes} since %s."
-msgstr ""
+msgstr "Solde du ou des comptes {account_codes} depuis le %s."
 
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
 msgid "Balance of account(s) {account_codes}."
-msgstr ""
+msgstr "Solde du ou des comptes {account_codes}."
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__warn_type__inside
@@ -187,7 +187,7 @@ msgstr "Revenus depuis le début du trimestre"
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
 msgid ""
 "Residual amount of account(s) {account_codes} with due date in the past."
-msgstr ""
+msgstr "Montant résiduel du ou des comptes {account_codes} à échéance dépassée."
 
 #. module: account_dashboard_banner
 #: model:ir.model.fields.selection,name:account_dashboard_banner.selection__account_dashboard_banner_cell__cell_type__sale_lock_date
