@@ -9,150 +9,176 @@ msgstr ""
 "Project-Id-Version: Odoo Server 11.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-03-30 02:39+0000\n"
-"PO-Revision-Date: 2018-03-30 02:39+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2018\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid ""
 "<span class=\"o_stat_text\">Deduct</span>\n"
 "                                <span class=\"o_stat_text\">Debt</span>"
 msgstr ""
+"<span class=\"o_stat_text\">Deduzca</span>\n"
+"                                <span class=\"o_stat_text\">Débeda</span>"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid ""
 "<span class=\"o_stat_text\">Increase</span>\n"
 "                                <span class=\"o_stat_text\">Debt</span>"
 msgstr ""
+"<span class=\"o_stat_text\">Aumentar</span>\n"
+"                                <span class=\"o_stat_text\">Débeda</span>"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.res_partner_form_view
+#, fuzzy
 msgid "<span class=\"o_stat_text\">Loans</span>"
-msgstr ""
+msgstr "<span class=\"o_stat_text\">Préstamos</span>"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_increase_amount__account_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_post__account_id
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_generate_wizard__date
+#, fuzzy
 msgid "Account Date"
-msgstr ""
+msgstr "Data de contabilización"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__long_term_loan_account_id
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__long_term_loan_account_id
+#, fuzzy
 msgid "Account that will contain the pending amount on Long term"
-msgstr ""
+msgstr "Conta que conterá o importe pendente a longo prazo"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__short_term_loan_account_id
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__short_term_loan_account_id
+#, fuzzy
 msgid "Account that will contain the pending amount on short term"
-msgstr ""
+msgstr "Conta que conterá o importe pendente a curto prazo"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__interest_expenses_account_id
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__interest_expenses_account_id
+#, fuzzy
 msgid "Account where the interests will be assigned to"
-msgstr ""
+msgstr "Conta á que se asignarán os xuros"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Accounts"
-msgstr ""
+msgstr "Contas"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_pay_amount.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Amount cannot be bigger than debt"
-msgstr ""
+msgstr "O importe non pode superar a débeda"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_increase_amount.py:0
 #: code:addons/account_loan/wizards/account_loan_pay_amount.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Amount cannot be less than zero"
-msgstr ""
+msgstr "O importe non pode ser menor que cero"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/models/account_loan_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Amount cannot be recomputed if moves or invoices exists already"
-msgstr ""
+msgstr "O importe non se pode recalcular se xa existen movementos ou facturas"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__interests_amount
+#, fuzzy
 msgid "Amount of the payment that will be assigned to interests"
-msgstr ""
+msgstr "Importe do pagamento que se asignará a xuros"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__principal_amount
+#, fuzzy
 msgid "Amount of the payment that will reduce the pending loan amount"
-msgstr ""
+msgstr "Importe do pagamento que reducirá o importe pendente do préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__long_term_principal_amount
+#, fuzzy
 msgid "Amount that will reduce the pending loan amount on long term"
-msgstr ""
+msgstr "Importe que se reducirá do importe a longo prazo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_increase_amount__amount
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_pay_amount__amount
+#, fuzzy
 msgid "Amount to reduce from Principal"
-msgstr ""
+msgstr "Importe a reducir do principal"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_account_loan_line
+#, fuzzy
 msgid "Annuity"
-msgstr ""
+msgstr "Anualidade"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_pay_amount__fees
+#, fuzzy
 msgid "Bank fees"
-msgstr ""
+msgstr "Comisións bancarias"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_generate_wizard_form
@@ -164,47 +190,57 @@ msgstr "Cancelar"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_pay_amount__cancel_loan
+#, fuzzy
 msgid "Cancel Loan"
-msgstr ""
+msgstr "Cancelar préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__state__cancelled
+#, fuzzy
 msgid "Cancelled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_generate_wizard__date
+#, fuzzy
 msgid ""
 "Choose the period for which you want to automatically post the depreciation "
 "lines of running assets"
 msgstr ""
+"Escolla o período no que desexa contabilizar automaticamente as liñas de "
+"amortización dos activos en execución"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__state__closed
+#, fuzzy
 msgid "Closed"
-msgstr ""
+msgstr "Pechado"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__company_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__partner_id
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__partner_id
+#, fuzzy
 msgid "Company or individual that lends the money at an interest rate."
-msgstr ""
+msgstr "Empresa ou persoa que presta o diñeiro a un xuro."
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Compute items"
-msgstr ""
+msgstr "Calcular elementos"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__create_uid
@@ -231,25 +267,29 @@ msgstr "Creado en"
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_increase_amount__currency_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__currency_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_pay_amount__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__rate
+#, fuzzy
 msgid "Currently applied rate"
-msgstr ""
+msgstr "Xuro aplicado actualmente"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_increase_amount__date
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__date
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_pay_amount__date
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__date
+#, fuzzy
 msgid "Date when the payment will be accounted"
-msgstr ""
+msgstr "Data na que se contabilizará o pagamento"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__display_name
@@ -258,110 +298,131 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__display_name
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_pay_amount__display_name
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_post__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__state__draft
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__rate_type__ear
+#, fuzzy
 msgid "EAR"
-msgstr ""
+msgstr "EAR"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_lines_view
+#, fuzzy
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__final_pending_principal_amount
+#, fuzzy
 msgid "Final Pending Principal Amount"
-msgstr ""
+msgstr "Importe pendente do principal final"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__fixed_amount
+#, fuzzy
 msgid "Fixed Amount"
-msgstr ""
+msgstr "Importe fixo"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__loan_type__fixed-annuity
+#, fuzzy
 msgid "Fixed Annuity"
-msgstr ""
+msgstr "Cota fixa"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__loan_type__fixed-annuity-begin
+#, fuzzy
 msgid "Fixed Annuity Begin"
-msgstr ""
+msgstr "Cota fixa calculada ao inicio do período"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__fixed_loan_amount
+#, fuzzy
 msgid "Fixed Loan Amount"
-msgstr ""
+msgstr "Importe de préstamo fixo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__fixed_periods
+#, fuzzy
 msgid "Fixed Periods"
-msgstr ""
+msgstr "Períodos fixos"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__loan_type__fixed-principal
+#, fuzzy
 msgid "Fixed Principal"
-msgstr ""
+msgstr "Principal fixo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: account_loan
 #: model:ir.ui.menu,name:account_loan.account_loan_generate_wizard_menu
+#, fuzzy
 msgid "Generate Loan Entries"
-msgstr ""
+msgstr "Xerar asentos do préstamo"
 
 #. module: account_loan
 #: model:ir.actions.act_window,name:account_loan.account_loan_generate_wizard_action
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_generate_wizard_form
+#, fuzzy
 msgid "Generate moves"
-msgstr ""
+msgstr "Xerar movementos"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.view_account_loan_lines_search
+#, fuzzy
 msgid "Group by..."
-msgstr ""
+msgstr "Agrupar por..."
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__has_invoices
+#, fuzzy
 msgid "Has Invoices"
-msgstr ""
+msgstr "Ten facturas"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__has_moves
+#, fuzzy
 msgid "Has Moves"
-msgstr ""
+msgstr "Ten movementos"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_res_partner__lended_loan_count
 #: model:ir.model.fields,help:account_loan.field_res_users__lended_loan_count
+#, fuzzy
 msgid "How many Loans this partner lended to us ?"
-msgstr ""
+msgstr "Cantos préstamos nos concedeu este socio?"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__id
@@ -375,102 +436,121 @@ msgstr "ID"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: account_loan
 #: model:ir.actions.act_window,name:account_loan.account_loan_increase_amount_act_window
+#, fuzzy
 msgid "Increase Amount"
-msgstr ""
+msgstr "Incrementar importe"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_account_loan_increase_amount
+#, fuzzy
 msgid "Increase the debt of a loan"
-msgstr ""
+msgstr "Aumentar a débeda dun préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__interests_product_id
+#, fuzzy
 msgid "Interest product"
-msgstr ""
+msgstr "Produto usado para os xuros"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__interests_amount
+#, fuzzy
 msgid "Interests Amount"
-msgstr ""
+msgstr "Importe dos xuros"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__interest_expenses_account_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__interest_expenses_account_id
+#, fuzzy
 msgid "Interests account"
-msgstr ""
+msgstr "Conta dos xuros"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Invoices"
-msgstr ""
+msgstr "Facturas"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__post_invoice
+#, fuzzy
 msgid "Invoices will be posted automatically"
-msgstr ""
+msgstr "As facturas contabilizaranse automaticamente"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__is_leasing
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__is_leasing
+#, fuzzy
 msgid "Is Leasing"
-msgstr ""
+msgstr "É leasing"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/models/account_loan.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "It is only possible to change to draft if the status is cancelled or posted "
 "and there are no account moves."
 msgstr ""
+"Só é posible cambiar a borrador se o estado está cancelado ou publicado e "
+"non hai movementos contables."
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Items"
-msgstr ""
+msgstr "Artigos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__journal_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_increase_amount__journal_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__journal_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_post__journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__journal_type
+#, fuzzy
 msgid "Journal Type"
-msgstr ""
+msgstr "Tipo de diario"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__write_uid
@@ -494,41 +574,48 @@ msgstr "Última actualización en"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__leased_asset_account_id
+#, fuzzy
 msgid "Leased Asset Account"
-msgstr ""
+msgstr "Conta de activos arrendados"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Leasing"
-msgstr ""
+msgstr "Leasing"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan_generate_wizard__loan_type__leasing
+#, fuzzy
 msgid "Leasings"
-msgstr ""
+msgstr "Arrendamentos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_res_partner__lended_loan_ids
 #: model:ir.model.fields,field_description:account_loan.field_res_users__lended_loan_ids
+#, fuzzy
 msgid "Lended Loan"
-msgstr ""
+msgstr "Préstamo concedido"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_res_partner__lended_loan_count
 #: model:ir.model.fields,field_description:account_loan.field_res_users__lended_loan_count
+#, fuzzy
 msgid "Lended Loan Count"
-msgstr ""
+msgstr "Número de préstamos concedidos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__partner_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__partner_id
+#, fuzzy
 msgid "Lender"
-msgstr ""
+msgstr "Prestamista"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__line_ids
+#, fuzzy
 msgid "Line"
-msgstr ""
+msgstr "Liña"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_account_loan
@@ -540,242 +627,287 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_loan.field_account_move__loan_id
 #: model:ir.model.fields,field_description:account_loan.field_account_payment__loan_id
 #: model_terms:ir.ui.view,arch_db:account_loan.view_account_loan_lines_search
+#, fuzzy
 msgid "Loan"
-msgstr ""
+msgstr "Préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__loan_amount
+#, fuzzy
 msgid "Loan Amount"
-msgstr ""
+msgstr "Importe prestado"
 
 #. module: account_loan
 #: model:ir.actions.act_window,name:account_loan.account_loan_lines_action
 #: model:ir.ui.menu,name:account_loan.account_loan_lines_menu
+#, fuzzy
 msgid "Loan Items"
-msgstr ""
+msgstr "Elementos de préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_bank_statement_line__loan_line_id
 #: model:ir.model.fields,field_description:account_loan.field_account_move__loan_line_id
 #: model:ir.model.fields,field_description:account_loan.field_account_payment__loan_line_id
+#, fuzzy
 msgid "Loan Line"
-msgstr ""
+msgstr "Liña de préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__loan_type
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_generate_wizard__loan_type
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__loan_type
+#, fuzzy
 msgid "Loan Type"
-msgstr ""
+msgstr "Tipo de préstamo"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_account_loan_generate_wizard
+#, fuzzy
 msgid "Loan generate wizard"
-msgstr ""
+msgstr "Asistente para xerar préstamos"
 
 #. module: account_loan
 #: model:ir.model.constraint,message:account_loan.constraint_account_loan_name_uniq
+#, fuzzy
 msgid "Loan name must be unique"
-msgstr ""
+msgstr "O nome dun préstamo debe ser único"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_account_loan_pay_amount
+#, fuzzy
 msgid "Loan pay amount"
-msgstr ""
+msgstr "Importe a pagar polo préstamo"
 
 #. module: account_loan
 #: model:ir.model,name:account_loan.model_account_loan_post
+#, fuzzy
 msgid "Loan post"
-msgstr ""
+msgstr "Contabilizar préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__product_id
+#, fuzzy
 msgid "Loan product"
-msgstr ""
+msgstr "Produto do préstamo"
 
 #. module: account_loan
 #: model:ir.actions.act_window,name:account_loan.account_loan_action
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan_generate_wizard__loan_type__loan
 #: model:ir.ui.menu,name:account_loan.account_loan_menu
 #: model:ir.ui.menu,name:account_loan.loan_menu
+#, fuzzy
 msgid "Loans"
-msgstr ""
+msgstr "Préstamos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__long_term_pending_principal_amount
+#, fuzzy
 msgid "Long Term Pending Principal Amount"
-msgstr ""
+msgstr "Importe pendente do principal a longo prazo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__long_term_principal_amount
+#, fuzzy
 msgid "Long Term Principal Amount"
-msgstr ""
+msgstr "Importe do principal a longo prazo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__long_term_loan_account_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__long_term_loan_account_id
+#, fuzzy
 msgid "Long term account"
-msgstr ""
+msgstr "Conta a longo prazo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__rate_type
+#, fuzzy
 msgid "Method of computation of the applied rate"
-msgstr ""
+msgstr "Método de cálculo do interese aplicado"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__loan_type
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__loan_type
+#, fuzzy
 msgid "Method of computation of the period annuity"
-msgstr ""
+msgstr "Método de cálculo da cota do período"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__move_ids
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__move_ids
+#, fuzzy
 msgid "Move"
-msgstr ""
+msgstr "Asento"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__move_count
+#, fuzzy
 msgid "Move Count"
-msgstr ""
+msgstr "Contador de movementos"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Moves"
-msgstr ""
+msgstr "Movementos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__name
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__rate_type__napr
+#, fuzzy
 msgid "Nominal APR"
-msgstr ""
+msgstr "Interese por porcentaxe anual nominal"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__periods
+#, fuzzy
 msgid "Number of periods that the loan will last"
-msgstr ""
+msgstr "Número de períodos que durará o préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__loan_type__interest
+#, fuzzy
 msgid "Only interest"
-msgstr ""
+msgstr "Só interese"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_post.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Only loans in draft state can be posted"
-msgstr ""
+msgstr "Só se poden contabilizar préstamos en estado borrador"
 
 #. module: account_loan
 #: model:ir.actions.act_window,name:account_loan.account_loan_pay_amount_action
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_pay_amount_form
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_post_form
+#, fuzzy
 msgid "Pay amount"
-msgstr ""
+msgstr "Importe do pagamento"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__payment_amount
+#, fuzzy
 msgid "Payment Amount"
-msgstr ""
+msgstr "Importe do pagamento"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__payment_on_first_period
+#, fuzzy
 msgid "Payment On First Period"
-msgstr ""
+msgstr "Pagamento no primeiro período"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__pending_principal_amount
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__pending_principal_amount
+#, fuzzy
 msgid "Pending Principal Amount"
-msgstr ""
+msgstr "Importe pendente do principal"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__final_pending_principal_amount
+#, fuzzy
 msgid "Pending amount of the loan after the payment"
-msgstr ""
+msgstr "Importe pendente do préstamo tras o pagamento"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__pending_principal_amount
+#, fuzzy
 msgid "Pending amount of the loan before the payment"
-msgstr ""
+msgstr "Importe pendente do préstamo antes do pagamento"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__long_term_pending_principal_amount
+#, fuzzy
 msgid ""
 "Pending amount of the loan before the payment that will not be payed in, at "
 "least, 12 months"
 msgstr ""
+"Importe pendente do préstamo antes do pagamento que non se pagará en, polo "
+"menos, 12 meses"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__method_period
+#, fuzzy
 msgid "Period Length"
-msgstr ""
+msgstr "Lonxitude do período"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__periods
+#, fuzzy
 msgid "Periods"
-msgstr ""
+msgstr "Períodos"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Post"
-msgstr ""
+msgstr "Publicar"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__post_invoice
@@ -785,271 +917,321 @@ msgstr "Factura"
 
 #. module: account_loan
 #: model:ir.actions.act_window,name:account_loan.account_loan_post_action
+#, fuzzy
 msgid "Post loan"
-msgstr ""
+msgstr "Contabilizar préstamo"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__state__posted
+#, fuzzy
 msgid "Posted"
-msgstr ""
+msgstr "Publicado"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__principal_amount
+#, fuzzy
 msgid "Principal Amount"
-msgstr ""
+msgstr "Importe do principal"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_line_tree
+#, fuzzy
 msgid "Process"
-msgstr ""
+msgstr "Proceso"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__interests_product_id
+#, fuzzy
 msgid ""
 "Product where the amount of interests will be assigned when the invoice is "
 "created"
 msgstr ""
+"Produto ao que se asignarán os intereses cando se creen as facturas "
+"relacionadas"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__product_id
+#, fuzzy
 msgid ""
 "Product where the amount of the loan will be assigned when the invoice is "
 "created"
 msgstr ""
+"Produto ao que se asignará o préstamo cando se creen as facturas relacionadas"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__rate
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__rate
+#, fuzzy
 msgid "Rate"
-msgstr ""
+msgstr "Taxa"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/models/account_loan.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Rate Change"
-msgstr ""
+msgstr "Cambio de tipo"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__rate_period
+#, fuzzy
 msgid "Rate Period"
-msgstr ""
+msgstr "Período do interese"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__rate_type
+#, fuzzy
 msgid "Rate Type"
-msgstr ""
+msgstr "Tipo de xuro"
 
 #. module: account_loan
 #: model:ir.model.fields.selection,name:account_loan.selection__account_loan__rate_type__real
+#, fuzzy
 msgid "Real rate"
-msgstr ""
+msgstr "Xuro real"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__rate_period
+#, fuzzy
 msgid "Real rate that will be applied on each period"
-msgstr ""
+msgstr "Xuro real que se aplicará en cada período"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_form
+#, fuzzy
 msgid "Reset to draft"
-msgstr ""
+msgstr "Restablecer borrador"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__residual_amount
+#, fuzzy
 msgid "Residual Amount"
-msgstr ""
+msgstr "Importe residual"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__residual_amount
+#, fuzzy
 msgid ""
 "Residual amount of the lease that must be payed on the end in order to "
 "acquire the asset"
 msgstr ""
+"O importe residual do préstamo débese pagar ao final para poder adquirir o "
+"ben"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__round_on_end
+#, fuzzy
 msgid "Round On End"
-msgstr ""
+msgstr "Redondear ao final"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_generate_wizard_form
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_increase_amount_form_view
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_pay_amount_form
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_post_form
+#, fuzzy
 msgid "Run"
-msgstr ""
+msgstr "Executar"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__short_term_loan_account_id
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__short_term_loan_account_id
+#, fuzzy
 msgid "Short term account"
-msgstr ""
+msgstr "Conta a curto prazo"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_increase_amount.py:0
 #: code:addons/account_loan/wizards/account_loan_pay_amount.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Some future invoices already exists"
-msgstr ""
+msgstr "Xa se xeraron algunhas facturas futuras do préstamo"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_increase_amount.py:0
 #: code:addons/account_loan/wizards/account_loan_pay_amount.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Some future moves already exists"
-msgstr ""
+msgstr "Xa se definiron algúns movementos futuros"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_increase_amount.py:0
 #: code:addons/account_loan/wizards/account_loan_pay_amount.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Some invoices are not created"
-msgstr ""
+msgstr "Algunhas facturas non se crearon"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/models/account_loan_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Some invoices must be created first"
-msgstr ""
+msgstr "Primeiro débense crear algunhas facturas"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_increase_amount.py:0
 #: code:addons/account_loan/wizards/account_loan_pay_amount.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Some moves are not created"
-msgstr ""
+msgstr "Algúns movementos non se crearon"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/models/account_loan_line.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Some moves must be created first"
-msgstr ""
+msgstr "Primeiro débense crear algúns movementos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__start_date
+#, fuzzy
 msgid "Start Date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__start_date
+#, fuzzy
 msgid "Start of the moves"
-msgstr ""
+msgstr "Inicio dos movementos"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__state
 #: model:ir.model.fields,field_description:account_loan.field_account_loan_line__loan_state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__method_period
+#, fuzzy
 msgid "State here the time between 2 depreciations, in months"
-msgstr ""
+msgstr "Defina aquí o tempo entre dúas depreciacións, en meses"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/wizards/account_loan_post.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The total principal amount does not match the loan amount."
-msgstr ""
+msgstr "O importe total do principal non coincide co importe do préstamo."
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan_line__payment_amount
+#, fuzzy
 msgid "Total amount that will be payed (Annuity)"
-msgstr ""
+msgstr "Importe total que se pagará (Cotas)"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_line_tree
+#, fuzzy
 msgid "Total interests"
-msgstr ""
+msgstr "Total de xuros"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__interests_amount
+#, fuzzy
 msgid "Total interests payed"
-msgstr ""
+msgstr "Total pagado en xuros"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__payment_amount
+#, fuzzy
 msgid "Total payed amount"
-msgstr ""
+msgstr "Importe total pagado"
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_line_tree
+#, fuzzy
 msgid "Total payments"
-msgstr ""
+msgstr "Total de pagamentos"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_line_tree
+#, fuzzy
 msgid "Values"
-msgstr ""
+msgstr "Valores"
 
 #. module: account_loan
 #: model:ir.model.fields,field_description:account_loan.field_account_loan__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__round_on_end
+#, fuzzy
 msgid ""
 "When checked, the differences will be applied on the last period, if it is "
 "unchecked, the annuity will be recalculated on each period."
 msgstr ""
+"Cando se marque, as diferenzas calcularanse no último período. Se non se "
+"marca, o importe recalcularase en cada período."
 
 #. module: account_loan
 #: model:ir.model.fields,help:account_loan.field_account_loan__payment_on_first_period
+#, fuzzy
 msgid "When checked, the first payment will be on start date"
-msgstr ""
+msgstr "Cando se marque, o primeiro pagamento será na data de inicio"
 
 #. module: account_loan
 #. odoo-python
 #: code:addons/account_loan/models/account_loan.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You have modified the interest rate. Click the Compute items button to "
 "update the lines. Please note that if you have manually edited these lines, "
 "those changes will be lost upon computation."
 msgstr ""
+"Modificou o tipo de xuro. Prema no botón Calcular elementos para actualizar "
+"as liñas. Teña en conta que se editou manualmente estas liñas, eses cambios "
+"perderanse ao recalcular."
 
 #. module: account_loan
 #: model_terms:ir.ui.view,arch_db:account_loan.account_loan_line_tree
+#, fuzzy
 msgid "principal_amount"
-msgstr ""
+msgstr "principal_amount"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Última modificación"
