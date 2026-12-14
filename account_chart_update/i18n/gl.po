@@ -9,111 +9,131 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-11-28 23:23+0000\n"
-"PO-Revision-Date: 2017-11-28 23:23+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2017\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (https://www.transifex.com/oca/teams/23907/gl/)\n"
 "Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_account_chart_template
+#, fuzzy
 msgid "Account Chart Template"
-msgstr ""
+msgstr "Modelo de plan de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_group_ids
+#, fuzzy
 msgid "Account Groups"
-msgstr ""
+msgstr "Grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_field_ids
+#, fuzzy
 msgid "Account fields"
-msgstr ""
+msgstr "Campos de conta"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts_account_group
+#, fuzzy
 msgid ""
 "Account group that needs to be updated (new or updated in the template)."
-msgstr ""
+msgstr "Grupo de contas que debe actualizarse (novo ou actualizado no modelo)."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account_group__update_account_group_id
+#, fuzzy
 msgid "Account group to update"
-msgstr ""
+msgstr "Grupo de contas a actualizar"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Account groups"
-msgstr ""
+msgstr "Grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_group_field_ids
+#, fuzzy
 msgid "Account groups fields"
-msgstr ""
+msgstr "Campos de grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_group_matching_ids
+#, fuzzy
 msgid "Account groups matching"
-msgstr ""
+msgstr "Correspondencia de grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts_account
+#, fuzzy
 msgid "Account that needs to be updated (new or updated in the template)."
-msgstr ""
+msgstr "Conta que necesita ser actualizada (nova ou cambiada no modelo)."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__update_account_id
+#, fuzzy
 msgid "Account to update"
-msgstr ""
+msgstr "Conta a actualizar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_ids
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Accounts"
-msgstr ""
+msgstr "Contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__account_matching_ids
+#, fuzzy
 msgid "Accounts matching"
-msgstr ""
+msgstr "Contas coincidentes"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__chart_template
+#, fuzzy
 msgid "Chart Template"
-msgstr ""
+msgstr "Modelo de plan de contas"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Chart of Accounts"
-msgstr ""
+msgstr "Plan de contas"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__code_digits
+#, fuzzy
 msgid "Code Digits"
-msgstr ""
+msgstr "Díxitos de código"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts__state__init
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Create/Update"
-msgstr ""
+msgstr "Crear/Actualizar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__create_uid
@@ -149,14 +169,16 @@ msgstr "Creado en"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__deleted_taxes
+#, fuzzy
 msgid "Deactivated taxes"
-msgstr ""
+msgstr "Impostos desactivados"
 
 #. module: account_chart_update
 #. odoo-python
 #: code:addons/account_chart_update/wizard/wizard_chart_update.py:0
+#, fuzzy
 msgid "Differences in these fields: %s."
-msgstr ""
+msgstr "Diferenzas nestes campos: %s."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__display_name
@@ -171,90 +193,116 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__display_name
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,help:account_chart_update.field_wizard_update_charts_accounts__update_account_group
+#, fuzzy
 msgid ""
 "Existing account groups are updated. Account groups are searched by "
 "prefix_code_start."
 msgstr ""
+"Actualízanse os grupos de contas existentes. Os grupos de contas búscanse "
+"por prefix_code_start."
 
 #. module: account_chart_update
 #: model:ir.model.fields,help:account_chart_update.field_wizard_update_charts_accounts__update_account
+#, fuzzy
 msgid "Existing accounts are updated. Accounts are searched by code."
-msgstr ""
+msgstr "As contas existentes serán actualizadas. As contas búscanse por código."
 
 #. module: account_chart_update
 #: model:ir.model.fields,help:account_chart_update.field_wizard_update_charts_accounts__update_fiscal_position
+#, fuzzy
 msgid ""
 "Existing fiscal positions are updated. Fiscal positions are searched by name."
 msgstr ""
+"As posicións fiscais existentes serán actualizadas. As posicións fiscais "
+"búscanse por nome."
 
 #. module: account_chart_update
 #: model:ir.model.fields,help:account_chart_update.field_wizard_update_charts_accounts__update_tax_group
+#, fuzzy
 msgid "Existing tax groups are updated. Tax group are searched by name."
 msgstr ""
+"Os grupos de impostos existentes actualízanse. Os grupos de impostos "
+"búscanse por nome."
 
 #. module: account_chart_update
 #: model:ir.model.fields,help:account_chart_update.field_wizard_update_charts_accounts__update_tax
+#, fuzzy
 msgid "Existing taxes are updated. Taxes are searched by name."
 msgstr ""
+"Os impostos existentes serán actualizados. Os impostos búscanse por nome."
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Field options"
-msgstr ""
+msgstr "Opcións de campos"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_ir_model_fields
+#, fuzzy
 msgid "Fields"
-msgstr ""
+msgstr "Campos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__fp_field_ids
+#, fuzzy
 msgid "Fiscal position fields"
-msgstr ""
+msgstr "Campos de posicións fiscais"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts_fiscal_position
+#, fuzzy
 msgid ""
 "Fiscal position that needs to be updated (new or updated in the template)."
 msgstr ""
+"Posición fiscal que necesita ser actualizada (nova ou modificada no modelo)."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__update_fiscal_position_id
+#, fuzzy
 msgid "Fiscal position to update"
-msgstr ""
+msgstr "Posición fiscal a actualizar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__fiscal_position_ids
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Fiscal positions"
-msgstr ""
+msgstr "Posicións fiscais"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__fp_matching_ids
+#, fuzzy
 msgid "Fiscal positions matching"
-msgstr ""
+msgstr "Emparellamento de posicións fiscais"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "General options"
-msgstr ""
+msgstr "Opcións xerais"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid ""
 "Here you can select the fields you want to check if\n"
 "                            they have been updated in the templates."
 msgstr ""
+"Aquí pode seleccionar os campos que queira comprobar se\n"
+"                            foron actualizados nos modelos."
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Here you can set the matching order."
-msgstr ""
+msgstr "Aquí pode elixir a orde de emparellamento."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__id
@@ -274,6 +322,7 @@ msgstr "ID"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid ""
 "If you leave these options set, the wizard will\n"
 "                                not just create new records, but also "
@@ -281,6 +330,11 @@ msgid ""
 "                                records with changes (i.e. different tax "
 "amount)"
 msgstr ""
+"Se deixa estas opcións establecidas, o asistente \n"
+"                                 non só creará novos rexistros, senón que "
+"tamén actualizará \n"
+"                                rexistros con cambios (por exemplo, importe "
+"de imposto diferente)"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__write_uid
@@ -316,13 +370,15 @@ msgstr "Última actualización en"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Log"
-msgstr ""
+msgstr "Rexistrar"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Matching"
-msgstr ""
+msgstr "Conciliación"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__matching_value
@@ -331,97 +387,115 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__matching_value
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_group_matching__matching_value
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__matching_value
+#, fuzzy
 msgid "Matching Value"
-msgstr ""
+msgstr "Valor a emparellar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__log
+#, fuzzy
 msgid "Messages and Errors"
-msgstr ""
+msgstr "Mensaxes e erros"
 
 #. module: account_chart_update
 #. odoo-python
 #: code:addons/account_chart_update/wizard/wizard_chart_update.py:0
+#, fuzzy
 msgid "Missing XML-ID."
-msgstr ""
+msgstr "XML-ID baleiros."
 
 #. module: account_chart_update
 #. odoo-python
 #: code:addons/account_chart_update/wizard/wizard_chart_update.py:0
+#, fuzzy
 msgid "Name or description not found."
-msgstr ""
+msgstr "Nome ou descrición non atopada."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__new_account_groups
+#, fuzzy
 msgid "New Account Groups"
-msgstr ""
+msgstr "Novos grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__new_accounts
+#, fuzzy
 msgid "New Accounts"
-msgstr ""
+msgstr "Contas novas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__new_tax_groups
+#, fuzzy
 msgid "New Tax Groups"
-msgstr ""
+msgstr "Novos grupos de impostos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__new_taxes
+#, fuzzy
 msgid "New Taxes"
-msgstr ""
+msgstr "Impostos novos"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account__type__new
+#, fuzzy
 msgid "New account"
-msgstr ""
+msgstr "Nova conta"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account_group__type__new
+#, fuzzy
 msgid "New account group"
-msgstr ""
+msgstr "Novo grupo de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_fiscal_position__type__new
+#, fuzzy
 msgid "New fiscal position"
-msgstr ""
+msgstr "Nova posición fiscal"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__new_fps
+#, fuzzy
 msgid "New fiscal positions"
-msgstr ""
+msgstr "Novas posicións fiscais"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_tax__type__new
+#, fuzzy
 msgid "New tax"
-msgstr ""
+msgstr "Novo imposto"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_tax_group__type__new
+#, fuzzy
 msgid "New tax group"
-msgstr ""
+msgstr "Novo grupo de impostos"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Next"
-msgstr ""
+msgstr "Seguinte"
 
 #. module: account_chart_update
 #. odoo-python
 #: code:addons/account_chart_update/wizard/wizard_chart_update.py:0
+#, fuzzy
 msgid "No account found with this code."
-msgstr ""
+msgstr "Non se atopou ningunha conta con este código."
 
 #. module: account_chart_update
 #. odoo-python
 #: code:addons/account_chart_update/wizard/wizard_chart_update.py:0
+#, fuzzy
 msgid "No fiscal position found with this name."
-msgstr ""
+msgstr "Non se atopou ningunha posición fiscal con este nome."
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Note: Only the changed fields are updated."
-msgstr ""
+msgstr "Nota: Só se actualizan os campos cambiados."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__notes
@@ -429,38 +503,45 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__notes
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__notes
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__notes
+#, fuzzy
 msgid "Notes"
-msgstr ""
+msgstr "Notas"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Previous"
-msgstr ""
+msgstr "Anterior"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Records to create/update"
-msgstr ""
+msgstr "Rexistros a crear/actualizar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__rejected_new_account_number
+#, fuzzy
 msgid "Rejected New Account Number"
-msgstr ""
+msgstr "Novo número de conta rexeitado"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__rejected_updated_account_number
+#, fuzzy
 msgid "Rejected Updated Account Number"
-msgstr ""
+msgstr "Número de conta actualizado rexeitado"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.res_config_settings_view_form
+#, fuzzy
 msgid "Reload for new elements"
-msgstr ""
+msgstr "Recargar para novos elementos"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts__state__ready
+#, fuzzy
 msgid "Select records to update"
-msgstr ""
+msgstr "Seleccione rexistros a actualizar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__sequence
@@ -469,104 +550,127 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_matching__sequence
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_group_matching__sequence
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_tax_matching__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__state
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Summary of created objects"
-msgstr ""
+msgstr "Resumo de obxectos creados"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Summary of updated objects"
-msgstr ""
+msgstr "Resumo de obxectos actualizados"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Tax Group"
-msgstr ""
+msgstr "Grupo de impostos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__tax_field_ids
+#, fuzzy
 msgid "Tax fields"
-msgstr ""
+msgstr "Campos de imposto"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__tax_group_matching_ids
+#, fuzzy
 msgid "Tax goups matching"
-msgstr ""
+msgstr "Coincidencia de grupos de impostos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__tax_group_field_ids
+#, fuzzy
 msgid "Tax group fields"
-msgstr ""
+msgstr "Campos do grupo de impostos"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts_tax_group
+#, fuzzy
 msgid "Tax group that needs to be updated (new or updated in the template)."
 msgstr ""
+"Grupo de impostos que cómpre actualizar (novo ou actualizado no modelo)."
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__update_tax_group_id
+#, fuzzy
 msgid "Tax group to update"
-msgstr ""
+msgstr "Grupo de impostos a actualizar"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Tax groups"
-msgstr ""
+msgstr "Grupos de impostos"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts_tax
+#, fuzzy
 msgid "Tax that needs to be updated (new or updated in the template)."
-msgstr ""
+msgstr "Imposto que cómpre actualizar (novo ou modificado no modelo)."
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_tax__type__deleted
+#, fuzzy
 msgid "Tax to deactivate"
-msgstr ""
+msgstr "Imposto a desactivar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__update_tax_id
+#, fuzzy
 msgid "Tax to update"
-msgstr ""
+msgstr "Imposto a actualizar"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__tax_group_ids
+#, fuzzy
 msgid "Taxe Groups"
-msgstr ""
+msgstr "Grupos de impostos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__tax_ids
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Taxes"
-msgstr ""
+msgstr "Impostos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__tax_matching_ids
+#, fuzzy
 msgid "Taxes matching"
-msgstr ""
+msgstr "Emparellamento de impostos"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid ""
 "This wizard will update your accounts, taxes and\n"
 "                            fiscal positions according to the selected "
 "chart\n"
 "                            template"
 msgstr ""
+"Este asistente actualizará as súas contas, impostos e \n"
+"                            posicións fiscais de acordo co plan\n"
+"                             de contas seleccionado"
 
 #. module: account_chart_update
 #. odoo-python
 #: code:addons/account_chart_update/wizard/wizard_chart_update.py:0
+#, fuzzy
 msgid "To deactivate: not in the template"
-msgstr ""
+msgstr "A desactivar: non está no modelo"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__type
@@ -574,29 +678,34 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__type
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__type
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__type_tax_use
+#, fuzzy
 msgid "Type Tax Use"
-msgstr ""
+msgstr "tipo de uso do imposto"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__update_account_group
+#, fuzzy
 msgid "Update account groups"
-msgstr ""
+msgstr "Actualizar grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__update_account
+#, fuzzy
 msgid "Update accounts"
-msgstr ""
+msgstr "Actualizar contas"
 
 #. module: account_chart_update
 #: model:ir.actions.act_window,name:account_chart_update.action_wizard_update_chart
 #: model_terms:ir.ui.view,arch_db:account_chart_update.res_config_settings_view_form
+#, fuzzy
 msgid "Update chart of accounts"
-msgstr ""
+msgstr "Actualizar plan de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_account_group_matching__update_chart_wizard_id
@@ -610,118 +719,141 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__update_chart_wizard_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__update_chart_wizard_id
+#, fuzzy
 msgid "Update chart wizard"
-msgstr ""
+msgstr "Asistente de actualización do plan de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__update_fiscal_position
+#, fuzzy
 msgid "Update fiscal positions"
-msgstr ""
+msgstr "Actualizar posicións fiscais"
 
 #. module: account_chart_update
 #: model_terms:ir.ui.view,arch_db:account_chart_update.view_update_multi_chart
+#, fuzzy
 msgid "Update records?"
-msgstr ""
+msgstr "Actualizar rexistros?"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__update_tax_group
+#, fuzzy
 msgid "Update taxe groups"
-msgstr ""
+msgstr "Actualizar grupos de impostos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__update_tax
+#, fuzzy
 msgid "Update taxes"
-msgstr ""
+msgstr "Actualizar impostos"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_account_groups
+#, fuzzy
 msgid "Updated Account Groups"
-msgstr ""
+msgstr "Actualizar grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_accounts
+#, fuzzy
 msgid "Updated Accounts"
-msgstr ""
+msgstr "Contas actualizadas"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_tax_groups
+#, fuzzy
 msgid "Updated Tax Groups"
-msgstr ""
+msgstr "Grupos de impostos actualizados"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_taxes
+#, fuzzy
 msgid "Updated Taxes"
-msgstr ""
+msgstr "Impostos actualizados"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account_group__type__updated
+#, fuzzy
 msgid "Updated accoung group"
-msgstr ""
+msgstr "Grupo de contas actualizado"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_account__type__updated
+#, fuzzy
 msgid "Updated account"
-msgstr ""
+msgstr "Conta actualizada"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_fiscal_position__type__updated
+#, fuzzy
 msgid "Updated fiscal position"
-msgstr ""
+msgstr "Posición fiscal actualizada"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts__updated_fps
+#, fuzzy
 msgid "Updated fiscal positions"
-msgstr ""
+msgstr "Posicións fiscais actualizadas"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_tax__type__updated
+#, fuzzy
 msgid "Updated tax"
-msgstr ""
+msgstr "Imposto actualizado"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts_tax_group__type__updated
+#, fuzzy
 msgid "Updated tax group"
-msgstr ""
+msgstr "Grupo de impostos actualizado"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_account_group_matching
+#, fuzzy
 msgid "Wizard Account Group Matching"
-msgstr ""
+msgstr "Asistente de correspondencia de grupos de contas"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_account_matching
+#, fuzzy
 msgid "Wizard Account Matching"
-msgstr ""
+msgstr "Asistente de emparellamento de contas"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_fp_matching
+#, fuzzy
 msgid "Wizard Fiscal Position Matching"
-msgstr ""
+msgstr "Asistente de emparellamento de posicións fiscais"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_matching
+#, fuzzy
 msgid "Wizard Matching"
-msgstr ""
+msgstr "Asistente de emparellamentos"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_tax_group_matching
+#, fuzzy
 msgid "Wizard Tax Group Matching"
-msgstr ""
+msgstr "Asistente de coincidencia de grupos de impostos"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_tax_matching
+#, fuzzy
 msgid "Wizard Tax Matching"
-msgstr ""
+msgstr "Asistente de emparellamento de impostos"
 
 #. module: account_chart_update
 #: model:ir.model,name:account_chart_update.model_wizard_update_charts_accounts
+#, fuzzy
 msgid "Wizard Update Charts Accounts"
-msgstr ""
+msgstr "Asistente de actualización do plan de contas"
 
 #. module: account_chart_update
 #: model:ir.model.fields.selection,name:account_chart_update.selection__wizard_update_charts_accounts__state__done
+#, fuzzy
 msgid "Wizard completed"
-msgstr ""
+msgstr "Asistente completado"
 
 #. module: account_chart_update
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_account__xml_id
@@ -729,8 +861,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_fiscal_position__xml_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax__xml_id
 #: model:ir.model.fields,field_description:account_chart_update.field_wizard_update_charts_accounts_tax_group__xml_id
+#, fuzzy
 msgid "Xml"
-msgstr ""
+msgstr "XML"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Última modificación"
