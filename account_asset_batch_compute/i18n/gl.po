@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:14+0000\n"
+"PO-Revision-Date: 2026-12-14 16:16+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_asset_batch_compute
 #: model:ir.model,name:account_asset_batch_compute.model_account_asset
@@ -41,6 +41,6 @@ msgstr "Creando traballos para crear movementos de activos a {}"
 #. module: account_asset_batch_compute
 #. odoo-python
 #: code:addons/account_asset_batch_compute/models/account_asset.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Creating move for asset with id {rec_id} to {date_end}"
-msgstr "Creando movemento de activo con ide {rec_id} a {date_end}"
+msgstr "Creando movemento para o activo co id {rec_id} ata {date_end}"
