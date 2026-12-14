@@ -9,15 +9,15 @@ msgstr ""
 "Project-Id-Version: Odoo Server 10.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2018-02-01 03:44+0000\n"
-"PO-Revision-Date: 2023-11-03 14:36+0000\n"
-"Last-Translator: Alexis de Lattre <alexis@via.ecp.fr>\n"
+"PO-Revision-Date: 2026-12-14 06:46+0000\n"
+"Last-Translator: Guillaume Masson <guillaume.masson@meta-it.fr>\n"
 "Language-Team: French (https://www.transifex.com/oca/teams/23907/fr/)\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_move_template
 #: model:ir.model.fields,help:account_move_template.field_account_move_template_run__overwrite
@@ -54,7 +54,7 @@ msgstr "Compte"
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__opt_account_id
 msgid "Account if Negative"
-msgstr ""
+msgstr "Compte si négatif"
 
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template__active
@@ -70,7 +70,7 @@ msgstr "Montant"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__analytic_distribution
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__analytic_distribution
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Répartition analytique"
 
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__analytic_precision
@@ -176,7 +176,7 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__distribution_analytic_account_ids
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__distribution_analytic_account_ids
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Compte analytique de répartition"
 
 #. module: account_move_template
 #. odoo-python
@@ -271,12 +271,14 @@ msgid ""
 "Journal entry created from template <a href=# data-oe-"
 "model=account.move.template data-oe-id=%(template_id)d>%(template_name)s</a>."
 msgstr ""
+"Pièce comptable créée à partir du modèle <a href=# data-oe-"
+"model=account.move.template data-oe-id=%(template_id)d>%(template_name)s</a>."
 
 #. module: account_move_template
 #. odoo-python
 #: code:addons/account_move_template/wizard/account_move_template_run.py:0
 msgid "Keys must be line sequence i.e. L1, L2, ..."
-msgstr ""
+msgstr "Les clés doivent être des séquences de ligne, c.-à-d. L1, L2, ..."
 
 #. module: account_move_template
 #: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_line_form
