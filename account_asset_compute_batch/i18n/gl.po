@@ -6,458 +6,560 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__date_end
+#, fuzzy
 msgid "All depreciation lines prior to this date will be computed"
-msgstr ""
+msgstr "Todas as liñas de amortización anteriores a esta data calcularanse"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch_profile_report__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: account_asset_compute_batch
 #. odoo-python
 #: code:addons/account_asset_compute_batch/wizard/account_asset_compute.py:0
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.search_account_asset_compute_batch_filter
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.view_account_asset_compute_batch_form
+#, fuzzy
 msgid "Asset Compute Batch"
-msgstr ""
+msgstr "Lote de cálculo de activos"
 
 #. module: account_asset_compute_batch
 #: model:ir.actions.server,name:account_asset_compute_batch.ir_cron_auto_compute_draft_batch_ir_actions_server
+#, fuzzy
 msgid ""
 "Asset Compute Batch; Post draft batches with auto_compute set to True up to "
 "today"
 msgstr ""
+"Lote de cálculo de activos; publicar os lotes en borrador con auto_compute "
+"definido como True ata hoxe"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch_profile_report__profile_id
+#, fuzzy
 msgid "Asset Profile"
-msgstr ""
+msgstr "Categoría do activo"
 
 #. module: account_asset_compute_batch
 #: model:ir.model,name:account_asset_compute_batch.model_account_asset_line
+#, fuzzy
 msgid "Asset depreciation table line"
-msgstr ""
+msgstr "Liña da táboa de amortización do activo"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__auto_compute
+#, fuzzy
 msgid "Auto Compute"
-msgstr ""
+msgstr "Cálculo automático"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__auto_compute
+#, fuzzy
 msgid "Auto compute draft batches with 'Date' up to today, by cron job"
 msgstr ""
+"Calcular automaticamente os lotes en borrador coa 'Data' ata hoxe, mediante "
+"unha acción planificada"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute__batch_name
+#, fuzzy
 msgid "Batch Name"
-msgstr ""
+msgstr "Nome do lote"
 
 #. module: account_asset_compute_batch
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.search_account_asset_compute_batch_filter
+#, fuzzy
 msgid "Batch Number"
-msgstr ""
+msgstr "Número de lote"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.constraint,message:account_asset_compute_batch.constraint_account_asset_compute_batch_name_uniq
+#, fuzzy
 msgid "Batch name must be unique!"
-msgstr ""
+msgstr "O nome do lote debe ser único!"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_asset_compute_batch
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.view_account_asset_compute_batch_form
+#, fuzzy
 msgid "Compute"
-msgstr ""
+msgstr "Calcular"
 
 #. module: account_asset_compute_batch
 #: model:ir.actions.act_window,name:account_asset_compute_batch.account_asset_compute_batch_action
 #: model:ir.ui.menu,name:account_asset_compute_batch.account_asset_compute_batch_menu
+#, fuzzy
 msgid "Compute Asset Batch"
-msgstr ""
+msgstr "Calcular lote de activos"
 
 #. module: account_asset_compute_batch
 #: model:ir.model,name:account_asset_compute_batch.model_account_asset_compute
+#, fuzzy
 msgid "Compute Assets"
-msgstr ""
+msgstr "Calcular amortizacións"
 
 #. module: account_asset_compute_batch
 #. odoo-python
 #: code:addons/account_asset_compute_batch/models/account_asset_compute_batch.py:0
+#, fuzzy
 msgid "Compute Assets errors"
-msgstr ""
+msgstr "Erros no cálculo dos activos"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch_profile_report__compute_batch_id
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_move_line__compute_batch_id
+#, fuzzy
 msgid "Compute Batch"
-msgstr ""
+msgstr "Lote de cálculo"
 
 #. module: account_asset_compute_batch
 #: model:ir.model,name:account_asset_compute_batch.model_account_asset_compute_batch
+#, fuzzy
 msgid "Compute Depreciation Batch"
-msgstr ""
+msgstr "Lote de cálculo de amortizacións"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields.selection,name:account_asset_compute_batch.selection__account_asset_compute_batch__state__computed
+#, fuzzy
 msgid "Computed"
-msgstr ""
+msgstr "Calculado"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute__use_batch
+#, fuzzy
 msgid "Create Batch"
-msgstr ""
+msgstr "Crear lote"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__currency_id
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch_profile_report__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__delay_post
+#, fuzzy
 msgid ""
 "Dalay account posting of newly created journaly entries, by setting "
 "auto_post='at_date', to be posted by cron job"
 msgstr ""
+"Atrasar a publicación contable dos asentos contables recentemente creados, "
+"establecendo auto_post='at_date', para que os publique unha acción "
+"planificada"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__date_end
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute__delay_compute
+#, fuzzy
 msgid "Delay Compute Asset"
-msgstr ""
+msgstr "Atrasar o cálculo de activos"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__delay_post
+#, fuzzy
 msgid "Delay Posting"
-msgstr ""
+msgstr "Atrasar a publicación"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__depre_amount
+#, fuzzy
 msgid "Depreciation Amount"
-msgstr ""
+msgstr "Importe de amortización"
 
 #. module: account_asset_compute_batch
 #: model:ir.model,name:account_asset_compute_batch.model_account_asset_compute_batch_profile_report
+#, fuzzy
 msgid "Depreciation Amount by Profile"
-msgstr ""
+msgstr "Importe de amortización por perfil"
 
 #. module: account_asset_compute_batch
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.view_account_asset_compute_batch_form
+#, fuzzy
 msgid "Depreciation By Profile"
-msgstr ""
+msgstr "Amortización por perfil"
 
 #. module: account_asset_compute_batch
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.view_account_asset_compute_batch_form
+#, fuzzy
 msgid "Depreciations"
-msgstr ""
+msgstr "Amortizacións"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute__description
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__display_name
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch_profile_report__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields.selection,name:account_asset_compute_batch.selection__account_asset_compute_batch__state__draft
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: account_asset_compute_batch
 #. odoo-python
 #: code:addons/account_asset_compute_batch/models/account_asset_compute_batch.py:0
+#, fuzzy
 msgid ""
 "Error while processing batches %(batch_ref)s: \n"
 "\n"
 "%(tb)s"
 msgstr ""
+"Erro mentres se procesan os lotes %(batch_ref)s: \n"
+"\n"
+"%(tb)s"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields.selection,name:account_asset_compute_batch.selection__account_asset_compute_batch__state__exception
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.view_account_asset_compute_batch_form
+#, fuzzy
 msgid "Exception"
-msgstr ""
+msgstr "Excepción"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__note
+#, fuzzy
 msgid "Exception Error"
-msgstr ""
+msgstr "Erro de excepción"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__id
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch_profile_report__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute__batch_name
+#, fuzzy
 msgid "If batch name is specified, computation will be tracked by a batch"
-msgstr ""
+msgstr "Se se especifica un nome de lote, o cálculo rexistrarase por lotes"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: account_asset_compute_batch
 #. odoo-python
 #: code:addons/account_asset_compute_batch/models/account_asset_compute_batch.py:0
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.view_account_asset_compute_batch_form
+#, fuzzy
 msgid "Journal Entries"
-msgstr ""
+msgstr "Asentos contables"
 
 #. module: account_asset_compute_batch
 #: model:ir.model,name:account_asset_compute_batch.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_asset_compute_batch
 #: model:ir.model,name:account_asset_compute_batch.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_asset_compute_batch
 #. odoo-python
 #: code:addons/account_asset_compute_batch/models/account_asset_compute_batch.py:0
+#, fuzzy
 msgid "Journal Items"
-msgstr ""
+msgstr "Apuntes contables"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__move_line_ids
+#, fuzzy
 msgid "Move Line"
-msgstr ""
+msgstr "Liña de movemento"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: account_asset_compute_batch
 #. odoo-python
 #: code:addons/account_asset_compute_batch/models/account_asset_compute_batch.py:0
+#, fuzzy
 msgid "Only draft batch can be deleted!"
-msgstr ""
+msgstr "Só se pode eliminar un lote en borrador!"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__profile_report
+#, fuzzy
 msgid "Profile Report"
-msgstr ""
+msgstr "Informe do perfil"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute__profile_ids
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__profile_ids
+#, fuzzy
 msgid "Profiles"
-msgstr ""
+msgstr "Perfís"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__profile_ids
+#, fuzzy
 msgid "Selected asset to run depreciation. Run all profiles if left blank."
 msgstr ""
+"Activo seleccionado para executar a amortización. Execútanse todos os perfís "
+"se se deixa baleiro."
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: account_asset_compute_batch
 #: model_terms:ir.ui.view,arch_db:account_asset_compute_batch.view_account_asset_compute_batch_list
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute__use_batch
+#, fuzzy
 msgid "Use batch opton"
-msgstr ""
+msgstr "Usar a opción de lote"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,field_description:account_asset_compute_batch.field_account_asset_compute_batch__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: account_asset_compute_batch
 #: model:ir.model.fields,help:account_asset_compute_batch.field_account_asset_compute_batch__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
