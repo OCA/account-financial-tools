@@ -6,236 +6,293 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_lock_to_date
 #. odoo-python
 #: code:addons/account_lock_to_date/models/res_company.py:0
+#, fuzzy
 msgid "A new Hard Lock To Date must be prior (or equal) to the previous one."
 msgstr ""
+"Unha nova data de bloqueo definitivo debe ser anterior (ou igual) á anterior."
 
 #. module: account_lock_to_date
 #: model:ir.model,name:account_lock_to_date.model_account_lock_exception
+#, fuzzy
 msgid "Account Lock Exception"
-msgstr ""
+msgstr "Excepción de peche contable"
 
 #. module: account_lock_to_date
 #: model:ir.model,name:account_lock_to_date.model_account_update_lock_to_date
+#, fuzzy
 msgid "Account Update Lock_to_date"
-msgstr ""
+msgstr "Actualización da conta Lock_to_date"
 
 #. module: account_lock_to_date
 #: model_terms:ir.ui.view,arch_db:account_lock_to_date.account_update_lock_to_date_form_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: account_lock_to_date
 #: model:ir.model,name:account_lock_to_date.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_lock_exception__fiscalyear_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__fiscalyear_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__fiscalyear_lock_to_date
 #: model:ir.model.fields.selection,name:account_lock_to_date.selection__account_lock_exception__lock_date_field__fiscalyear_lock_to_date
+#, fuzzy
 msgid "Global Lock To Date"
-msgstr ""
+msgstr "Data de bloqueo global"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__hard_lock_to_date
+#, fuzzy
 msgid "Hard Lock To Date"
-msgstr ""
+msgstr "Data de bloqueo definitivo"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_lock_to_date
 #: model:ir.model,name:account_lock_to_date.model_account_move
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_update_lock_to_date__hard_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_res_company__hard_lock_to_date
+#, fuzzy
 msgid "Like the \"Global Lock Date\", but no exceptions are possible."
-msgstr ""
+msgstr "Como a \"Data de bloqueo global\", pero non son posibles excepcións."
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_lock_exception__lock_date_field
+#, fuzzy
 msgid "Lock Date Field"
-msgstr ""
+msgstr "Campo de data de bloqueo"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__hard_lock_to_date
+#, fuzzy
 msgid "Lock To Date"
-msgstr ""
+msgstr "Bloquear ata a data"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_update_lock_to_date__fiscalyear_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_res_company__fiscalyear_lock_to_date
+#, fuzzy
 msgid ""
 "No users can edit accounts posterior to this date. Use it for fiscal year "
 "locking for example."
 msgstr ""
+"Ningún usuario pode editar contas posteriores a esta data. Úselo, por "
+"exemplo, para bloquear o exercicio fiscal."
 
 #. module: account_lock_to_date
 #. odoo-python
 #: code:addons/account_lock_to_date/models/account_lock_exception.py:0
+#, fuzzy
 msgid "Operation not supported"
-msgstr ""
+msgstr "Operación non admitida"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_update_lock_to_date__purchase_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_res_company__purchase_lock_to_date
+#, fuzzy
 msgid ""
 "Prevents creation and modification of entries in purchase journals posterior"
 " to the defined date inclusive."
 msgstr ""
+"Impide a creación e a modificación de asentos en diarios de compra "
+"posteriores á data definida, incluída."
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_update_lock_to_date__sale_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_res_company__sale_lock_to_date
+#, fuzzy
 msgid ""
 "Prevents creation and modification of entries in sales journals posterior to"
 " the defined date inclusive."
 msgstr ""
+"Impide a creación e a modificación de asentos en diarios de venda "
+"posteriores á data definida, incluída."
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_lock_exception__purchase_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__purchase_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__purchase_lock_to_date
 #: model:ir.model.fields.selection,name:account_lock_to_date.selection__account_lock_exception__lock_date_field__purchase_lock_to_date
+#, fuzzy
 msgid "Purchase Lock To Date"
-msgstr ""
+msgstr "Bloqueo de compras ata a data"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_lock_exception__sale_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_account_update_lock_to_date__sale_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__sale_lock_to_date
 #: model:ir.model.fields.selection,name:account_lock_to_date.selection__account_lock_exception__lock_date_field__sale_lock_to_date
+#, fuzzy
 msgid "Sales Lock To Date"
-msgstr ""
+msgstr "Bloqueo de vendas ata a data"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_lock_exception__lock_date_field
+#, fuzzy
 msgid "Technical field identifying the changed lock date"
-msgstr ""
+msgstr "Campo técnico que identifica a data de bloqueo modificada"
 
 #. module: account_lock_to_date
 #. odoo-python
 #: code:addons/account_lock_to_date/models/res_company.py:0
+#, fuzzy
 msgid "The Hard Lock Date cannot be removed."
-msgstr ""
+msgstr "Non se pode eliminar a data de bloqueo permanente."
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_lock_exception__fiscalyear_lock_to_date
+#, fuzzy
 msgid ""
 "The date the Global Lock To Date is set to by this exception. If the lock to"
 " date is not changed it is set to False."
 msgstr ""
+"A data á que esta excepción establece o bloqueo global ata a data. Se o "
+"bloqueo ata a data non se modifica, establécese en False."
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_lock_exception__purchase_lock_to_date
+#, fuzzy
 msgid ""
 "The date the Purchase Lock To Date is set to by this exception. If the lock "
 "to date is not changed it is set to False."
 msgstr ""
+"A data á que esta excepción establece o bloqueo de compras ata a data. Se o "
+"bloqueo ata a data non se modifica, establécese en False."
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,help:account_lock_to_date.field_account_lock_exception__sale_lock_to_date
+#, fuzzy
 msgid ""
 "The date the Sale Lock To Date is set to by this exception. If the lock to "
 "date is not changed it is set to False."
 msgstr ""
+"A data á que esta excepción establece o bloqueo de vendas ata a data. Se o "
+"bloqueo ata a data non se modifica, establécese en False."
 
 #. module: account_lock_to_date
 #. odoo-python
 #: code:addons/account_lock_to_date/models/res_company.py:0
+#, fuzzy
 msgid ""
 "There are still unposted entries in the period to date you want to hard "
 "lock. You should either post or delete them."
 msgstr ""
+"Aínda hai asentos sen publicar no período ata a data que quere bloquear de "
+"forma ríxida. Debe publicalos ou eliminalos."
 
 #. module: account_lock_to_date
 #: model_terms:ir.ui.view,arch_db:account_lock_to_date.account_update_lock_to_date_form_view
+#, fuzzy
 msgid "Update"
-msgstr ""
+msgstr "Actualizar"
 
 #. module: account_lock_to_date
 #: model:ir.actions.act_window,name:account_lock_to_date.account_update_lock_to_date_act_window
 #: model:ir.ui.menu,name:account_lock_to_date.account_update_lock_to_date_menu
+#, fuzzy
 msgid "Update accounting lock to dates"
-msgstr ""
+msgstr "Actualizar o bloqueo contable a datas"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__user_fiscalyear_lock_to_date
+#, fuzzy
 msgid "User Fiscalyear Lock To Date"
-msgstr ""
+msgstr "Bloqueo do exercicio fiscal do usuario ata a data"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__user_hard_lock_to_date
+#, fuzzy
 msgid "User Hard Lock To Date"
-msgstr ""
+msgstr "Bloqueo ríxido do usuario ata a data"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__user_purchase_lock_to_date
+#, fuzzy
 msgid "User Purchase Lock To Date"
-msgstr ""
+msgstr "Bloqueo de compras do usuario ata a data"
 
 #. module: account_lock_to_date
 #: model:ir.model.fields,field_description:account_lock_to_date.field_res_company__user_sale_lock_to_date
+#, fuzzy
 msgid "User Sale Lock To Date"
-msgstr ""
+msgstr "Bloqueo de vendas do usuario ata a data"
 
 #. module: account_lock_to_date
 #. odoo-python
 #: code:addons/account_lock_to_date/wizards/account_update_lock_to_date.py:0
+#, fuzzy
 msgid "You are not allowed to execute this action."
-msgstr ""
+msgstr "Non está autorizado a realizar esta acción."
 
 #. module: account_lock_to_date
 #. odoo-python
 #: code:addons/account_lock_to_date/models/account_move.py:0
+#, fuzzy
 msgid ""
 "You cannot add/modify entries posterior to and inclusive of: "
 "%(lock_date_info)s."
 msgstr ""
+"Non pode engadir/modificar asentos posteriores á data indicada, incluída: %"
+"(lock_date_info)s."
