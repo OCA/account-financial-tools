@@ -6,32 +6,47 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid ""
 "<span class=\"help-block text-danger\" colspan=\"2\" invisible=\"not is_credit_account_deprecated\">\n"
 "                                  This account in deprecated! The reconciliation will be NOT possible.\n"
 "                            </span>"
 msgstr ""
+"<span class=\"help-block text-danger\" colspan=\"2\" invisible=\"not "
+"is_credit_account_deprecated\">\n"
+"                                  Esta conta está obsoleta. A conciliación "
+"NON será posible!\n"
+"                            </span>"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid ""
 "<span class=\"help-block text-danger\" colspan=\"2\" invisible=\"not is_debit_account_deprecated\">\n"
 "                                  This account in deprecated! The reconciliation will be NOT possible.\n"
 "                            </span>"
 msgstr ""
+"<span class=\"help-block text-danger\" colspan=\"2\" invisible=\"not "
+"is_debit_account_deprecated\">\n"
+"                                  Esta conta está obsoleta. A conciliación "
+"NON será posible!\n"
+"                            </span>"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid ""
 "<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in ['out_invoice','in_refund']\">\n"
 "                                      The Balance Sheet account used for the spreading.<br/>This account is the counterpart of the account in the invoice line.\n"
@@ -40,9 +55,22 @@ msgid ""
 "                                      The Expense account in the vendor bill line.<br/>Usually the same account of the vendor bill line.\n"
 "                                </span>"
 msgstr ""
+"<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in "
+"['out_invoice','in_refund']\">\n"
+"                                      A conta do balance xeral utilizada "
+"para a periodificación.<br/>Esta conta é a contrapartida da conta na liña da "
+"factura.\n"
+"                                </span>\n"
+"                                <span class=\"help-block\" colspan=\"2\" "
+"invisible=\"invoice_type not in ['in_invoice','out_refund']\">\n"
+"                                      A conta de gastos na liña da factura "
+"do provedor.<br/>Xeralmente, é a mesma conta que a da liña da factura do "
+"provedor.\n"
+"                                </span>"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid ""
 "<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in ['out_invoice','in_refund']\">\n"
 "                                      The Balance Sheet account.<br/>This is the account in the invoice line.\n"
@@ -51,9 +79,19 @@ msgid ""
 "                                      The Expense account used for the spreading.<br/>This account is the counterpart of the account of the vendor bill line.\n"
 "                                </span>"
 msgstr ""
+"<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in "
+"['out_invoice','in_refund']\">\n"
+"    A conta do balance xeral.<br/>Esta é a conta na liña da factura.\n"
+"</span>\n"
+"<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in "
+"['in_invoice','out_refund']\">\n"
+"    A conta de gastos utilizada para a periodificación.<br/>Esta conta é a "
+"contrapartida da conta na liña da factura do provedor.\n"
+"</span>"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid ""
 "<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in ['out_invoice','in_refund']\">\n"
 "                                      The Revenue account in the invoice line.<br/>Usually the same account of the invoice line.\n"
@@ -62,9 +100,20 @@ msgid ""
 "                                      The Balance Sheet account used for the spreading.<br/>This account is the counterpart of the account in the vendor bill line.\n"
 "                                </span>"
 msgstr ""
+"<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in "
+"['out_invoice','in_refund']\">\n"
+"                        Conta de ingresos na liña de factura.<br/>Xeralmente "
+"a mesma conta da liña de factura.\n"
+"                    </span>\n"
+"                    <span class=\"help-block\" colspan=\"2\" "
+"invisible=\"invoice_type not in ['in_invoice','out_refund']\">\n"
+"                        Conta de balance utilizada para a distribución.<br/>"
+"É a contrapartida da conta da liña de factura do provedor.\n"
+"                    </span>"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid ""
 "<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in ['out_invoice','in_refund']\">\n"
 "                                      The Revenue account used for the spreading.<br/>This account is the counterpart of the account of the invoice line.\n"
@@ -73,205 +122,255 @@ msgid ""
 "                                      The Balance Sheet account.<br/>This is the account in the vendor bill line.\n"
 "                                </span>"
 msgstr ""
+"<span class=\"help-block\" colspan=\"2\" invisible=\"invoice_type not in "
+"['out_invoice','in_refund']\">\n"
+"                        A conta de ingresos utilizada para a "
+"distribución.<br/>Esta conta é a contrapartida da conta da liña de factura.\n"
+"                    </span>\n"
+"                    <span class=\"help-block\" colspan=\"2\" "
+"invisible=\"invoice_type not in ['in_invoice','out_refund']\">\n"
+"                        A conta do balance de situación.<br/>Esta é a conta "
+"na liña da factura do provedor.\n"
+"                    </span>"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__account_id
+#, fuzzy
 msgid "Account"
-msgstr ""
+msgstr "Conta"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model,name:account_spread_cost_revenue.model_account_spread
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_company_form
+#, fuzzy
 msgid "Account Spread"
-msgstr ""
+msgstr "Reparto contable"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model,name:account_spread_cost_revenue.model_account_spread_invoice_line_link_wizard
+#, fuzzy
 msgid "Account Spread Invoice Line Link Wizard"
-msgstr ""
+msgstr "Asistente de vinculación de liña de factura de reparto contable"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model,name:account_spread_cost_revenue.model_account_spread_line
+#, fuzzy
 msgid "Account Spread Lines"
-msgstr ""
+msgstr "Liñas de reparto contable"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model,name:account_spread_cost_revenue.model_account_spread_template
+#, fuzzy
 msgid "Account Spread Template"
-msgstr ""
+msgstr "Modelo de reparto contable"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__all_posted
+#, fuzzy
 msgid "All Posted"
-msgstr ""
+msgstr "Todo publicado"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_res_company__allow_spread_planning
+#, fuzzy
 msgid "Allow Spread Planning"
-msgstr ""
+msgstr "Permitir planificación de reparto"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__amount
+#, fuzzy
 msgid "Amount"
-msgstr ""
+msgstr "Importe"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__analytic_distribution
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__analytic_distribution
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__analytic_distribution
+#, fuzzy
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribución analítica"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__analytic_precision
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__analytic_precision
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__analytic_precision
+#, fuzzy
 msgid "Analytic Precision"
-msgstr ""
+msgstr "Precisión analítica"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__auto_spread_ids
+#, fuzzy
 msgid "Auto Spread On"
-msgstr ""
+msgstr "Reparto automático activado"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__auto_spread
+#, fuzzy
 msgid "Auto assign template on invoice validate"
-msgstr ""
+msgstr "Asignar o modelo automaticamente ao validar a factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model,name:account_spread_cost_revenue.model_account_spread_template_auto
+#, fuzzy
 msgid "Auto create spread, based on product/account/analytic"
-msgstr ""
+msgstr "Crear reparto automaticamente, baseado en produto/conta/analítica"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_res_company__auto_archive_spread
+#, fuzzy
 msgid "Auto-archive spread"
-msgstr ""
+msgstr "Arquivar reparto automaticamente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__move_line_auto_post
+#, fuzzy
 msgid "Auto-post lines"
-msgstr ""
+msgstr "Publicar liñas automaticamente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_res_company__force_move_auto_post
+#, fuzzy
 msgid "Auto-post spread lines"
-msgstr ""
+msgstr "Publicar liñas de reparto automaticamente"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread_template
+#, fuzzy
 msgid ""
 "Automatically use this spread template on invoice validation for invoice "
 "lines using below product and/or account and/or analytic,"
 msgstr ""
+"Usar automaticamente este modelo de reparto na validación de facturas para "
+"as liñas de factura que utilizan o produto e/ou conta e/ou analítica "
+"indicados a continuación,"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__spread_account_id
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Balance sheet account / Spread account"
-msgstr ""
+msgstr "Conta de balance / Conta de reparto"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__days_calc
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__days_calc
+#, fuzzy
 msgid "Calculate by days"
-msgstr ""
+msgstr "Calcular por días"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread_invoice_line_link_wizard
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "Cannot delete spread(s) that are linked to an invoice line."
-msgstr ""
+msgstr "Non se poden eliminar os repartos vinculados a unha liña de factura."
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "Cannot delete spread(s): there are posted Journal Entries."
 msgstr ""
+"Non se poden eliminar os diferimentos: hai asentos contables publicados."
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
+#, fuzzy
 msgid "Cannot reconcile entries that are already reconciled:\n"
-msgstr ""
+msgstr "Non se poden conciliar asentos que xa están conciliados:\n"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "Cannot unlink invoice lines if the invoice is validated"
-msgstr ""
+msgstr "Non se poden desvincular liñas de factura se a factura está validada"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model,name:account_spread_cost_revenue.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__company_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__company_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__company_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread_invoice_line_link_wizard
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: account_spread_cost_revenue
 #: model:ir.actions.server,name:account_spread_cost_revenue.ir_cron_spread_create_entries_ir_actions_server
+#, fuzzy
 msgid "Cost/revenue Spread: Create Entries"
-msgstr ""
+msgstr "Reparto de custos/ingresos: Crear asentos"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Create All Moves"
-msgstr ""
+msgstr "Crear todos os movementos"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Create Move"
-msgstr ""
+msgstr "Crear asento"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/wizards/account_spread_invoice_line_link_wizard.py:0
+#, fuzzy
 msgid "Create from spread template"
-msgstr ""
+msgstr "Crear desde modelo de diferimento"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/wizards/account_spread_invoice_line_link_wizard.py:0
+#, fuzzy
 msgid "Create new spread board"
-msgstr ""
+msgstr "Crear novo taboleiro de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__create_uid
@@ -279,14 +378,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__create_uid
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__create_uid
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread_line.py:0
+#, fuzzy
 msgid "Created move(s) "
-msgstr ""
+msgstr "Movementos creados "
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__create_date
@@ -294,101 +395,121 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__create_date
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__create_date
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__credit_account_id
+#, fuzzy
 msgid "Credit Account"
-msgstr ""
+msgstr "Conta acredora"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__spread_type__sale
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_invoice_line_link_wizard__spread_type__sale
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_template__spread_type__sale
+#, fuzzy
 msgid "Customer"
-msgstr ""
+msgstr "Cliente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__invoice_type__out_refund
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_invoice_line_link_wizard__invoice_type__out_refund
+#, fuzzy
 msgid "Customer Credit Note"
-msgstr ""
+msgstr "Factura rectificativa de cliente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__invoice_type__out_invoice
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_invoice_line_link_wizard__invoice_type__out_invoice
+#, fuzzy
 msgid "Customer Invoice"
-msgstr ""
+msgstr "Factura de cliente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__date
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__debit_account_id
+#, fuzzy
 msgid "Debit Account"
-msgstr ""
+msgstr "Conta debedora"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_company_form
+#, fuzzy
 msgid "Default Spread Accounts"
-msgstr ""
+msgstr "Contas de diferimento predeterminadas"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_company_form
+#, fuzzy
 msgid "Default Spread Journals"
-msgstr ""
+msgstr "Diarios de diferimento predeterminados"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__period_number
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_template__period_number
+#, fuzzy
 msgid "Define the number of spread lines"
-msgstr ""
+msgstr "Definir o número de liñas de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Delete Move"
-msgstr ""
+msgstr "Eliminar movemento"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread_line.py:0
+#, fuzzy
 msgid "Deleted move %s"
-msgstr ""
+msgstr "Movemento eliminado %s"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__name
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Details"
-msgstr ""
+msgstr "Detalles"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_res_company__allow_spread_planning
+#, fuzzy
 msgid ""
 "Disable this option if you do not want to allow the spreading before the "
 "invoice is validated."
 msgstr ""
+"Desactive esta opción se non desexa permitir o diferimento antes de que a "
+"factura estea validada."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__display_move_line_auto_post
+#, fuzzy
 msgid "Display Button Auto-post lines"
-msgstr ""
+msgstr "Mostrar botón Publicar liñas automaticamente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__display_create_all_moves
+#, fuzzy
 msgid "Display Create All Moves"
-msgstr ""
+msgstr "Mostrar Crear todos os movementos"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__display_name
@@ -396,79 +517,97 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__display_name
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__display_name
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__display_recompute_buttons
+#, fuzzy
 msgid "Display Recompute Buttons"
-msgstr ""
+msgstr "Mostrar botóns de recálculo"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__distribution_analytic_account_ids
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__distribution_analytic_account_ids
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__distribution_analytic_account_ids
+#, fuzzy
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Conta analítica de distribución"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_res_company__auto_archive_spread
+#, fuzzy
 msgid ""
 "Enable this option if you want the cron job to automatically archive the "
 "spreads when all lines are posted."
 msgstr ""
+"Active esta opción se desexa que a tarefa programada arquive automaticamente "
+"os diferimentos cando todas as liñas estean publicadas."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_res_company__force_move_auto_post
+#, fuzzy
 msgid ""
 "Enable this option if you want to post automatically the accounting moves of"
 " all the spreads."
 msgstr ""
+"Active esta opción se desexa publicar automaticamente os asentos contables "
+"de todos os diferimentos."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__estimated_amount
+#, fuzzy
 msgid "Estimated Amount"
-msgstr ""
+msgstr "Importe estimado"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_res_company__default_spread_expense_account_id
+#, fuzzy
 msgid "Expense Spread Account"
-msgstr ""
+msgstr "Conta de diferimento de gastos"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_res_company__default_spread_expense_journal_id
+#, fuzzy
 msgid "Expense Spread Journal"
-msgstr ""
+msgstr "Diario de diferimento de gastos"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Expense account"
-msgstr ""
+msgstr "Conta de gastos"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__exp_rev_account_id
+#, fuzzy
 msgid "Expense/Revenue Account"
-msgstr ""
+msgstr "Conta de gastos/ingresos"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__exp_rev_account_id
+#, fuzzy
 msgid "Expense/revenue account"
-msgstr ""
+msgstr "Conta de gastos/ingresos"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__id
@@ -476,78 +615,95 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_template__auto_spread
+#, fuzzy
 msgid ""
 "If checked, provide option to auto create spread during invoice validation, "
 "based on product/account/analytic in invoice line."
 msgstr ""
+"Se está marcado, ofrece a opción de crear automaticamente o diferimento "
+"durante a validación da factura, baseándose no produto/conta/analítica da "
+"liña de factura."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "Invoice"
-msgstr ""
+msgstr "Factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__invoice_line_id
+#, fuzzy
 msgid "Invoice Line"
-msgstr ""
+msgstr "Liña de factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__invoice_line_ids
+#, fuzzy
 msgid "Invoice Lines"
-msgstr ""
+msgstr "Liñas de factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__invoice_type
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__invoice_type
+#, fuzzy
 msgid "Invoice Type"
-msgstr ""
+msgstr "Tipo de factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__use_invoice_line_account
+#, fuzzy
 msgid "Invoice account as spread account"
-msgstr ""
+msgstr "Conta de factura como conta de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__invoice_line_id
+#, fuzzy
 msgid "Invoice line"
-msgstr ""
+msgstr "Liña de factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__is_credit_account_deprecated
+#, fuzzy
 msgid "Is Credit Account Deprecated"
-msgstr ""
+msgstr "Conta de crédito obsoleta"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__is_debit_account_deprecated
+#, fuzzy
 msgid "Is Debit Account Deprecated"
-msgstr ""
+msgstr "Conta de débito obsoleta"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__journal_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__spread_journal_id
+#, fuzzy
 msgid "Journal"
-msgstr ""
+msgstr "Diario"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
@@ -556,18 +712,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__invoice_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__invoice_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__move_id
+#, fuzzy
 msgid "Journal Entry"
-msgstr ""
+msgstr "Asento contable"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model,name:account_spread_cost_revenue.model_account_move_line
+#, fuzzy
 msgid "Journal Item"
-msgstr ""
+msgstr "Apunte contable"
 
 #. module: account_spread_cost_revenue
 #: model:ir.actions.act_window,name:account_spread_cost_revenue.action_account_moves_all_spread
+#, fuzzy
 msgid "Journal Items"
-msgstr ""
+msgstr "Apuntes contables"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__write_uid
@@ -575,8 +734,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__write_uid
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__write_uid
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__write_date
@@ -584,463 +744,560 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__write_date
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__write_date
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
+#, fuzzy
 msgid "Link Invoice Line with Spread Board"
-msgstr ""
+msgstr "Vincular liña de factura con taboleiro de diferimento"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/wizards/account_spread_invoice_line_link_wizard.py:0
+#, fuzzy
 msgid "Link to existing spread board"
-msgstr ""
+msgstr "Vincular a un taboleiro de diferimento existente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_move_line__spread_check__linked
+#, fuzzy
 msgid "Linked"
-msgstr ""
+msgstr "Vinculado"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_invoice_spread
+#, fuzzy
 msgid "Linked to spread board"
-msgstr ""
+msgstr "Vinculado a un taboleiro de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__period_type__month
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_template__period_type__month
+#, fuzzy
 msgid "Month"
-msgstr ""
+msgstr "Mes"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
+#, fuzzy
 msgid "Move line: %(line_id)s (%(line_name)s), account code: %(account_code)s\n"
 msgstr ""
+"Liña de movemento: %(line_id)s (%(line_name)s), código de conta: %"
+"(account_code)s\n"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__name
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__name
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/wizards/account_spread_invoice_line_link_wizard.py:0
+#, fuzzy
 msgid "New Spread Board"
-msgstr ""
+msgstr "Novo taboleiro de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_invoice_spread
+#, fuzzy
 msgid "Not linked to any spread board"
-msgstr ""
+msgstr "Non vinculado a ningún taboleiro de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__period_number
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__period_number
+#, fuzzy
 msgid "Number of Repetitions"
-msgstr ""
+msgstr "Número de repeticións"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__exp_rev_account_id
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_template__exp_rev_account_id
+#, fuzzy
 msgid "Optional account to overwrite the existing expense/revenue account"
-msgstr ""
+msgstr "Conta opcional para sobrescribir a conta de gastos/ingresos existente"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__period_type
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__period_type
+#, fuzzy
 msgid "Period Type"
-msgstr ""
+msgstr "Tipo de período"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__period_type
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_template__period_type
+#, fuzzy
 msgid "Period length for the entries"
-msgstr ""
+msgstr "Duración do período para os asentos"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread_template.py:0
+#, fuzzy
 msgid "Please select product and/or account on auto spread options"
-msgstr ""
+msgstr "Seleccione produto e/ou conta nas opcións de diferimento automático"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__posted_amount
+#, fuzzy
 msgid "Posted Amount"
-msgstr ""
+msgstr "Importe contabilizado"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Posted entries"
-msgstr ""
+msgstr "Asentos publicados"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__period_type__quarter
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_template__period_type__quarter
+#, fuzzy
 msgid "Quarter"
-msgstr ""
+msgstr "Trimestre"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Recalculate entire spread"
-msgstr ""
+msgstr "Recalcular o diferimento completo"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Recalculate unposted lines"
-msgstr ""
+msgstr "Recalcular liñas non publicadas"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_res_company__default_spread_revenue_account_id
+#, fuzzy
 msgid "Revenue Spread Account"
-msgstr ""
+msgstr "Conta de diferimento de ingresos"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_res_company__default_spread_revenue_journal_id
+#, fuzzy
 msgid "Revenue Spread Journal"
-msgstr ""
+msgstr "Diario de diferimento de ingresos"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Revenue account"
-msgstr ""
+msgstr "Conta de ingresos"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
+#, fuzzy
 msgid "Some entries are not from the same account:\n"
-msgstr ""
+msgstr "Algúns asentos non son da mesma conta:\n"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_line__spread_id
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread_search
+#, fuzzy
 msgid "Spread"
-msgstr ""
+msgstr "Estender"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__spread_action_type
+#, fuzzy
 msgid "Spread Action Type"
-msgstr ""
+msgstr "Tipo de acción de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__spread_account_id
+#, fuzzy
 msgid "Spread Balance Sheet Account"
-msgstr ""
+msgstr "Conta de balance de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_move_line__spread_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__spread_id
+#, fuzzy
 msgid "Spread Board"
-msgstr ""
+msgstr "Taboleiro de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Spread Board Name"
-msgstr ""
+msgstr "Nome do taboleiro de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_move_line__spread_check
+#, fuzzy
 msgid "Spread Check"
-msgstr ""
+msgstr "Verificación de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.actions.act_window,name:account_spread_cost_revenue.action_account_spread_form
 #: model:ir.ui.menu,name:account_spread_cost_revenue.menu_action_account_spread_form
+#, fuzzy
 msgid "Spread Costs/Revenues"
-msgstr ""
+msgstr "Diferimento de custos/ingresos"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
 #: code:addons/account_spread_cost_revenue/wizards/account_spread_invoice_line_link_wizard.py:0
+#, fuzzy
 msgid "Spread Details"
-msgstr ""
+msgstr "Detalles do diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__spread_invoice_type_domain_ids
+#, fuzzy
 msgid "Spread Invoice Type Domain"
-msgstr ""
+msgstr "Dominio de tipo de factura de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__spread_journal_id
+#, fuzzy
 msgid "Spread Journal"
-msgstr ""
+msgstr "Diario de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__line_ids
+#, fuzzy
 msgid "Spread Lines"
-msgstr ""
+msgstr "Liñas de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__template_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__template_id
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template_auto__template_id
+#, fuzzy
 msgid "Spread Template"
-msgstr ""
+msgstr "Modelo de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread_template
+#, fuzzy
 msgid "Spread Template Name"
-msgstr ""
+msgstr "Nome do modelo de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.actions.act_window,name:account_spread_cost_revenue.action_account_spread_template_form
 #: model:ir.ui.menu,name:account_spread_cost_revenue.menu_action_account_spread_template_form
+#, fuzzy
 msgid "Spread Templates"
-msgstr ""
+msgstr "Modelos de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__spread_type
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__spread_type
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__spread_type
+#, fuzzy
 msgid "Spread Type"
-msgstr ""
+msgstr "Tipo de diferimento"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Spread lines"
-msgstr ""
+msgstr "Liñas de diferimento"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "Spread table '%s' created."
-msgstr ""
+msgstr "Táboa de diferimento '%s' creada."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__spread_date
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_template__start_date
+#, fuzzy
 msgid "Start Date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__suitable_journal_ids
+#, fuzzy
 msgid "Suitable Journal"
-msgstr ""
+msgstr "Diario adecuado"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__spread_type__purchase
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_invoice_line_link_wizard__spread_type__purchase
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_template__spread_type__purchase
+#, fuzzy
 msgid "Supplier"
-msgstr ""
+msgstr "Provedor"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "The Invoice Type does not correspond to the Invoice"
-msgstr ""
+msgstr "O tipo de factura non corresponde á factura"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "The Journal is not consistent with the account moves."
-msgstr ""
+msgstr "O diario non é consistente cos asentos contables."
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid ""
 "The Spread Template (Purchases) is not compatible with selected invoice type"
 msgstr ""
+"O modelo de diferimento (Compras) non é compatible co tipo de factura "
+"seleccionado"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid ""
 "The Spread Template (Sales) is not compatible with selected invoice type"
 msgstr ""
+"O modelo de diferimento (Vendas) non é compatible co tipo de factura "
+"seleccionado"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
+#, fuzzy
 msgid ""
 "The account of the invoice line does not correspond to the Balance Sheet "
 "(credit account) of the spread"
 msgstr ""
+"A conta da liña de factura non corresponde ao balance xeral (conta de "
+"crédito) do diferimento"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
+#, fuzzy
 msgid ""
 "The account of the invoice line does not correspond to the Balance Sheet "
 "(debit account) of the spread"
 msgstr ""
+"A conta da liña de factura non corresponde ao balance xeral (conta de "
+"débito) do diferimento"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread_line.py:0
+#, fuzzy
 msgid ""
 "This spread line is already linked to a journal entry! Please post or delete"
 " it."
 msgstr ""
+"Esta liña de diferimento xa está vinculada a un asento contable! Por favor, "
+"publíquea ou elimínea."
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "This will delete the move. Are you sure ?"
-msgstr ""
+msgstr "Isto eliminará o movemento. Está seguro?"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_move_line.py:0
+#, fuzzy
 msgid ""
 "Too many auto spread templates (%(len_template)s) matched with the invoice "
 "line, %(line_name)s"
 msgstr ""
+"Demasiados modelos de diferimento automático (%(len_template)s) coincidiron "
+"coa liña de factura, %(line_name)s"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__total_amount
+#, fuzzy
 msgid "Total Amount"
-msgstr ""
+msgstr "Importe total"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_move_line__spread_check__unavailable
+#, fuzzy
 msgid "Unavailable"
-msgstr ""
+msgstr "Non dispoñible"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Undo spread"
-msgstr ""
+msgstr "Desfacer diferimento"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "Unlink Invoice Line"
-msgstr ""
+msgstr "Desvincular liña de factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_move_line__spread_check__unlinked
+#, fuzzy
 msgid "Unlinked"
-msgstr ""
+msgstr "Desvinculado"
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "Unlinked '%(spread_link)s' (invoice line %(inv_line)s)."
-msgstr ""
+msgstr "Desvinculado '%(spread_link)s' (liña de factura %(inv_line)s)."
 
 #. module: account_spread_cost_revenue
 #. odoo-python
 #: code:addons/account_spread_cost_revenue/models/account_spread.py:0
+#, fuzzy
 msgid "Unlinked invoice line '%(spread_line_name)s' (view %(inv_link)s)."
-msgstr ""
+msgstr "Liña de factura desvinculada '%(spread_line_name)s' (ver %(inv_link)s)."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__unposted_amount
+#, fuzzy
 msgid "Unposted Amount"
-msgstr ""
+msgstr "Importe non contabilizado"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__unspread_amount
+#, fuzzy
 msgid "Unspread Amount"
-msgstr ""
+msgstr "Importe non diferido"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__use_invoice_line_account
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__use_invoice_line_account
+#, fuzzy
 msgid "Use Invoice Line Account"
-msgstr ""
+msgstr "Usar a conta da liña de factura"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_invoice_line_link_wizard__use_invoice_line_account
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_template__use_invoice_line_account
+#, fuzzy
 msgid ""
 "Use invoice line's account as Balance sheet / spread account.\n"
 "In this case, user need to select expense/revenue account too."
 msgstr ""
+"Usar a conta da liña de factura como conta de balance / diferimento.\n"
+"Neste caso, o usuario tamén debe seleccionar a conta de gasto/ingreso."
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__days_calc
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread_template__days_calc
+#, fuzzy
 msgid "Use number of days to calculate amount"
-msgstr ""
+msgstr "Usar o número de días para calcular o importe"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__invoice_type__in_invoice
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_invoice_line_link_wizard__invoice_type__in_invoice
+#, fuzzy
 msgid "Vendor Bill"
-msgstr ""
+msgstr "Factura de provedor"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__invoice_type__in_refund
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_invoice_line_link_wizard__invoice_type__in_refund
+#, fuzzy
 msgid "Vendor Credit Note"
-msgstr ""
+msgstr "Factura rectificativa de provedor"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "View Move"
-msgstr ""
+msgstr "Ver asento"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,field_description:account_spread_cost_revenue.field_account_spread__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields,help:account_spread_cost_revenue.field_account_spread__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: account_spread_cost_revenue
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread__period_type__year
 #: model:ir.model.fields.selection,name:account_spread_cost_revenue.selection__account_spread_template__period_type__year
+#, fuzzy
 msgid "Year"
-msgstr ""
+msgstr "Ano"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread
+#, fuzzy
 msgid "e.g. One year offices cleaning contract"
-msgstr ""
+msgstr "p.ex. Contrato de limpeza de oficinas dun ano"
 
 #. module: account_spread_cost_revenue
 #: model_terms:ir.ui.view,arch_db:account_spread_cost_revenue.view_account_spread_template
+#, fuzzy
 msgid "e.g. Template cleaning contract"
-msgstr ""
+msgstr "p.ex. Modelo de contrato de limpeza"
