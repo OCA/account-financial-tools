@@ -18,6 +18,7 @@
         "security/res_groups.xml",
         "views/menu.xml",
         "views/res_config_settings_views.xml",
+        "views/view_account_account.xml",
         "views/view_account_bank_statement.xml",
         "views/view_account_group.xml",
         "views/view_account_tag.xml",
