@@ -22,6 +22,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
+[account_chart_update](account_chart_update/) | 20.0.1.0.0 |  | Wizard to update a company's account chart from a template
 [account_check_deposit](account_check_deposit/) | 20.0.1.0.0 |  | Manage deposit of checks to the bank
 [account_journal_restrict_mode](account_journal_restrict_mode/) | 20.0.1.0.0 |  | Lock All Posted Entries of Journals.
 [account_lock_date_update](account_lock_date_update/) | 20.0.1.0.0 |  | Update accounting lock dates without access to technical settings
