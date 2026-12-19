@@ -71,6 +71,11 @@ msgid "Account"
 msgstr ""
 
 #. module: account_asset_management
+#: model:ir.model,name:account_asset_management.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__carry_forward_missed_depreciations
 msgid "Accumulate missed depreciations"
 msgstr ""

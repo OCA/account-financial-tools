@@ -74,6 +74,11 @@ msgid "Account"
 msgstr "Conta"
 
 #. module: account_asset_management
+#: model:ir.model,name:account_asset_management.model_account_chart_template
+msgid "Account Chart Template"
+msgstr ""
+
+#. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__carry_forward_missed_depreciations
 #, fuzzy
 msgid "Accumulate missed depreciations"
@@ -1824,7 +1829,8 @@ msgstr "O número de anos necesario para amortizar o seu activo"
 #: code:addons/account_asset_management/wizard/account_asset_remove.py:0
 #, fuzzy
 msgid "The removal date must be after the last depreciation date."
-msgstr "A data de eliminación debe ser posterior á última data de amortización."
+msgstr ""
+"A data de eliminación debe ser posterior á última data de amortización."
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__depreciation_base
