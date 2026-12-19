@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ====================
 Account Lock To Date
 ====================
@@ -17,7 +13,7 @@ Account Lock To Date
 .. |badge1| image:: https://img.shields.io/badge/maturity-Beta-yellow.png
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
-.. |badge2| image:: https://img.shields.io/badge/license-AGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-AGPL--3-blue.png
     :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
     :alt: License: AGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Faccount--financial--tools-lightgray.png?logo=github
@@ -40,6 +36,20 @@ defined period or fiscal year end date.
 
 .. contents::
    :local:
+
+Configuration
+=============
+
+To refuse a lock to date when posted entries already exist on or after
+it, go to *Invoicing / Configuration / Settings* and check *Check Posted
+Entries Before Locking To A Date* in the *Lock To Dates* section (one
+setting per company).
+
+The check is done when a lock to date is set or moved earlier, for the
+Global, Sales, Purchase and hard lock to dates. The Sales and Purchase
+lock to dates only look at the entries of the sales and purchase
+journals. The lock to dates of a company also look at the entries of its
+branches.
 
 Usage
 =====
