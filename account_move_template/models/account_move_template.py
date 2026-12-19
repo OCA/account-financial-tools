@@ -40,6 +40,25 @@ class AccountMoveTemplate(models.Model):
         )
     ]
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        templates = super(
+            AccountMoveTemplate,
+            self.with_context(skip_template_line_sequence_check=True),
+        ).create(vals_list)
+        templates._check_line_sequence_unique()
+        return templates.with_env(self.env)
+
+    def write(self, vals):
+        if "line_ids" not in vals:
+            return super().write(vals)
+        res = super(
+            AccountMoveTemplate,
+            self.with_context(skip_template_line_sequence_check=True),
+        ).write(vals)
+        self._check_line_sequence_unique()
+        return res
+
     def copy(self, default=None):
         self.ensure_one()
         default = dict(default or {}, name=_("%s (copy)") % self.name)
@@ -101,6 +120,49 @@ class AccountMoveTemplate(models.Model):
                 sequence2amount[line.sequence]
             )
         return sequence2amount
+
+    def _check_line_sequence_unique(self):
+        """Check that line sequences are unique per template.
+
+        The SQL constraint is deferred to the end of the transaction, so that
+        the lines of a template can be renumbered or swapped in a single
+        write. This check gives an explicit error as soon as the write ends.
+        """
+        if not self.ids:
+            return
+        self.env["account.move.template.line"].flush_model(["sequence", "template_id"])
+        self.env.cr.execute(
+            """
+            SELECT template_id, sequence, array_agg(id ORDER BY id)
+            FROM account_move_template_line
+            WHERE template_id IN %s
+            GROUP BY template_id, sequence
+            HAVING COUNT(*) > 1
+            """,
+            (tuple(self.ids),),
+        )
+        duplicates = self.env.cr.fetchall()
+        if not duplicates:
+            return
+        messages = []
+        for template_id, sequence, line_ids in duplicates:
+            lines = self.env["account.move.template.line"].browse(line_ids)
+            messages.append(
+                _(
+                    "Template '%(template)s', sequence %(sequence)s: %(lines)s",
+                    template=self.browse(template_id).display_name,
+                    sequence=sequence,
+                    lines=", ".join(
+                        f"{line.name or '-'} ({line.account_id.display_name})"
+                        for line in lines
+                    ),
+                )
+            )
+        raise ValidationError(
+            _("The sequence of the line must be unique per template!")
+            + "\n"
+            + "\n".join(messages)
+        )
 
     def generate_journal_entry(self):
         """Called by the button on the form view"""
@@ -215,10 +277,18 @@ class AccountMoveTemplateLine(models.Model):
     _sql_constraints = [
         (
             "sequence_template_uniq",
-            "unique(template_id, sequence)",
+            # Deferred, so that lines can be renumbered or swapped in a single
+            # write: see AccountMoveTemplate._check_line_sequence_unique()
+            "unique(template_id, sequence) DEFERRABLE INITIALLY DEFERRED",
             "The sequence of the line must be unique per template!",
         )
     ]
+
+    @api.constrains("sequence", "template_id")
+    def _check_sequence_unique(self):
+        if self.env.context.get("skip_template_line_sequence_check"):
+            return
+        self.template_id._check_line_sequence_unique()
 
     @api.constrains("type", "python_code")
     def _check_python_code(self):
