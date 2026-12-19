@@ -382,7 +382,10 @@ class AccountSpread(models.Model):
             spread_date = self._init_line_date(posted_line_ids)
 
             month_day = spread_date.day
-            number_of_periods = self._get_number_of_periods(month_day)
+            number_of_periods = max(
+                self._get_number_of_periods(self.spread_date.day),
+                len(posted_line_ids) + 1,
+            )
 
             for x in range(len(posted_line_ids), number_of_periods):
                 sequence = x + 1
