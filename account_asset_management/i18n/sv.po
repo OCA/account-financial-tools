@@ -1872,54 +1872,6 @@ msgstr ""
 "räkenskapsår om avskrivningens startdatum skiljer sig från det datum då "
 "verifikaten ska skapas."
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-limit"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-linear"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degressive"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/wizard/account_asset_remove.py:0
-msgid "gain_loss_on_sale"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "linear-limit"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "number"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "quarter"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "year"
-msgstr ""
-
 #~ msgid ""
 #~ "\n"
 #~ "Error while processing asset '{ref}': {exception}"

@@ -1848,53 +1848,29 @@ msgstr ""
 "let, če je začetni datum amortizacije drugačen od datuma, na katerega se "
 "knjigovodski vnosi ustvarjajo."
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-limit"
-msgstr "degr-limit"
+#~ msgid "degr-limit"
+#~ msgstr "degr-limit"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-linear"
-msgstr "degr-linear"
+#~ msgid "degr-linear"
+#~ msgstr "degr-linear"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degressive"
-msgstr "degresivno"
+#~ msgid "degressive"
+#~ msgstr "degresivno"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/wizard/account_asset_remove.py:0
-msgid "gain_loss_on_sale"
-msgstr "gain_loss_on_sale"
+#~ msgid "gain_loss_on_sale"
+#~ msgstr "gain_loss_on_sale"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "linear-limit"
-msgstr "linear-limit"
+#~ msgid "linear-limit"
+#~ msgstr "linear-limit"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "number"
-msgstr "številka"
+#~ msgid "number"
+#~ msgstr "številka"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "quarter"
-msgstr "četrtletje"
+#~ msgid "quarter"
+#~ msgstr "četrtletje"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "year"
-msgstr "leto"
+#~ msgid "year"
+#~ msgstr "leto"
 
 #~ msgid ""
 #~ "\n"

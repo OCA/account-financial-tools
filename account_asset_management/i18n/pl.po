@@ -1349,8 +1349,8 @@ msgstr ""
 "Zasada księgowania rozchodu \n"
 "  * Wartość niezamortyzowana: zostanie zaksięgowana na „Konto wartości "
 "niezamortyzowanej” \n"
-"  * Zysk/strata ze sprzedaży: zysk lub strata zostanie zaksięgowana na „"
-"Konto zysku” lub „Konto straty” "
+"  * Zysk/strata ze sprzedaży: zysk lub strata zostanie zaksięgowana na "
+"„Konto zysku” lub „Konto straty” "
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset_remove__date_remove
@@ -1519,8 +1519,8 @@ msgid ""
 "The '_compute_year_amount' method is only intended for Time Method 'Number "
 "of Years'."
 msgstr ""
-"Metoda „_compute_year_amount” jest przeznaczona tylko dla metody czasu „"
-"Liczba lat”."
+"Metoda „_compute_year_amount” jest przeznaczona tylko dla metody czasu "
+"„Liczba lat”."
 
 #. module: account_asset_management
 #. odoo-python
@@ -1719,8 +1719,8 @@ msgstr ""
 "amortyzacji można księgować.\n"
 "Po zaksięgowaniu ostatniej pozycji amortyzacji środek trwały przechodzi w "
 "status „Zamknięty”.\n"
-"Po wygenerowaniu zapisów rozchodu środek trwały przechodzi w status „"
-"Rozchodowany”."
+"Po wygenerowaniu zapisów rozchodu środek trwały przechodzi w status "
+"„Rozchodowany”."
 
 #. module: account_asset_management
 #. odoo-python
@@ -1859,53 +1859,29 @@ msgstr ""
 "generowane zapisy księgowe, dodaj ręcznie pozycje amortyzacji z odpisami z "
 "poprzednich lat obrotowych."
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-limit"
-msgstr "degr-limit"
+#~ msgid "degr-limit"
+#~ msgstr "degr-limit"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-linear"
-msgstr "degr-linear"
+#~ msgid "degr-linear"
+#~ msgstr "degr-linear"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degressive"
-msgstr "degressive"
+#~ msgid "degressive"
+#~ msgstr "degressive"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/wizard/account_asset_remove.py:0
-msgid "gain_loss_on_sale"
-msgstr "gain_loss_on_sale"
+#~ msgid "gain_loss_on_sale"
+#~ msgstr "gain_loss_on_sale"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "linear-limit"
-msgstr "linear-limit"
+#~ msgid "linear-limit"
+#~ msgstr "linear-limit"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "number"
-msgstr "number"
+#~ msgid "number"
+#~ msgstr "number"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "quarter"
-msgstr "quarter"
+#~ msgid "quarter"
+#~ msgstr "quarter"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "year"
-msgstr "year"
+#~ msgid "year"
+#~ msgstr "year"
 
 #~ msgid "or"
 #~ msgstr "lub"

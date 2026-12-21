@@ -1878,53 +1878,11 @@ msgstr ""
 "años fiscales anteriores si la Fecha de inicio de la depreciación es "
 "diferente de la fecha para la cual se deben generar los asientos contables."
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-limit"
-msgstr ""
+#~ msgid "quarter"
+#~ msgstr "trimestre"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-linear"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degressive"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/wizard/account_asset_remove.py:0
-msgid "gain_loss_on_sale"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "linear-limit"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "number"
-msgstr ""
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "quarter"
-msgstr "trimestre"
-
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "year"
-msgstr "año"
+#~ msgid "year"
+#~ msgstr "año"
 
 #~ msgid ""
 #~ "\n"

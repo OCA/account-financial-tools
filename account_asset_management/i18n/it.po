@@ -1861,53 +1861,29 @@ msgstr ""
 "fiscali precedenti se la data inizio ammortamento è diversa dalla data per "
 "la quale devono essere generate le registrazioni contabili."
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-limit"
-msgstr "degr-limit"
+#~ msgid "degr-limit"
+#~ msgstr "degr-limit"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degr-linear"
-msgstr "degr-linear"
+#~ msgid "degr-linear"
+#~ msgstr "degr-linear"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "degressive"
-msgstr "Regressivo"
+#~ msgid "degressive"
+#~ msgstr "Regressivo"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/wizard/account_asset_remove.py:0
-msgid "gain_loss_on_sale"
-msgstr "gain_loss_on_sale"
+#~ msgid "gain_loss_on_sale"
+#~ msgstr "gain_loss_on_sale"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "linear-limit"
-msgstr "linear-limit"
+#~ msgid "linear-limit"
+#~ msgstr "linear-limit"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "number"
-msgstr "numero"
+#~ msgid "number"
+#~ msgstr "numero"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "quarter"
-msgstr "trimestre"
+#~ msgid "quarter"
+#~ msgstr "trimestre"
 
-#. module: account_asset_management
-#. odoo-python
-#: code:addons/account_asset_management/models/account_asset_profile.py:0
-msgid "year"
-msgstr "anno"
+#~ msgid "year"
+#~ msgstr "anno"
 
 #~ msgid ""
 #~ "\n"
