@@ -133,8 +133,19 @@
                                         required="1"
                                         readonly="state in ['open', 'close', 'removed']"
                                     />
+                                    <label
+                                        for="method_number"
+                                        string="Number of Years"
+                                        invisible="method_time != 'year'"
+                                    />
+                                    <label
+                                        for="method_number"
+                                        string="Number of Depreciations"
+                                        invisible="method_time != 'number'"
+                                    />
                                     <field
                                         name="method_number"
+                                        nolabel="1"
                                         invisible="method_time not in ['number', 'year']"
                                         required="method_time in ['number', 'year']"
                                         readonly="state in ['open', 'close', 'removed']"

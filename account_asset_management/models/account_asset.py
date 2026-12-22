@@ -158,7 +158,8 @@ class AccountAsset(models.Model):
         compute="_compute_method_number",
         readonly=False,
         store=True,
-        help="The number of years needed to depreciate your asset",
+        help="Number of years needed to depreciate the asset, or number of "
+        "depreciations with the Number of Depreciations time method",
     )
     method_period = fields.Selection(
         selection=lambda self: self.env[
