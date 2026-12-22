@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2021 ForgeFlow S.L. (http://www.forgeflow.com)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_account_move_reversal" model="ir.ui.view">
+        <field name="name">account.move.reversal.form (choose method)</field>
+        <field name="model">account.move.reversal</field>
+        <field name="inherit_id" ref="account.view_account_move_reversal" />
+        <field name="arch" type="xml">
+            <button name="modify_moves" position="after">
+                <button
+                    string="Reverse in Draft"
+                    name="refund_moves_draft"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="move_type != 'entry'"
+                    help="The reversal is created in draft and can be edited before being posted."
+                />
+                <button
+                    string="Reverse and Duplicate"
+                    name="modify_moves"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="move_type != 'entry'"
+                    help="The reversal is posted and reconciled with the journal entry. The original journal entry is duplicated as a new draft."
+                />
+            </button>
+        </field>
+    </record>
+</odoo>
