@@ -32,13 +32,32 @@ Account Move Reversal Choose Method
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module allows you to choose the Credit Method (refund_method) when
-adding a credit note to a journal entry.
+This module allows you to choose the reversal method when reversing a
+journal entry (a move that is not an invoice), as Odoo only offers to
+post the reversal and reconcile it with the original entry:
+
+- **Reverse**: the reversal is posted and reconciled with the journal
+  entry (Odoo standard).
+- **Reverse in Draft**: the reversal is created in draft and can be
+  edited before being posted. It is not reconciled with the journal
+  entry.
+- **Reverse and Duplicate**: the reversal is posted and reconciled with
+  the journal entry, and the original journal entry is duplicated as a
+  new draft.
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+1. Go to *Accounting > Accounting > Journal Entries* and open a posted
+   journal entry.
+2. Click on *Reverse Entry*.
+3. Choose the reversal method with the buttons of the wizard: *Reverse*,
+   *Reverse in Draft* or *Reverse and Duplicate*.
 
 Bug Tracker
 ===========
