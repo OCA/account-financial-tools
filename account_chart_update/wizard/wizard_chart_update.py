@@ -649,13 +649,15 @@ class WizardUpdateChartsAccounts(models.TransientModel):
                     if record_value != real_value.id:
                         result[key] = record_value
                     continue
-                real_xml_id = self._get_external_id(real_value) if real_value else False
+                real_xml_ids = (
+                    real_value._get_external_ids()[real_value.id] if real_value else []
+                )
                 full_xml_id = (
                     f"account.{self.company_id.id}_{record_value}"
                     if "." not in record_value
                     else record_value
                 )
-                if real_xml_id != full_xml_id:
+                if full_xml_id not in real_xml_ids:
                     result[key] = record_value
                 continue
             elif field.ttype == "one2many":
@@ -1042,10 +1044,6 @@ class WizardUpdateChartsAccounts(models.TransientModel):
                 if result:
                     return result
         return False
-
-    def _get_external_id(self, record):
-        external_ids = record.get_external_id()
-        return external_ids.get(record.id, False)
 
     def missing_xml_id(self, record, xml_id):
         record_xml_ids = record._get_external_ids()[record.id]
