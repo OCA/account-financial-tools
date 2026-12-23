@@ -436,6 +436,26 @@ class TestAssetManagement(AccountTestInvoicingCommon):
             self.profile.write({"salvage_type": salvage_type, "salvage_value": 5})
             self.assertEqual(self._create_asset().salvage_value, salvage_value)
 
+    def test_number_of_years_not_summed_in_groups(self):
+        assets = self.asset_model.create(
+            [
+                {
+                    "name": f"test asset {index}",
+                    "profile_id": self.car5y.id,
+                    "purchase_value": 1000,
+                    "date_start": "2026-01-01",
+                }
+                for index in range(3)
+            ]
+        )
+        (group,) = self.asset_model.read_group(
+            [("id", "in", assets.ids)],
+            ["purchase_value", "method_number"],
+            ["profile_id"],
+        )
+        self.assertEqual(group["purchase_value"], 3000)
+        self.assertNotIn("method_number", group)
+
     def test_xlsx_report(self):
         """Assets of the group and its subgroups, in the sheets of their dates"""
         assets = self._create_asset(name="Old asset", date_start="2023-01-01")

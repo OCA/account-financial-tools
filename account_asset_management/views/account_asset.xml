@@ -309,6 +309,11 @@
                 <field name="value_residual" optional="show" />
                 <field name="date_start" optional="show" />
                 <field name="date_remove" optional="show" />
+                <field
+                    name="method_number"
+                    optional="show"
+                    invisible="method_time != 'year' or not method_number"
+                />
                 <field name="profile_id" optional="show" />
                 <field name="method" optional="hide" />
                 <field name="prorata" optional="hide" />
