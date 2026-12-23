@@ -374,12 +374,19 @@ class AccountNondeductibleMixin(models.AbstractModel):
             .sudo()
             .create(dict(move_vals, line_ids=[Command.create(line) for line in lines]))
         )
+        move = self._nondeductible_adjust_move(move)
         if move.company_id.account_storno:
             move = move._nondeductible_storno(
                 move_vals, self[0]._nondeductible_direction()
             )
         move._post()
         self.nondeductible_move_id = move
+
+    def _nondeductible_adjust_move(self, move):
+        """Hook on the draft adjustment entry ``move`` of the documents
+        ``self``, once its tax lines are computed: e.g. a localization books
+        the non deductible VAT on its own account. Returns the entry."""
+        return move
 
     def _nondeductible_income_account(self, journal):
         """Income account of the self-invoice line: of the situation, of the
@@ -562,6 +569,11 @@ class AccountMove(models.Model):
         )
         return action
 
+    def _nondeductible_storno_line_vals(self, line):
+        """Hook: more values of ``line`` kept by the storno rebuild of its
+        adjustment entry, e.g. a localization's marks on the lines."""
+        return {}
+
     def _nondeductible_storno(self, move_vals, direction):
         """With storno accounting, the lines of the adjustment entry that
         reverse amounts of the document (the regular base and VAT, the
@@ -589,6 +601,7 @@ class AccountMove(models.Model):
                     "tax_repartition_line_id": line.tax_repartition_line_id.id,
                     "tax_base_amount": line.tax_base_amount,
                     "is_storno": line.balance * direction < 0,
+                    **self._nondeductible_storno_line_vals(line),
                 }
             )
         self.with_context(skip_invoice_sync=True).unlink()
