@@ -10,7 +10,11 @@
         <field name="priority" eval="20" />
         <field name="arch" type="xml">
             <field name="date" position="after">
-                <field name="date_range_fy_id" options="{'no_open': True}" />
+                <field
+                    name="date_range_fy_id"
+                    options="{'no_open': True}"
+                    groups="account.group_account_user,account.group_account_manager"
+                />
             </field>
         </field>
     </record>
@@ -25,7 +29,7 @@
         <field name="arch" type="xml">
 
             <field name="date" position="after">
-                <field name="date_range_fy_id" />
+                <field name="date_range_fy_id" groups="account.group_account_user,account.group_account_manager" />
             </field>
 
         </field>
@@ -38,7 +42,7 @@
         <field name="priority" eval="20" />
         <field name="arch" type="xml">
             <field name="date" position="after">
-                <field name="date_range_fy_id" />
+                <field name="date_range_fy_id" groups="account.group_account_user,account.group_account_manager" />
             </field>
         </field>
     </record>
