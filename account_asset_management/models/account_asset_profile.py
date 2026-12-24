@@ -105,7 +105,8 @@ class AccountAssetProfile(models.Model):
     )
     method_number = fields.Integer(
         string="Number of Years",
-        help="The number of years needed to depreciate your asset",
+        help="Number of years needed to depreciate the asset, or number of "
+        "depreciations with the Number of Depreciations time method",
         default=5,
     )
     method_period = fields.Selection(
