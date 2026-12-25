@@ -2,7 +2,7 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.misc import format_date
 
@@ -51,7 +51,7 @@ class AccountDashboardBannerCell(models.Model):
                     or not cell.mis_report_instance_period_id
                 ):
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "On MIS Builder cells, you must configure a MIS Report, "
                             "a related KPI and a related Period."
                         )
@@ -59,7 +59,7 @@ class AccountDashboardBannerCell(models.Model):
                 mis_report = cell.mis_report_instance_id.report_id
                 if cell.mis_report_kpi_id.report_id != mis_report:
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "The MIS Report KPI '%(kpi)s' is attached to "
                             "MIS Report Template '%(kpi_report)s' whereas "
                             "the MIS Report '%(instance)s' is attached to "
@@ -75,7 +75,7 @@ class AccountDashboardBannerCell(models.Model):
                     != cell.mis_report_instance_id
                 ):
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "The MIS Report Period '%(period)s' is attached to "
                             "MIS Report '%(period_report)s' and not to "
                             "the selected MIS Report '%(report)s'.",
@@ -151,14 +151,14 @@ class AccountDashboardBannerCell(models.Model):
                 }
             )
             if not self.custom_tooltip:
-                res["tooltip"] = _(
-                    "MIS Builder KPI: %(kpi)s. " "From %(date_from)s to %(date_to)s.",
+                res["tooltip"] = self.env._(
+                    "MIS Builder KPI: %(kpi)s. From %(date_from)s to %(date_to)s.",
                     kpi=kpi.display_name,
                     date_from=compute_res["date_from_formatted"],
                     date_to=compute_res["date_to_formatted"],
                 )
                 if not kpi.multi:
-                    expr = _(
+                    expr = self.env._(
                         "Expression: %(kpi_expression)s.", kpi_expression=kpi.expression
                     )
                     res["tooltip"] = " ".join([res["tooltip"], expr])
