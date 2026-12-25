@@ -4,7 +4,7 @@
 
 {
     "name": "Account Dashboard Banner MIS Builder",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Display MIS builder KPIs in the accounting dashboard banner",
