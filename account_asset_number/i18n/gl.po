@@ -1,0 +1,142 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_asset_number
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 17:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: account_asset_number
+#: model:ir.actions.report,print_report_name:account_asset_number.report_account_asset_number
+#, fuzzy
+msgid "'Asset Number - %s' % (object.name)"
+msgstr "'Número de activo - %s' % (object.name)"
+
+#. module: account_asset_number
+#: model_terms:ir.ui.view,arch_db:account_asset_number.report_simple_asset_number
+#, fuzzy
+msgid "<span class=\"text-muted\">No number available</span>"
+msgstr "<span class=\"text-muted\">Ningún número dispoñible</span>"
+
+#. module: account_asset_number
+#: model:ir.model,name:account_asset_number.model_account_asset
+#, fuzzy
+msgid "Asset"
+msgstr "Activo"
+
+#. module: account_asset_number
+#: model:ir.model.fields,field_description:account_asset_number.field_account_asset__number
+#, fuzzy
+msgid "Asset Number"
+msgstr "Número de activo"
+
+#. module: account_asset_number
+#: model:ir.actions.report,name:account_asset_number.report_account_asset_number
+#, fuzzy
+msgid "Asset Number (PDF)"
+msgstr "Número de activo (PDF)"
+
+#. module: account_asset_number
+#: model:ir.model.fields,field_description:account_asset_number.field_account_asset_profile__sequence_id
+#, fuzzy
+msgid "Asset Number Sequence"
+msgstr "Secuencia do número de activo"
+
+#. module: account_asset_number
+#: model:ir.model,name:account_asset_number.model_account_asset_profile
+#, fuzzy
+msgid "Asset profile"
+msgstr "Perfil do activo"
+
+#. module: account_asset_number
+#: model:ir.model.fields,field_description:account_asset_number.field_account_asset__use_sequence
+#: model:ir.model.fields,field_description:account_asset_number.field_account_asset_profile__use_sequence
+#, fuzzy
+msgid "Auto Asset Number by Sequence"
+msgstr "Número de activo automático por secuencia"
+
+#. module: account_asset_number
+#: model:ir.model.fields.selection,name:account_asset_number.selection__account_asset_profile__barcode_type__barcode
+#: model_terms:ir.ui.view,arch_db:account_asset_number.report_simple_asset_number
+#, fuzzy
+msgid "Barcode"
+msgstr "Código de barras"
+
+#. module: account_asset_number
+#: model:ir.model.fields,field_description:account_asset_number.field_account_asset_profile__barcode_height
+#, fuzzy
+msgid "Barcode Height"
+msgstr "Alto do código de barras"
+
+#. module: account_asset_number
+#: model:ir.model.fields,field_description:account_asset_number.field_account_asset_profile__barcode_type
+#, fuzzy
+msgid "Barcode Type"
+msgstr "Tipo de código de barras"
+
+#. module: account_asset_number
+#: model:ir.model.fields,field_description:account_asset_number.field_account_asset_profile__barcode_width
+#, fuzzy
+msgid "Barcode Width"
+msgstr "Ancho do código de barras"
+
+#. module: account_asset_number
+#: model:ir.model,name:account_asset_number.model_report_account_asset_management_asset_report_xls
+#, fuzzy
+msgid "Dynamic XLS asset report generator"
+msgstr "Xerador dinámico de informes de activos en XLS"
+
+#. module: account_asset_number
+#: model:ir.model.fields,help:account_asset_number.field_account_asset_profile__barcode_height
+#, fuzzy
+msgid "Height (in px) of the barcode or the QR code"
+msgstr "Alto (en px) do código de barras ou do código QR"
+
+#. module: account_asset_number
+#: model:ir.model.fields,help:account_asset_number.field_account_asset__use_sequence
+#: model:ir.model.fields,help:account_asset_number.field_account_asset_profile__use_sequence
+#, fuzzy
+msgid "If check, asset number auto run by sequence."
+msgstr ""
+"Se está marcada, o número de activo xérase automaticamente por secuencia."
+
+#. module: account_asset_number
+#. odoo-python
+#: code:addons/account_asset_number/report/account_asset_report_xls.py:0
+#, fuzzy
+msgid "Number"
+msgstr "Número"
+
+#. module: account_asset_number
+#: model:ir.model.fields.selection,name:account_asset_number.selection__account_asset_profile__barcode_type__qr
+#, fuzzy
+msgid "QR"
+msgstr "QR"
+
+#. module: account_asset_number
+#: model_terms:ir.ui.view,arch_db:account_asset_number.account_asset_profile_view_form
+#, fuzzy
+msgid "QR/Barcode Configuration"
+msgstr "Configuración de QR/código de barras"
+
+#. module: account_asset_number
+#: model_terms:ir.ui.view,arch_db:account_asset_number.report_simple_asset_number
+#, fuzzy
+msgid "QRcode"
+msgstr "Código QR"
+
+#. module: account_asset_number
+#: model:ir.model.fields,help:account_asset_number.field_account_asset_profile__barcode_width
+#, fuzzy
+msgid "Width (in px) of the barcode or the QR code"
+msgstr "Ancho (en px) do código de barras ou do código QR"
