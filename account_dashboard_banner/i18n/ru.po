@@ -30,8 +30,8 @@ msgstr "Приборная панель бухгалтерского учета 
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-msgid "Balance of account(s) {account_codes} since %s."
-msgstr "Остаток на счете(ах) {account_codes} с %s."
+msgid "Balance of the income and other income accounts since %s."
+msgstr "Остаток на счетах доходов и прочих доходов с %s."
 
 #. module: account_dashboard_banner
 #. odoo-python

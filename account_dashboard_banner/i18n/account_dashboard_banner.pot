@@ -26,7 +26,7 @@ msgstr ""
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-msgid "Balance of account(s) {account_codes} since %s."
+msgid "Balance of the income and other income accounts since %s."
 msgstr ""
 
 #. module: account_dashboard_banner
