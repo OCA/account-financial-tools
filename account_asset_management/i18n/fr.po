@@ -21,8 +21,8 @@ msgstr ""
 "Project-Id-Version: account-financial-tools (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-03-03 23:22+0000\n"
-"PO-Revision-Date: 2023-11-03 02:41+0000\n"
-"Last-Translator: Alexis de Lattre <alexis@via.ecp.fr>\n"
+"PO-Revision-Date: 2026-12-28 15:21+0000\n"
+"Last-Translator: Valaeys Stéphane <svalaeys@fiefmanage.ch>\n"
 "Language-Team: French (http://www.transifex.com/oca/OCA-account-financial-"
 "tools-8-0/language/fr/)\n"
 "Language: fr\n"
@@ -30,7 +30,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 4.17\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: account_asset_management
 #. odoo-python
@@ -39,11 +39,13 @@ msgid ""
 "\n"
 "Error while processing asset '%(ref)s': %(exception)s"
 msgstr ""
+"\n"
+"Erreur lors du traitement de l'actif '%(ref)s' : %(exception)s"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__depreciation_count
 msgid "# of Depreciation Lines"
-msgstr "Nb. de lignes de dépréciation"
+msgstr "Nb. de lignes d'amortissements"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
@@ -51,6 +53,8 @@ msgid ""
 "<span class=\"o_form_label oe_inline\" invisible=\"salvage_type != "
 "'percent'\">%</span>"
 msgstr ""
+"<span class=\"o_form_label oe_inline\" invisible=\"salvage_type != "
+"'percent'\">%</span>"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_move_form
@@ -142,7 +146,7 @@ msgstr "Montant des lignes d'amortissement"
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__analytic_distribution
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__analytic_distribution
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribution analytique"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
@@ -315,17 +319,17 @@ msgstr "Analyse des immobilisations"
 #. module: account_asset_management
 #: model:ir.ui.menu,name:account_asset_management.menu_action_account_asset_report
 msgid "Assets analysis"
-msgstr ""
+msgstr "Analyse des immobilisations"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
 msgid "Assets in draft state"
-msgstr ""
+msgstr "Immobilisations à l'état brouillon"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
 msgid "Assets in running state"
-msgstr ""
+msgstr "Immobilisations en cours"
 
 #. module: account_asset_management
 #. odoo-python
@@ -561,7 +565,7 @@ msgstr "Date"
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
 msgid "Date of asset purchase"
-msgstr ""
+msgstr "Date d'achat de l'immobilisation"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
@@ -626,7 +630,7 @@ msgstr "Supprimer/Extourner la pièce"
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_expense_depreciation_id
 msgid "Depr. Expense Account"
-msgstr "Compte de dépréciation (charge)"
+msgstr "Compte d'amortissement (charge)"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__value_depreciated
@@ -641,7 +645,7 @@ msgstr "Amortissement"
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__account_depreciation_id
 msgid "Depreciation Account"
-msgstr "Compte de dépréciation"
+msgstr "Compte de fond d'amortissement"
 
 #. module: account_asset_management
 #. odoo-python
@@ -660,7 +664,7 @@ msgstr "Tableau des amortissements"
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__depreciation_date
 msgid "Depreciation Date"
-msgstr ""
+msgstr "Date d'amortissement"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_profile_view_form
@@ -687,7 +691,7 @@ msgstr "Méthode d'amortissement"
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
 msgid "Depreciation Month"
-msgstr ""
+msgstr "Mois de l'amortissement"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_line__name
@@ -716,7 +720,7 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__distribution_analytic_account_ids
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__distribution_analytic_account_ids
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Compte analytique de la distribution"
 
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_recompute_trigger__state__done
@@ -764,6 +768,10 @@ msgid ""
 "\n"
 "%(tb)s"
 msgstr ""
+"Erreur lors du traitement de l'actif '%(ref)s' : \n"
+"\n"
+"\n"
+"%(tb)s"
 
 #. module: account_asset_management
 #: model:ir.ui.menu,name:account_asset_management.account_asset_report_menu
@@ -780,7 +788,7 @@ msgstr "État des immobilisations"
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_profile__salvage_type__fixed
 msgid "Fixed"
-msgstr ""
+msgstr "Déterminé"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__message_follower_ids
@@ -809,6 +817,10 @@ msgid ""
 "            search bar can also be used to personalize your assets "
 "depreciation reporting."
 msgstr ""
+"À partir de ce rapport, vous obtenez un apreçu de tous les amortissements. "
+"La\n"
+"            barre de recherche permet aussi de personnaliser le rapport des "
+"amortissements des immobilisations."
 
 #. module: account_asset_management
 #. odoo-python
@@ -840,7 +852,7 @@ msgstr "Générer l'état"
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_report__gross_value
 msgid "Gross Amount"
-msgstr ""
+msgstr "Montant brut"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__has_message
@@ -963,6 +975,8 @@ msgid ""
 "Inconsistent reporting structure.\n"
 "Please correct Asset Group '%(group)s' (id %(id)s)"
 msgstr ""
+"Structure de rapport incohérente.\n"
+"Veuillez corriger la catégorie '%(group)s' (id %(id)s)"
 
 #. module: account_asset_management
 #: model:ir.model.fields,help:account_asset_management.field_account_asset__prorata
@@ -1133,7 +1147,7 @@ msgstr "Non"
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
 msgid "Not archived"
-msgstr ""
+msgstr "Non archivé"
 
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset__note
@@ -1219,7 +1233,7 @@ msgstr "Partenaire"
 #. module: account_asset_management
 #: model:ir.model.fields.selection,name:account_asset_management.selection__account_asset_profile__salvage_type__percent
 msgid "Percentage of Price"
-msgstr ""
+msgstr "Pourcentage du prix"
 
 #. module: account_asset_management
 #. odoo-python
@@ -1295,7 +1309,7 @@ msgstr "Prorata temporis"
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_search
 msgid "Purchase Month"
-msgstr ""
+msgstr "Mois de l'achat"
 
 #. module: account_asset_management
 #. odoo-python
@@ -1434,7 +1448,7 @@ msgstr "Valeur de cession"
 #. module: account_asset_management
 #: model:ir.model.fields,field_description:account_asset_management.field_account_asset_profile__salvage_type
 msgid "Salvage Type"
-msgstr ""
+msgstr "Type de revente"
 
 #. module: account_asset_management
 #. odoo-python
@@ -1620,7 +1634,7 @@ msgstr "Tot. Amortissement"
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.view_account_asset_report_list
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #. module: account_asset_management
 #: model_terms:ir.ui.view,arch_db:account_asset_management.account_asset_view_form
