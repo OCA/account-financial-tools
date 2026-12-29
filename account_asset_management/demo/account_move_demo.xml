@@ -5,13 +5,16 @@
         <field name="partner_id" ref="base.res_partner_12" />
         <field name="invoice_date">2026-01-01</field>
         <field name="ref">DEMO-ASSET-001</field>
-        <field name="invoice_line_ids" eval="[Command.create({
+        <field
+            name="invoice_line_ids"
+            eval="[Command.create({
             'name': 'Demo server equipment',
             'account_id': ref('demo_asset_account'),
             'asset_profile_id': ref('demo_asset_profile'),
             'quantity': 1.0,
             'price_unit': 4500.0,
-        })]" />
+        })]"
+        />
     </record>
     <function
         model="account.move"

@@ -12,11 +12,7 @@
         name="compute_depreciation_board"
         eval="[ref('demo_asset')]"
     />
-    <function
-        model="account.asset"
-        name="validate"
-        eval="[ref('demo_asset')]"
-    />
+    <function model="account.asset" name="validate" eval="[ref('demo_asset')]" />
     <record id="demo_vehicle_asset" model="account.asset">
         <field name="name">Demo Delivery Van</field>
         <field name="code">DEMO-ASSET-002</field>

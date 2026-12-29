@@ -13,7 +13,7 @@
         <field name="method_time">year</field>
         <field name="method_number">3</field>
         <field name="method_period">year</field>
-        <field name="prorata" eval="True"/>
+        <field name="prorata" eval="True" />
     </record>
     <record id="demo_vehicle_profile" model="account.asset.profile">
         <field name="name">Demo Vehicles</field>
@@ -28,6 +28,6 @@
         <field name="method_time">year</field>
         <field name="method_number">5</field>
         <field name="method_period">year</field>
-        <field name="prorata" eval="True"/>
+        <field name="prorata" eval="True" />
     </record>
 </odoo>
