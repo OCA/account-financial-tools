@@ -1,0 +1,2 @@
+# Temporary test dependency until the Odoo 19 server-tools PR is merged.
+server-tools https://github.com/nirav-cr/server-tools 19.0-mig-base_sequence_option
