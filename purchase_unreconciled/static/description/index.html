@@ -375,11 +375,15 @@ ul.auto-toc {
 !! source digest: sha256:7d59843f521090a9a8b49543be38c63623270011eccc1a020c6f124d02156bf0
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
 <p><a class="reference external image-reference" href="https://odoo-community.org/page/development-status"><img alt="Alpha" src="https://img.shields.io/badge/maturity-Alpha-red.png" /></a> <a class="reference external image-reference" href="http://www.gnu.org/licenses/agpl-3.0-standalone.html"><img alt="License: AGPL-3" src="https://img.shields.io/badge/license-AGPL--3-blue.png" /></a> <a class="reference external image-reference" href="https://github.com/OCA/account-financial-tools/tree/19.0/purchase_unreconciled"><img alt="OCA/account-financial-tools" src="https://img.shields.io/badge/github-OCA%2Faccount--financial--tools-lightgray.png?logo=github" /></a> <a class="reference external image-reference" href="https://translation.odoo-community.org/projects/account-financial-tools-19-0/account-financial-tools-19-0-purchase_unreconciled"><img alt="Translate me on Weblate" src="https://img.shields.io/badge/weblate-Translate%20me-F47D42.png" /></a> <a class="reference external image-reference" href="https://runboat.odoo-community.org/builds?repo=OCA/account-financial-tools&amp;target_branch=19.0"><img alt="Try me on Runboat" src="https://img.shields.io/badge/runboat-Try%20me-875A7B.png" /></a></p>
-<p>This module adds a new fields “Unreconciled” on Purchase Orders, that
-allows to find PO’s with unreconciled journal items related.</p>
-<p>This module allows to reconcile those PO in a single click. In
-accounting settings users will be able to set up a specific account for
-write-off.</p>
+<p>This module adds an “Unreconciled” flag and discrepancy amount on
+Purchase Orders to detect gaps between received stock move values (or
+received quantities for non-stocked/dropship lines) and posted vendor
+bills in Odoo 19.</p>
+<p>Because Odoo 19 removed stock interim accounts, this module integrates
+with Odoo’s native <tt class="docutils literal">account.accrued.orders.wizard</tt> to create and
+reverse accrual entries (using a configured current-liability accrual
+account and general journal) without treating the stock valuation asset
+account as a clearing account.</p>
 <div class="admonition important">
 <p class="first admonition-title">Important</p>
 <p class="last">This is an alpha version, the data model and design can change at any time without warning.
@@ -401,11 +405,24 @@ Only for development or testing purpose, do not use in production.
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-1">Usage</a></h2>
-<p>Accountants will be able to find a filters in Purchase Orders that shows
-outstanding balances in interim accounts. Also there is a link in the PO
-to those outstanding journal items.</p>
-<p>Locking the PO will automatically reconcile the outstanding balance for
-the stock iterim accounts.</p>
+<p>In Accounting Settings under <strong>Purchase Accruals</strong>, configure:</p>
+<ul class="simple">
+<li><strong>Auto-accrue on PO Lock</strong></li>
+<li><strong>Accrual Account On Purchases</strong> (Current Liabilities account)</li>
+<li><strong>Accrual Journal for Purchases</strong> (Miscellaneous journal)</li>
+<li><strong>Purchase Reconcile Tolerance (%)</strong></li>
+</ul>
+<p>Accountants can filter Purchase Orders with the <strong>Unreconciled</strong> search
+filter to find confirmed POs with unaccrued receipt-vs-bill
+discrepancies, view the related posted vendor bill lines, inspect
+created <strong>Accrual Entries</strong>, or click <strong>Reconcile</strong> to generate an
+accrual and automatic next-day reversal entry via
+<tt class="docutils literal">account.accrued.orders.wizard</tt>.</p>
+<p>When locking a PO with auto-accrue enabled, an accrual entry is created
+(or the tolerance warning wizard is shown if the discrepancy exceeds the
+configured percentage of the PO total in company currency). If quantity
+matches but stock valuation was manually adjusted, locking opens the
+accrual wizard for review.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h2><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h2>

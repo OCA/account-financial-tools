@@ -1,414 +1,447 @@
 # Copyright 2019-21 ForgeFlow S.L.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from datetime import datetime
+from dateutil.relativedelta import relativedelta
 
-from odoo import exceptions, fields
-from odoo.tests import Form, SingleTransactionCase
+from odoo import Command, exceptions, fields
+from odoo.tests import Form, TransactionCase
 
 
-class TestPurchaseUnreconciled(SingleTransactionCase):
+class TestPurchaseUnreconciled(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-
         cls.po_obj = cls.env["purchase.order"]
         cls.product_obj = cls.env["product.product"]
         cls.category_obj = cls.env["product.category"]
         cls.partner_obj = cls.env["res.partner"]
         cls.acc_obj = cls.env["account.account"]
-        cls.account_move_obj = cls.env["account.move"]
         cls.company = cls.env.ref("base.main_company")
         cls.company.anglo_saxon_accounting = True
-        expense_type = "expense"
-        asset_type = "asset_current"
-        # Create partner:
         cls.partner = cls.partner_obj.create({"name": "Test Vendor"})
-        # Create product that uses a reconcilable stock input account.
-        cls.account = cls.acc_obj.create(
+
+        cls.accrual_acc = cls.acc_obj.create(
             {
-                "name": "Test stock input account",
-                "code": 9999,
-                "account_type": asset_type,
-                "reconcile": True,
-                "company_ids": [(6, 0, [cls.company.id])],
+                "name": "Accrued Expenses",
+                "code": "219900",
+                "account_type": "liability_current",
+                "company_ids": [Command.set([cls.company.id])],
             }
         )
-        cls.writeoff_acc = cls.acc_obj.create(
+        cls.account_cogs = cls.acc_obj.create(
             {
-                "name": "Write-offf account",
-                "code": 8888,
-                "account_type": expense_type,
-                "reconcile": True,
-                "company_ids": [(6, 0, [cls.company.id])],
+                "name": "Cost of Goods Sold",
+                "code": "509900",
+                "account_type": "expense",
+                "company_ids": [Command.set([cls.company.id])],
             }
         )
-        cls.stock_journal = cls.env["account.journal"].create(
-            {"name": "Stock Journal", "code": "STJTEST", "type": "general"}
-        )
-        # Create account for Cost of Goods Sold
-        name = "Cost of Goods Sold"
-        code = "cogs"
-        acc_type = expense_type
-        cls.account_cogs = cls._create_account(acc_type, name, code, cls.company)
-        # Create account for Inventory
-        name = "Inventory"
-        code = "inventory"
-        acc_type = asset_type
-        cls.account_inventory = cls._create_account(
-            acc_type, name, code, cls.company, reconcile=True
-        )
-        cls.env.ref("stock.stock_location_stock").valuation_account_id = cls.account
-        cls.product_categ = cls.category_obj.create(
+        cls.account_inventory = cls.acc_obj.create(
             {
-                "name": "Test Category",
-                "property_cost_method": "standard",
+                "name": "Inventory",
+                "code": "119900",
+                "account_type": "asset_current",
+                "reconcile": False,
+                "company_ids": [Command.set([cls.company.id])],
+            }
+        )
+        cls.account_payable = cls.acc_obj.create(
+            {
+                "name": "Accounts Payable",
+                "code": "219901",
+                "account_type": "liability_payable",
+                "reconcile": True,
+                "company_ids": [Command.set([cls.company.id])],
+            }
+        )
+        cls.partner.with_company(
+            cls.company
+        ).property_account_payable_id = cls.account_payable
+        cls.general_journal = cls.env["account.journal"].create(
+            {
+                "name": "Purchase Accruals Journal",
+                "code": "PACCJ",
+                "type": "general",
+                "company_id": cls.company.id,
+            }
+        )
+        cls.purchase_journal = cls.env["account.journal"].create(
+            {
+                "name": "Vendor Bills",
+                "code": "PBILL",
+                "type": "purchase",
+                "default_account_id": cls.account_cogs.id,
+                "company_id": cls.company.id,
+            }
+        )
+        cls.product_categ_avco = cls.category_obj.create(
+            {
+                "name": "Test Category AVCO",
+                "property_cost_method": "average",
+                "property_valuation": "real_time",
                 "property_stock_valuation_account_id": cls.account_inventory.id,
                 "property_account_expense_categ_id": cls.account_cogs.id,
-                "property_valuation": "real_time",
-                "property_stock_journal": cls.stock_journal.id,
+                "property_stock_journal": cls.general_journal.id,
             }
         )
-        cls.product_to_reconcile = cls.product_obj.create(
+        cls.product = cls.product_obj.create(
             {
-                "name": "Purchased Product (To reconcile)",
+                "name": "Storable Product",
                 "type": "consu",
                 "is_storable": True,
                 "standard_price": 100.0,
-                "categ_id": cls.product_categ.id,
+                "categ_id": cls.product_categ_avco.id,
             }
         )
-        cls.product_to_reconcile2 = cls.product_obj.create(
+        cls.service = cls.product_obj.create(
             {
-                "name": "Purchased Product 2 (To reconcile)",
-                "type": "consu",
-                "is_storable": True,
+                "name": "Service Product",
+                "type": "service",
                 "standard_price": 100.0,
-                "categ_id": cls.product_categ.id,
+                "purchase_method": "receive",
+                "categ_id": cls.product_categ_avco.id,
             }
         )
-        # Create PO's:
-        cls.po = cls.po_obj.create(
-            {
-                "partner_id": cls.partner.id,
-                "order_line": [
-                    (
-                        0,
-                        0,
-                        {
-                            "product_id": cls.product_to_reconcile.id,
-                            "name": cls.product_to_reconcile.name,
-                            "product_qty": 5.0,
-                            "price_unit": 100.0,
-                            "product_uom_id": cls.product_to_reconcile.uom_id.id,
-                            "date_planned": fields.Datetime.now(),
-                        },
-                    )
-                ],
-            }
-        )
-        cls.po_2 = cls.po_obj.create(
-            {
-                "partner_id": cls.partner.id,
-                "order_line": [
-                    (
-                        0,
-                        0,
-                        {
-                            "product_id": cls.product_to_reconcile.id,
-                            "name": cls.product_to_reconcile.name,
-                            "product_qty": 5.0,
-                            "price_unit": 100.0,
-                            "product_uom_id": cls.product_to_reconcile.uom_id.id,
-                            "date_planned": fields.Datetime.now(),
-                        },
-                    )
-                ],
-            }
-        )
-        # company settings for automated valuation
         cls.company.purchase_lock_auto_reconcile = True
-        cls.company.purchase_reconcile_account_id = cls.writeoff_acc
-        cls.company.purchase_reconcile_journal_id = cls.stock_journal
+        cls.company.purchase_reconcile_account_id = cls.accrual_acc
+        cls.company.purchase_reconcile_journal_id = cls.general_journal
+        cls.company.purchase_reconcile_tolerance = 0.0
 
-    @classmethod
-    def _create_account(cls, acc_type, name, code, company, reconcile=False):
-        """Create an account."""
-        account = cls.acc_obj.create(
-            {
-                "name": name,
-                "code": code,
-                "account_type": acc_type,
-                "company_ids": [(6, 0, [company.id])],
-                "reconcile": reconcile,
-            }
-        )
-        return account
+    def _create_po(self, product=None, qty=5.0, price_unit=100.0, currency=None):
+        product = product or self.product
+        vals = {
+            "partner_id": self.partner.id,
+            "order_line": [
+                Command.create(
+                    {
+                        "product_id": product.id,
+                        "name": product.name,
+                        "product_qty": qty,
+                        "price_unit": price_unit,
+                        "product_uom_id": product.uom_id.id,
+                        "date_planned": fields.Datetime.now(),
+                        "tax_ids": [Command.clear()],
+                    }
+                )
+            ],
+        }
+        if currency:
+            vals["currency_id"] = currency.id
+        return self.po_obj.create(vals)
 
-    def _create_delivery(
-        self,
-        product,
-        qty,
-    ):
-        return self.env["stock.picking"].create(
-            {
-                "name": self.product_to_reconcile.name,
-                "partner_id": self.partner.id,
-                "picking_type_id": self.env.ref("stock.picking_type_out").id,
-                "location_id": self.env.ref("stock.stock_location_stock").id,
-                "location_dest_id": self.env.ref("stock.stock_location_customers").id,
-                "move_ids": [
-                    (
-                        0,
-                        0,
-                        {
-                            "product_id": product.id,
-                            "product_uom": product.uom_id.id,
-                            "product_uom_qty": qty,
-                            "location_id": self.env.ref(
-                                "stock.stock_location_stock"
-                            ).id,
-                            "location_dest_id": self.env.ref(
-                                "stock.stock_location_customers"
-                            ).id,
-                            "procure_method": "make_to_stock",
-                        },
-                    )
-                ],
-            }
-        )
-
-    def _do_picking(self, picking, date):
-        """Do picking with only one move on the given date."""
+    def _receive_po(self, po, qty=None):
+        picking = po.picking_ids.filtered(
+            lambda p: p.state not in ("done", "cancel")
+            and p.picking_type_code == "incoming"
+        )[:1]
         picking.action_confirm()
         picking.action_assign()
         for move in picking.move_ids:
-            move.quantity = move.product_uom_qty
-            move.date = date
-        picking.button_validate()
+            move.quantity = move.product_uom_qty if qty is None else qty
+            move.picked = True
+        res = picking.button_validate()
+        if (
+            isinstance(res, dict)
+            and res.get("res_model") == "stock.backorder.confirmation"
+        ):
+            Form.from_action(self.env, res).save().process()
 
-    def test_01_nothing_to_reconcile(self):
-        po = self.po
-        self.assertEqual(po.state, "draft")
-        po.button_confirm()
-        self._do_picking(po.picking_ids, fields.Datetime.now())
-        self.assertTrue(po.unreconciled)
-        # Invoice created and validated:
-        po.action_create_invoice()
-        invoice_ids = po.invoice_ids.filtered(lambda i: i.move_type == "in_invoice")
-        invoice_ids.invoice_date = datetime.now()
-        invoice_ids.action_post()
-        self.assertEqual(po.state, "purchase")
-        # Locking the PO reconciles the matching receipt and bill lines.
-        po._compute_unreconciled()
-        self.assertTrue(po.unreconciled)
-        po.button_lock()
-        po._compute_unreconciled()
+    def _create_bill(self, po, qty=None, price_unit=None, post=True):
+        action = po.action_create_invoice()
+        bill = self.env["account.move"].browse(action["res_id"])
+        bill.invoice_date = fields.Date.context_today(po)
+        for line in bill.invoice_line_ids:
+            if qty is not None:
+                line.quantity = qty
+            if price_unit is not None:
+                line.price_unit = price_unit
+        if post:
+            bill.action_post()
+        return bill
+
+    def test_01_receive_and_bill_matching(self):
+        po = self._create_po(qty=5.0, price_unit=100.0)
         self.assertFalse(po.unreconciled)
+        po.button_confirm()
+        self.assertFalse(po.unreconciled)
+
+        self._receive_po(po)
+        self.assertTrue(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 500.0)
+
+        # Draft bill does not resolve the discrepancy.
+        bill = self._create_bill(po, post=False)
+        self.assertTrue(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 500.0)
+
+        bill.action_post()
+        self.assertFalse(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 0.0)
+
+        po.button_lock()
+        self.assertTrue(po.locked)
+        self.assertFalse(po.purchase_accrual_move_ids)
+
+    def test_02_price_diff_bill_updates_valuation(self):
+        """Bill at different price revalues stock move in Odoo 19; no false gap."""
+        po = self._create_po(qty=5.0, price_unit=100.0)
+        po.button_confirm()
+        self._receive_po(po)
+        self.assertEqual(po.amount_unreconciled, 500.0)
+
+        self._create_bill(po, price_unit=99.0, post=True)
+        self.assertFalse(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 0.0)
+        self.assertFalse(self.account_inventory.reconcile)
 
     def test_03_search_unreconciled(self):
-        """Test searching unreconciled PO's."""
-        po = self.po_2
-        po.button_confirm()
-        self._do_picking(po.picking_ids, fields.Datetime.now())
-        res = self.po_obj.search([("unreconciled", "=", True)])
-        po._compute_unreconciled()
-        self.assertIn(po, res)
-        self.assertNotIn(self.po, res)
+        po_draft = self._create_po(qty=2.0, price_unit=50.0)
+        po_open = self._create_po(qty=5.0, price_unit=100.0)
+        po_open.button_confirm()
+        self._receive_po(po_open)
+        po_billed = self._create_po(qty=3.0, price_unit=100.0)
+        po_billed.button_confirm()
+        self._receive_po(po_billed)
+        self._create_bill(po_billed, post=True)
 
-    def test_04_action_reconcile(self):
-        """Test reconcile."""
-        # Invoice created and validated:
-        po = self.po_2
-        self.assertTrue(po.unreconciled)
-        po.action_create_invoice()
-        invoice_form = Form(
-            po.invoice_ids.filtered(lambda i: i.move_type == "in_invoice")[0]
+        self.assertIn(po_open, self.po_obj.search([("unreconciled", "=", True)]))
+        self.assertNotIn(po_draft, self.po_obj.search([("unreconciled", "=", True)]))
+        self.assertNotIn(po_billed, self.po_obj.search([("unreconciled", "=", True)]))
+
+        self.assertIn(po_draft, self.po_obj.search([("unreconciled", "!=", True)]))
+        self.assertIn(po_billed, self.po_obj.search([("unreconciled", "in", [False])]))
+        self.assertIn(
+            po_open, self.po_obj.search([("unreconciled", "not in", [False])])
         )
-        # v14 reconciles automatically so here we force discrepancy
-        # with invoice_form.edit(0) as inv_form:
-        invoice_form.invoice_date = datetime.now()
-        with invoice_form.invoice_line_ids.edit(0) as line_form:
-            line_form.price_unit = 99
-        invoice = invoice_form.save()
-        invoice.action_post()
+
+        with self.assertRaises(ValueError):
+            po_open._search_unreconciled("=", "yes")
+        with self.assertRaises(ValueError):
+            po_open._search_unreconciled("in", [True, False])
+
+    def test_04_action_reconcile_creates_accrual_and_delta(self):
+        po = self._create_po(qty=7.0, price_unit=100.0)
+        po.button_confirm()
+        self._receive_po(po, qty=5.0)
         self.assertTrue(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 500.0)
+
+        res = po.action_reconcile()
+        self.assertEqual(res["res_model"], "account.move")
+        self.assertEqual(len(po.purchase_accrual_move_ids), 1)
+        accrual_move = po.purchase_accrual_move_ids
+        self.assertEqual(accrual_move.state, "posted")
+        self.assertEqual(
+            accrual_move.line_ids.filtered(
+                lambda line: line.account_id == self.accrual_acc
+            ).credit,
+            500.0,
+        )
+        self.assertEqual(
+            accrual_move.reversal_move_ids.date,
+            accrual_move.date + relativedelta(days=1),
+        )
+        self.assertFalse(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 0.0)
+
+        # Receiving 2 more units on same day surfaces only incremental delta (200).
+        self._receive_po(po, qty=2.0)
+        self.assertTrue(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 200.0)
         po.action_reconcile()
-        po._compute_unreconciled()
+        self.assertEqual(len(po.purchase_accrual_move_ids), 2)
         self.assertFalse(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 0.0)
 
-    def test_05_button_lock_reconcile(self):
-        """Test auto reconcile when locking po."""
-        po = self.po_2.copy()
-        po.company_id.purchase_reconcile_account_id = self.writeoff_acc
-        po.button_confirm()
-        self._do_picking(po.picking_ids, fields.Datetime.now())
-        # Invoice created and validated:
-        # Odoo reconciles automatically so here we force discrepancy
-        po.action_create_invoice()
-        invoice_form = Form(
-            po.invoice_ids.filtered(lambda i: i.move_type == "in_invoice")[0]
+        # Posting full bill clears raw discrepancy even though accruals exist.
+        self._create_bill(po, post=True)
+        self.assertFalse(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 0.0)
+
+    def test_05_partial_bill_and_prebill(self):
+        po_partial = self._create_po(qty=5.0, price_unit=100.0)
+        po_partial.button_confirm()
+        self._receive_po(po_partial)
+        self._create_bill(po_partial, qty=3.0, post=True)
+        self.assertTrue(po_partial.unreconciled)
+        self.assertEqual(po_partial.amount_unreconciled, 200.0)
+
+        po_prebill = self._create_po(qty=5.0, price_unit=100.0)
+        po_prebill.button_confirm()
+        self._create_bill(po_prebill, qty=5.0, post=True)
+        self.assertTrue(po_prebill.unreconciled)
+        self.assertEqual(po_prebill.amount_unreconciled, -500.0)
+        po_prebill.action_reconcile()
+        accrual_move = po_prebill.purchase_accrual_move_ids
+        self.assertEqual(
+            accrual_move.line_ids.filtered(
+                lambda line: line.account_id == self.accrual_acc
+            ).debit,
+            500.0,
         )
-        invoice_form.invoice_date = datetime.now()
-        with invoice_form.invoice_line_ids.edit(0) as line_form:
-            line_form.price_unit = 99
-        invoice = invoice_form.save()
-        invoice.action_post()
-        self.assertTrue(po.unreconciled)
-        # check error if raised if not write-off account
+        self.assertFalse(po_prebill.unreconciled)
+
+    def test_06_button_lock_auto_reconcile_and_missing_config(self):
+        po1 = self._create_po(qty=5.0, price_unit=100.0)
+        po2 = self._create_po(qty=2.0, price_unit=100.0)
+        (po1 | po2).button_confirm()
+        self._receive_po(po1)
+        self._receive_po(po2)
+
+        self.company.purchase_reconcile_account_id = False
         with self.assertRaises(exceptions.ValidationError):
-            self.company.purchase_reconcile_account_id = False
-            po.button_lock()
-        # restore the write off account
-        self.company.purchase_reconcile_account_id = self.writeoff_acc
-        po.button_lock()
-        po._compute_unreconciled()
+            po1.button_lock()
+
+        self.company.purchase_reconcile_account_id = self.accrual_acc
+        (po1 | po2).button_lock()
+        self.assertTrue(po1.locked)
+        self.assertTrue(po2.locked)
+        self.assertFalse(po1.unreconciled)
+        self.assertFalse(po2.unreconciled)
+        self.assertEqual(len(po1.purchase_accrual_move_ids), 1)
+        self.assertEqual(len(po2.purchase_accrual_move_ids), 1)
+
+    def test_07_tolerance_wizard_and_security(self):
+        self.company.purchase_reconcile_tolerance = 10.0
+        po = self._create_po(qty=5.0, price_unit=100.0)
+        po.button_confirm()
+        self._receive_po(po)
+
+        res = po.button_lock()
+        self.assertEqual(res["res_model"], "purchase.unreconciled.exceeded.wiz")
+        self.assertFalse(po.locked)
+
+        wiz = self.env["purchase.unreconciled.exceeded.wiz"].browse(res["res_id"])
+        wiz.button_continue()
+        self.assertTrue(po.locked)
         self.assertFalse(po.unreconciled)
 
-    def test_06_dropship_not_reconcile_sale_journal_items(self):
-        """
-        Create a fake dropship and lock the PO before receiving the customer
-        invoice. The PO should not close the stock interim output account
-        """
-        # to create the fake dropship we create a delivery and attach the
-        # journals to the purchase order craeted later
-        self.env["stock.quant"].create(
+        bad_wiz = self.env["purchase.unreconciled.exceeded.wiz"].create(
             {
-                "product_id": self.product_to_reconcile.id,
-                "location_id": self.env.ref("stock.stock_location_stock").id,
-                "quantity": 1.0,
+                "purchase_id": po.id,
+                "origin_reference": f"purchase.order,{po.id}",
+                "continue_method": "unlink",
             }
         )
-        delivery = self._create_delivery(self.product_to_reconcile, 1)
-        self._do_picking(delivery, fields.Datetime.now())
-        # We create the PO now and receive it
-        po = self.po_2.copy()
-        po.button_confirm()
-        self._do_picking(po.picking_ids, fields.Datetime.now())
-        self.assertTrue(po.unreconciled)
-        # as long stock_dropshipping is not dependency, I force the PO to be in
-        # the journal items of the delivery
-        delivery_name = delivery.name
-        delivery_ji = self.env["account.move.line"].search(
-            [("move_id.ref", "=", delivery_name)]
-        )
-        delivery_ji.write(
-            {"purchase_line_id": po.order_line[0], "purchase_order_id": po.id}
-        )
-        # then I lock the po to force reconciliation
-        po.button_lock()
-        po._compute_unreconciled()
-        self.assertFalse(po.unreconciled)
-        # the PO is reconciled and the stock interim deliverd account is not
-        # reconciled yet
-        for jii in delivery_ji:
-            self.assertFalse(jii.reconciled)
+        with self.assertRaises(exceptions.ValidationError):
+            bad_wiz.button_continue()
 
-    def __test_07_multicompany(self):  # Disabled for now
-        """
-        Force the company in the vendor bill to be wrong. The system will
-        write-off the journals for the shipment because those are the only ones
-        with the correct company
-        """
-        po = self.po.copy()
+    def test_08_return_and_credit_note(self):
+        po = self._create_po(qty=5.0, price_unit=100.0)
         po.button_confirm()
-        self._do_picking(po.picking_ids, fields.Datetime.now())
-        # Invoice created and validated:
-        f = Form(self.account_move_obj.with_context(default_move_type="in_invoice"))
-        f.partner_id = po.partner_id
-        f.invoice_date = fields.Date().today()
-        f.purchase_vendor_bill_id = self.env["purchase.bill.union"].browse(-po.id)
-        invoice = f.save()
-        chicago_journal = self.env["account.journal"].create(
-            {
-                "name": "chicago",
-                "code": "ref",
-                "type": "purchase",
-                "company_id": self.ref("stock.res_company_1"),
-            }
-        )
-        invoice.write(
-            {
-                "name": "/",
-            }
-        )
-        invoice.write(
-            {
-                "company_id": self.ref("stock.res_company_1"),
-                "journal_id": chicago_journal.id,
-            }
-        )
-        invoice.action_post()
-        self.assertEqual(po.state, "purchase")
-        # The bill is wrong so this is unreconciled
-        self.assertTrue(po.unreconciled)
-        po.button_lock()
-        po._compute_unreconciled()
+        self._receive_po(po)
+        bill = self._create_bill(po, post=True)
         self.assertFalse(po.unreconciled)
-        # we check all the journals for the po have the same company
-        ji = self.env["account.move.line"].search(
-            [("purchase_order_id", "=", po.id), ("move_id", "!=", invoice.id)]
-        )
-        self.assertEqual(po.company_id, ji.mapped("company_id"))
 
-    def test_08_reconcile_by_product(self):
-        """
-        Create a write-off by product
-        """
-        po = self.po.copy()
-        po.write(
+        receipt = po.picking_ids.filtered(lambda p: p.state == "done")
+        return_wiz = Form(
+            self.env["stock.return.picking"].with_context(
+                active_id=receipt.id, active_model="stock.picking"
+            )
+        ).save()
+        with Form(return_wiz) as form:
+            with form.product_return_moves.edit(0) as line:
+                line.quantity = 2.0
+        return_picking_action = return_wiz.action_create_returns()
+        return_picking = self.env["stock.picking"].browse(
+            return_picking_action["res_id"]
+        )
+        return_picking.action_assign()
+        for move in return_picking.move_ids:
+            move.quantity = 2.0
+            move.picked = True
+        return_picking.button_validate()
+
+        self.assertTrue(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, -200.0)
+
+        refund_action = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=bill.ids)
+            .create({"reason": "Return", "journal_id": bill.journal_id.id})
+            .reverse_moves()
+        )
+        refund = self.env["account.move"].browse(refund_action["res_id"])
+        refund.invoice_date = fields.Date.context_today(po)
+        refund.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
+        ).quantity = 2.0
+        refund.action_post()
+
+        self.assertFalse(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 0.0)
+
+    def test_09_service_line_and_manual_valuation_adjustment(self):
+        po_service = self._create_po(product=self.service, qty=3.0, price_unit=100.0)
+        po_service.button_confirm()
+        po_service.order_line.qty_received = 3.0
+        self.assertTrue(po_service.unreconciled)
+        self.assertEqual(po_service.amount_unreconciled, 300.0)
+        self._create_bill(po_service, qty=1.0, post=True)
+        self.assertEqual(po_service.amount_unreconciled, 200.0)
+        po_service.action_reconcile()
+        self.assertFalse(po_service.unreconciled)
+
+        # Manual stock valuation adjustment (qty matches, value differs) opens wizard.
+        po_val = self._create_po(qty=2.0, price_unit=100.0)
+        po_val.button_confirm()
+        self._receive_po(po_val)
+        self._create_bill(po_val, post=True)
+        self.assertFalse(po_val.unreconciled)
+        in_move = po_val.order_line.move_ids.filtered(lambda m: m.is_in)
+        self.env["product.value"].create(
             {
-                "order_line": [
-                    (
-                        0,
-                        0,
-                        {
-                            "product_id": self.product_to_reconcile2.id,
-                            "name": self.product_to_reconcile2.name,
-                            "product_qty": 5.0,
-                            "price_unit": 100.0,
-                            "product_uom_id": self.product_to_reconcile.uom_id.id,
-                            "date_planned": fields.Datetime.now(),
-                        },
-                    )
-                ],
+                "move_id": in_move.id,
+                "value": 250.0,
+                "company_id": self.company.id,
             }
         )
+        self.assertTrue(po_val.unreconciled)
+        self.assertEqual(po_val.amount_unreconciled, 50.0)
+        res = po_val.button_lock()
+        self.assertEqual(res["res_model"], "account.accrued.orders.wizard")
+        self.assertFalse(po_val.locked)
+
+    def test_10_accrual_expired_or_reset_to_draft(self):
+        po = self._create_po(qty=5.0, price_unit=100.0)
         po.button_confirm()
-        self._do_picking(po.picking_ids, fields.Datetime.now())
-        # Invoice created and validated:
-        f = Form(self.account_move_obj.with_context(default_move_type="in_invoice"))
-        f.partner_id = po.partner_id
-        f.invoice_date = fields.Date().today()
-        f.purchase_vendor_bill_id = self.env["purchase.bill.union"].browse(-po.id)
-        invoice = f.save()
-        # force discrepancies
-        with f.invoice_line_ids.edit(0) as line_form:
-            line_form.price_unit = 99
-        with f.invoice_line_ids.edit(0) as line_form:
-            line_form.price_unit = 99
-        invoice = f.save()
-        invoice._post()
-        # The bill is different price so this is unreconciled
-        po._compute_unreconciled()
+        self._receive_po(po)
+        past_date = fields.Date.context_today(po) - relativedelta(days=5)
+        po.with_context(writeoff_date=past_date).action_reconcile()
+        # Reversal date (today - 4 days) already passed -> PO is unreconciled again.
         self.assertTrue(po.unreconciled)
-        po.button_lock()
-        po._compute_unreconciled()
+        self.assertEqual(po.amount_unreconciled, 500.0)
+
+        po.action_reconcile()
         self.assertFalse(po.unreconciled)
-        # we check all the journals are balanced by product
-        ji_p1 = self.env["account.move.line"].search(
-            [
-                ("purchase_order_id", "=", po.id),
-                ("product_id", "=", self.product_to_reconcile.id),
-                ("account_id", "=", self.account_inventory.id),
-            ]
+        latest_accrual = po.purchase_accrual_move_ids.sorted("date")[-1]
+        posted_reversals = latest_accrual.reversal_move_ids.filtered(
+            lambda m: m.state == "posted"
         )
-        ji_p2 = self.env["account.move.line"].search(
-            [
-                ("purchase_order_id", "=", po.id),
-                ("product_id", "=", self.product_to_reconcile2.id),
-                ("account_id", "=", self.account_inventory.id),
-            ]
+        if posted_reversals:
+            posted_reversals.button_draft()
+        latest_accrual.button_draft()
+        self.assertTrue(po.unreconciled)
+        self.assertEqual(po.amount_unreconciled, 500.0)
+
+    def test_11_view_actions(self):
+        po = self._create_po(qty=5.0, price_unit=100.0)
+        po.button_confirm()
+        self._receive_po(po)
+        bill = self._create_bill(po, qty=3.0, post=True)
+        po.action_reconcile()
+
+        bill_action = po.action_view_unreconciled()
+        self.assertEqual(bill_action["res_model"], "account.move.line")
+        expected_line = bill.invoice_line_ids.filtered(
+            lambda line: line.display_type == "product"
         )
-        self.assertEqual(sum(ji_p1.mapped("balance")), 0.0)
-        self.assertEqual(sum(ji_p2.mapped("balance")), 0.0)
+        self.assertEqual(bill_action["domain"], [("id", "in", expected_line.ids)])
+
+        accrual_action = po.action_view_accrual_moves()
+        self.assertEqual(accrual_action["res_model"], "account.move")
+        expected_moves = (
+            po.purchase_accrual_move_ids
+            | po.purchase_accrual_move_ids.reversal_move_ids
+        )
+        self.assertEqual(set(accrual_action["domain"][0][2]), set(expected_moves.ids))

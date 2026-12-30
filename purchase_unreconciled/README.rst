@@ -32,12 +32,16 @@ Purchase Unreconciled
 
 |badge1| |badge2| |badge3| |badge4| |badge5|
 
-This module adds a new fields "Unreconciled" on Purchase Orders, that
-allows to find PO's with unreconciled journal items related.
+This module adds an "Unreconciled" flag and discrepancy amount on
+Purchase Orders to detect gaps between received stock move values (or
+received quantities for non-stocked/dropship lines) and posted vendor
+bills in Odoo 19.
 
-This module allows to reconcile those PO in a single click. In
-accounting settings users will be able to set up a specific account for
-write-off.
+Because Odoo 19 removed stock interim accounts, this module integrates
+with Odoo's native ``account.accrued.orders.wizard`` to create and
+reverse accrual entries (using a configured current-liability accrual
+account and general journal) without treating the stock valuation asset
+account as a clearing account.
 
 .. IMPORTANT::
    This is an alpha version, the data model and design can change at any time without warning.
@@ -52,12 +56,25 @@ write-off.
 Usage
 =====
 
-Accountants will be able to find a filters in Purchase Orders that shows
-outstanding balances in interim accounts. Also there is a link in the PO
-to those outstanding journal items.
+In Accounting Settings under **Purchase Accruals**, configure:
 
-Locking the PO will automatically reconcile the outstanding balance for
-the stock iterim accounts.
+- **Auto-accrue on PO Lock**
+- **Accrual Account On Purchases** (Current Liabilities account)
+- **Accrual Journal for Purchases** (Miscellaneous journal)
+- **Purchase Reconcile Tolerance (%)**
+
+Accountants can filter Purchase Orders with the **Unreconciled** search
+filter to find confirmed POs with unaccrued receipt-vs-bill
+discrepancies, view the related posted vendor bill lines, inspect
+created **Accrual Entries**, or click **Reconcile** to generate an
+accrual and automatic next-day reversal entry via
+``account.accrued.orders.wizard``.
+
+When locking a PO with auto-accrue enabled, an accrual entry is created
+(or the tolerance warning wizard is shown if the discrepancy exceeds the
+configured percentage of the PO total in company currency). If quantity
+matches but stock valuation was manually adjusted, locking opens the
+accrual wizard for review.
 
 Bug Tracker
 ===========

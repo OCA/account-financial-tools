@@ -1,4 +1,9 @@
-from odoo import fields, models
+# Copyright 2019-21 ForgeFlow S.L.
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
+
+from odoo import exceptions, fields, models
+
+ALLOWED_CONTINUE_METHODS = frozenset({"action_reconcile"})
 
 
 class PurchaseUnreconciledExceededWiz(models.TransientModel):
@@ -10,12 +15,11 @@ class PurchaseUnreconciledExceededWiz(models.TransientModel):
     )
     exception_msg = fields.Text(readonly=True)
     origin_reference = fields.Reference(
-        lambda self: [
-            (m.model, m.name) for m in self.env["ir.model"].sudo().search([])
-        ],
+        selection=[("purchase.order", "Purchase Order")],
         string="Object",
+        readonly=True,
     )
-    continue_method = fields.Char()
+    continue_method = fields.Char(readonly=True)
 
     def action_show(self):
         self.ensure_one()
@@ -30,7 +34,12 @@ class PurchaseUnreconciledExceededWiz(models.TransientModel):
 
     def button_continue(self):
         self.ensure_one()
+        if self.continue_method not in ALLOWED_CONTINUE_METHODS:
+            raise exceptions.ValidationError(self.env._("Unsupported continue method."))
+        target = self.purchase_id or self.origin_reference
+        if not target or target._name != "purchase.order":
+            raise exceptions.ValidationError(self.env._("Invalid target record."))
         return getattr(
-            self.origin_reference.with_context(bypass_unreconciled=True),
+            target.with_context(bypass_unreconciled=True),
             self.continue_method,
         )()

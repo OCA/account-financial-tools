@@ -6,10 +6,10 @@
         <field name="inherit_id" ref="account.res_config_settings_view_form" />
         <field name="arch" type="xml">
             <xpath expr="//block[@id='bank_cash']/.." position="after">
-                <block title="Purchase Reconciling" id="purchase_reconcile">
+                <block title="Purchase Accruals" id="purchase_reconcile">
                     <setting
                         id="purchase_lock_auto_reconcile"
-                        help="Reconcile PO upon locking"
+                        help="Create accrual entry when locking a PO with receipt-vs-bill discrepancies"
                         company_dependent="1"
                     >
                         <field name="purchase_lock_auto_reconcile" />

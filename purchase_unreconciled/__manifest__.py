@@ -3,11 +3,12 @@
 
 {
     "name": "Purchase Unreconciled",
+    "summary": "Detect PO receipt-vs-bill discrepancies and create accrual entries",
     "version": "19.0.1.0.0",
     "author": "ForgeFlow S.L., Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/account-financial-tools",
     "category": "Purchases",
-    "depends": ["account_move_line_purchase_info", "purchase_stock"],
+    "depends": ["purchase_stock"],
     "data": [
         "security/ir.model.access.csv",
         "views/purchase_order_view.xml",

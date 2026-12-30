@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <field name="invoice_status" position="after">
                 <field name="unreconciled" />
+                <field name="purchase_accrual_move_ids" invisible="1" />
             </field>
             <div name="button_box" position="inside">
                 <button
@@ -25,7 +26,16 @@
                     groups="account.group_account_manager"
                     class="oe_stat_button"
                     icon="fa-link"
-                    invisible="not unreconciled or state != 'done'"
+                    invisible="not unreconciled or state != 'purchase'"
+                />
+                <button
+                    type="object"
+                    string="Accrual Entries"
+                    name="action_view_accrual_moves"
+                    groups="account.group_account_user"
+                    class="oe_stat_button"
+                    icon="fa-book"
+                    invisible="not purchase_accrual_move_ids"
                 />
             </div>
         </field>
@@ -39,9 +49,9 @@
                 <filter
                     name="unreconciled"
                     string="Unreconciled"
-                    domain="[('unreconciled','=', True)]"
+                    domain="[('unreconciled', '=', True)]"
                     groups="account.group_account_manager"
-                    help="Purchase orders with unreconciled journal items."
+                    help="Purchase orders with unaccrued receipt-vs-bill discrepancies."
                 />
             </filter>
         </field>
