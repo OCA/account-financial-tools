@@ -89,6 +89,9 @@ Contributors
 
 - Sylvain LE GAL
   <`https://twitter.com/legalsylvain\\> <https://twitter.com/legalsylvain\>>`__
+- `Tecnativa <https://www.tecnativa.com>`__:
+
+  - Carlos Dauden
 
 Maintainers
 -----------

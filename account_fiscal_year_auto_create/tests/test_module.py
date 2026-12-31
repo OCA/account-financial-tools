@@ -2,11 +2,14 @@
 # @author: Sylvain LE GAL (https://twitter.com/legalsylvain)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from datetime import date, datetime
+from datetime import date
+
+from odoo.tests import freeze_time
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
+@freeze_time("2025-12-31")
 class TestFiscalYear(BaseCommon):
     @classmethod
     def setUpClass(cls):
@@ -18,29 +21,31 @@ class TestFiscalYear(BaseCommon):
             }
         )
 
-        cls.last_year = datetime.now().year - 1
         cls.last_fiscal_year = cls.AccountFiscalYear.create(
             {
-                "name": f"FY {cls.last_year}",
-                "date_from": date(cls.last_year, 1, 1),
-                "date_to": date(cls.last_year, 12, 31),
+                "name": "FY 2025",
+                "date_from": date(2025, 1, 1),
+                "date_to": date(2025, 12, 31),
                 "company_id": cls.company.id,
             }
         )
 
     def test_cron_auto_create(self):
         """It should create new fiscal year via cron and not duplicate"""
-        # Step 1: Run cron -> should create one new fiscal year
+        # Step 1: Run cron -> should create one new fiscal year, on the last day
         old_fiscal_year_ids = self.AccountFiscalYear.search([]).ids
+        with freeze_time("2025-12-30"):
+            self.AccountFiscalYear.cron_auto_create()
+        new_fy = self.AccountFiscalYear.search([("id", "not in", old_fiscal_year_ids)])
+        self.assertFalse(new_fy, "The fiscal year does not end yet.")
         self.AccountFiscalYear.cron_auto_create()
 
         new_fy = self.AccountFiscalYear.search([("id", "not in", old_fiscal_year_ids)])
         self.assertEqual(len(new_fy), 1, "A new fiscal year should be created.")
 
-        expected_year = self.last_year + 1
-        self.assertEqual(new_fy.name, f"FY {expected_year}")
-        self.assertEqual(new_fy.date_from, date(expected_year, 1, 1))
-        self.assertEqual(new_fy.date_to, date(expected_year, 12, 31))
+        self.assertEqual(new_fy.name, "FY 2026")
+        self.assertEqual(new_fy.date_from, date(2026, 1, 1))
+        self.assertEqual(new_fy.date_to, date(2026, 12, 31))
 
         # Step 2: Run cron again -> should NOT create duplicate fiscal year
         new_ids = self.AccountFiscalYear.search([]).ids
