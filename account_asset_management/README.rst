@@ -153,6 +153,7 @@ Contributors
   - João Marques
   - Víctor Martínez
   - Carlos Lopez
+  - Carlos Dauden
 
 - `ForgeFlow <https://www.forgeflow.com>`__:
 
