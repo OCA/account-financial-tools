@@ -3,7 +3,10 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 import logging
+from copy import deepcopy
+from unittest.mock import patch
 
+from odoo import Command
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
@@ -239,3 +242,79 @@ class TestAccountChartUpdate(TestAccountChartUpdateCommon):
             filter(lambda x: x["installed"], all_chart_templates.values())
         )
         self.assertEqual(len(chart_template_installed), len(only_installed))
+
+    def test_04_many2many_commands(self):
+        """Many2many commands are compared by their effect on the real record."""
+        account_xml_id = list(self.chart_template_data["account.account"])[0]
+        account = self._get_record_for_xml_id(account_xml_id)
+        journal, extra = self.env["account.journal"].create(
+            [
+                {
+                    "name": f"Test journal {code}",
+                    "code": code,
+                    "type": "general",
+                    "company_id": self.company.id,
+                }
+                for code in ("TACU1", "TACU2")
+            ]
+        )
+        self.env["ir.model.data"].create(
+            [
+                {
+                    "module": "account",
+                    "name": name,
+                    "model": "account.journal",
+                    "res_id": journal.id,
+                }
+                for name in (f"{self.company.id}_test_acu", "test_acu_root")
+            ]
+        )
+        wizard = self.wizard_obj.with_company(self.company).create(
+            dict(
+                self.wizard_vals,
+                update_tax_group=False,
+                update_tax=False,
+                update_account_group=False,
+                update_fiscal_position=False,
+            )
+        )
+        none = self.env["account.journal"]
+        both = journal + extra
+        # (linked journals, template commands, is a difference expected?)
+        cases = [
+            (extra, [Command.link("test_acu")], True),
+            (both, [Command.link("test_acu")], False),
+            (both, [Command.link("account.test_acu_root")], False),
+            (journal, [Command.link("test_acu_missing")], True),
+            (none, [Command.clear()], False),
+            (journal, [Command.clear()], True),
+            (extra, [Command.unlink(journal.id)], False),
+            (both, [Command.unlink(journal.id)], True),
+            (both, [Command.set([extra.id]), Command.link("test_acu")], False),
+            (journal, [Command.set([extra.id]), Command.link("test_acu")], True),
+            # Unsupported commands are always differences
+            (journal, [Command.update(journal.id, {"name": "Other"})], True),
+        ]
+        for journals, commands, expected in cases:
+            with self.subTest(journals=journals.mapped("code"), commands=commands):
+                account.allowed_journal_ids = journals
+                t_data = {
+                    "account.account": {
+                        account_xml_id: {"allowed_journal_ids": commands}
+                    }
+                }
+                original_t_data = deepcopy(t_data)
+                with patch.object(
+                    type(wizard), "_get_chart_template_data", return_value=t_data
+                ):
+                    wizard.action_find_records()
+                self.assertEqual(
+                    wizard.account_ids.update_account_id == account, expected
+                )
+                self.assertEqual(t_data, original_t_data)
+                self.assertEqual(account.allowed_journal_ids, journals)
+        # Archived journals are still linked
+        account.allowed_journal_ids = journal
+        journal.active = False
+        values = {"allowed_journal_ids": [Command.link("test_acu")]}
+        self.assertFalse(wizard.diff_fields(values, account))

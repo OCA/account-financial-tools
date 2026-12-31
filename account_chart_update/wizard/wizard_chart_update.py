@@ -13,7 +13,7 @@
 import logging
 from unittest.mock import patch
 
-from odoo import _, api, fields, models, tools
+from odoo import Command, _, api, fields, models, tools
 from odoo.tools.translate import TranslationImporter
 
 _logger = logging.getLogger(__name__)
@@ -564,6 +564,51 @@ class WizardUpdateChartsAccounts(models.TransientModel):
         unchecked_fields = list(self.get_default_unchecked_fields(name))
         return [("name", "not in", unchecked_fields)]
 
+    def _m2m_commands_change(self, commands, real, field_name):
+        """Check if applying some x2many commands would change a many2many field.
+
+        :param list commands:
+            Template commands, whose records can be IDs or template XML-IDs.
+        :param odoo.models.Model real:
+            Real record.
+        :param str field_name:
+            Name of the many2many field.
+
+        :return bool:
+            True if the linked records would change, or if it can't be determined
+            (missing XML-ID or command with side effects on the linked records).
+        """
+        template = self.env["account.chart.template"].with_company(self.company_id)
+        # Archived records are linked as well
+        current_ids = set(real.with_context(active_test=False)[field_name].ids)
+        new_ids = set(current_ids)
+        for item in commands:
+            command = item[0] if isinstance(item, list | tuple) and item else None
+            if command == Command.CLEAR:
+                new_ids = set()
+                continue
+            elif command == Command.SET:
+                refs = item[2]
+            elif command in (Command.LINK, Command.UNLINK):
+                refs = [item[1]]
+            else:
+                return True
+            item_ids = set()
+            for ref in refs:
+                if isinstance(ref, str):
+                    record = template.ref(ref, raise_if_not_found=False)
+                    ref = record.id if record else False
+                if not ref:
+                    return True
+                item_ids.add(ref)
+            if command == Command.SET:
+                new_ids = item_ids
+            elif command == Command.LINK:
+                new_ids |= item_ids
+            else:
+                new_ids -= item_ids
+        return new_ids != current_ids
+
     @api.model
     def diff_fields(self, record_values, real):  # noqa: C901
         """Get fields that are different in record values and real records.
@@ -615,6 +660,9 @@ class WizardUpdateChartsAccounts(models.TransientModel):
                         real_xml_ids.append(child_item.get_external_id()[child_item.id])
                     real_xml_id = ",".join(real_xml_ids)
                     if real_xml_id != record_value:
+                        result[key] = record_value
+                elif any(command[0] != Command.SET for command in record_value):
+                    if self._m2m_commands_change(record_value, real, key):
                         result[key] = record_value
                 else:
                     record_value_compare = []
