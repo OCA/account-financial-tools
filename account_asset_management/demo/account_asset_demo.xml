@@ -31,10 +31,14 @@
         name="validate"
         eval="[ref('demo_vehicle_asset')]"
     />
+    <!-- Fixed date: entries posted after the removal date would block the removal -->
+    <record id="demo_asset_compute" model="account.asset.compute">
+        <field name="date_end">2025-12-31</field>
+    </record>
     <function
-        model="ir.cron"
-        name="method_direct_trigger"
-        eval="[ref('ir_cron_assets_generator')]"
+        model="account.asset.compute"
+        name="asset_compute"
+        eval="[ref('demo_asset_compute')]"
     />
     <record id="demo_asset_removal" model="account.asset.remove">
         <field name="date_remove">2025-12-31</field>
