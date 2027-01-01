@@ -416,6 +416,11 @@ to the standard account_asset module from Odoo.</p>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-1">Usage</a></h2>
 <p>The module in NOT compatible with the standard account_asset module.</p>
+<p>Assets that are never depreciated (land, assets under construction,
+financial assets) use the “Non-depreciable” computation method: no
+depreciation line is computed, and the removal entry posts the full
+asset value. The depreciation and expense accounts of such a profile
+stay required: the profile form fills them with the asset account.</p>
 </div>
 <div class="section" id="changelog">
 <h2><a class="toc-backref" href="#toc-entry-2">Changelog</a></h2>

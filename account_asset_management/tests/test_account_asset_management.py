@@ -10,8 +10,8 @@ from io import BytesIO
 from openpyxl import load_workbook
 
 from odoo import Command
-from odoo.exceptions import UserError
-from odoo.tests import Form, freeze_time, tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import Form, freeze_time, new_test_user, tagged
 from odoo.tools import mute_logger
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -480,3 +480,104 @@ class TestAssetManagement(AccountTestInvoicingCommon):
         )
         self.assertFalse(asset.exists())
         self.assertFalse(self.profile.exists())
+
+    def _create_non_depreciable_profile(self):
+        manager = new_test_user(
+            self.env, login="asset_manager", groups="account.group_account_manager"
+        )
+        with Form(self.env["account.asset.profile"].with_user(manager)) as profile_form:
+            profile_form.name = "Land"
+            profile_form.method = "none"
+            profile_form.account_asset_id = self.account_asset
+            profile_form.journal_id = self.company_data["default_journal_misc"]
+        return profile_form.record
+
+    def _create_accountant(self):
+        return new_test_user(
+            self.env, login="asset_accountant", groups="account.group_account_user"
+        )
+
+    def test_non_depreciable_asset(self):
+        """The profile form fills the accounts, the board has no depreciation"""
+        profile = self._create_non_depreciable_profile()
+        self.assertEqual(profile.account_depreciation_id, self.account_asset)
+        self.assertEqual(profile.account_expense_depreciation_id, self.account_asset)
+        accountant = self._create_accountant()
+        with self.assertRaises(AccessError):
+            profile.with_user(accountant).write({"method": "linear"})
+        asset = self._create_asset(profile_id=profile.id).with_user(accountant)
+        self.assertRecordValues(asset, [{"method": "none", "method_number": 5}])
+        asset.compute_depreciation_board()
+        asset.validate()
+        self.assertEqual(asset.depreciation_line_ids.mapped("type"), ["create"])
+        self.assertEqual(asset.value_residual, 1000)
+        self.assertEqual(asset.state, "open")
+
+    def test_non_depreciable_removal(self):
+        """The removal posts the full value of the asset, scrapped or sold"""
+        profile = self._create_non_depreciable_profile()
+        accountant = self._create_accountant()
+        account_sale = self.company_data["default_account_receivable"]
+        for posting_regime, vals, counterparts in (
+            (
+                "residual_value",
+                {"account_residual_value_id": self.account_expense.id},
+                [{"account_id": self.account_expense.id, "balance": 1000}],
+            ),
+            (
+                "gain_loss_on_sale",
+                {
+                    "sale_value": 1200,
+                    "account_sale_id": account_sale.id,
+                    "account_plus_value_id": self.account_revenue.id,
+                    "account_min_value_id": self.account_expense.id,
+                },
+                [
+                    {"account_id": self.account_revenue.id, "balance": -200},
+                    {"account_id": account_sale.id, "balance": 1200},
+                ],
+            ),
+        ):
+            with self.subTest(posting_regime):
+                asset = self._create_asset(profile_id=profile.id).with_user(accountant)
+                asset.compute_depreciation_board()
+                asset.validate()
+                action = asset.remove()
+                wizard = (
+                    asset.env["account.asset.remove"]
+                    .with_context(**action["context"])
+                    .create(
+                        {
+                            "date_remove": "2025-06-30",
+                            "posting_regime": posting_regime,
+                            **vals,
+                        }
+                    )
+                )
+                wizard.remove()
+                self.assertEqual(asset.state, "removed")
+                remove_line = asset.depreciation_line_ids.filtered(
+                    lambda x: x.type == "remove"
+                )
+                self.assertRecordValues(
+                    remove_line.move_id.line_ids.sorted("balance"),
+                    [
+                        {"account_id": self.account_asset.id, "balance": -1000},
+                        *counterparts,
+                    ],
+                )
+
+    def test_non_depreciable_removal_refused_to_billing_user(self):
+        profile = self._create_non_depreciable_profile()
+        asset = self._create_asset(profile_id=profile.id)
+        asset.compute_depreciation_board()
+        asset.validate()
+        billing_user = new_test_user(
+            self.env, login="asset_billing", groups="account.group_account_invoice"
+        )
+        action = asset.with_user(billing_user).remove()
+        with self.assertRaises(AccessError):
+            self.env["account.asset.remove"].with_user(billing_user).with_context(
+                **action["context"]
+            ).create({"date_remove": "2025-06-30"})
+        self.assertEqual(asset.state, "open")
