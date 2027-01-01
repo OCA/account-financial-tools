@@ -7,11 +7,12 @@
 
 from io import BytesIO
 
+from lxml import html
 from openpyxl import load_workbook
 
 from odoo import Command
-from odoo.exceptions import UserError
-from odoo.tests import Form, freeze_time, tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import Form, freeze_time, new_test_user, tagged
 from odoo.tools import mute_logger
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -430,6 +431,83 @@ class TestAssetManagement(AccountTestInvoicingCommon):
         self.assertRecordValues(assets, [{"purchase_value": 2000, "state": "open"}] * 2)
         for asset in assets:
             self.assertEqual(len(self._get_depreciation_lines(asset)), 5)
+
+    def _get_created_asset_messages(self, move):
+        return move.message_ids.filtered(
+            lambda x: 'data-oe-model="account.asset"' in x.body
+        )
+
+    def _assert_single_message_links_assets(self, message, assets):
+        self.assertEqual(len(message), 1)
+        links = html.fromstring(message.body).xpath("//a")
+        self.assertEqual(
+            [
+                (link.get("data-oe-model"), int(link.get("data-oe-id")), link.text)
+                for link in links
+            ],
+            [(asset._name, asset.id, asset.display_name) for asset in assets],
+        )
+
+    def test_invoice_announces_created_assets(self):
+        billing_user = new_test_user(
+            self.env, login="asset_invoicing", groups="account.group_account_invoice"
+        )
+        employee = new_test_user(
+            self.env, login="asset_reader", groups="base.group_user"
+        )
+        invoices = self.init_invoice("in_invoice", amounts=[1000])
+        invoices += self.init_invoice("in_invoice", amounts=[2000, 3000])
+        invoices += self.init_invoice("in_invoice", amounts=[4000])
+        asset_lines = invoices[:2].invoice_line_ids
+        asset_lines.asset_profile_id = self.profile
+        for line, name in zip(
+            asset_lines, ("Plough", "Tractor <b>", "Trailer"), strict=True
+        ):
+            line.name = name
+        with self.assertRaises(AccessError):
+            invoices.with_user(employee).action_post()
+        invoices.with_user(billing_user).action_post()
+        for invoice, count in zip(invoices, (1, 2, 0), strict=True):
+            self.assertEqual(len(invoice.line_ids.asset_id), count)
+        for invoice in invoices[:2]:
+            self._assert_single_message_links_assets(
+                self._get_created_asset_messages(invoice),
+                invoice.invoice_line_ids.asset_id,
+            )
+        self.assertFalse(self._get_created_asset_messages(invoices[2]))
+
+    def test_invoice_posted_again_announces_new_assets(self):
+        invoice = self.init_invoice("in_invoice", amounts=[1000])
+        invoice.invoice_line_ids.asset_profile_id = self.profile
+        invoice.action_post()
+        first_message = self._get_created_asset_messages(invoice)
+        invoice.button_draft()
+        invoice.action_post()
+        second_message = self._get_created_asset_messages(invoice) - first_message
+        self._assert_single_message_links_assets(
+            second_message, invoice.line_ids.asset_id
+        )
+
+    def test_depreciation_and_removal_announce_no_asset(self):
+        asset = self._create_asset()
+        asset.compute_depreciation_board()
+        asset.validate()
+        depreciation_line = self._get_depreciation_lines(asset)[0]
+        depreciation_line.create_move()
+        action = asset.remove()
+        wizard = (
+            self.env["account.asset.remove"]
+            .with_context(**action["context"])
+            .create({"date_remove": "2025-12-31"})
+        )
+        wizard.remove()
+        remove_line = asset.depreciation_line_ids.filtered(lambda x: x.type == "remove")
+        remove_line.move_id.action_post()
+        for line in (depreciation_line, remove_line):
+            with self.subTest(line.type):
+                self.assertEqual(line.move_id.state, "posted")
+                self.assertEqual(line.move_id.line_ids.asset_id, asset)
+                self.assertFalse(self._get_created_asset_messages(line.move_id))
 
     def test_salvage_value_from_profile(self):
         for salvage_type, salvage_value in (("percent", 50), ("fixed", 5)):
