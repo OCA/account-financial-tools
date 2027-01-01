@@ -203,7 +203,7 @@ class AccountDashboardBannerCell(models.Model):
             )
         specific_domain = [("date", ">=", start_date)]
         specific_tooltip = _(
-            "Balance of account(s) {account_codes} since %s.",
+            "Balance of the income and other income accounts since %s.",
             format_date(self.env, start_date),
         )
         return (accounts, -1, specific_domain, False, specific_tooltip)

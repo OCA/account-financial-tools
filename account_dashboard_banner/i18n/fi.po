@@ -29,8 +29,8 @@ msgstr "Kirjanpidon koontinäytön bannerisolu"
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-msgid "Balance of account(s) {account_codes} since %s."
-msgstr "Tili(e)n {account_codes} saldo päivämäärästä %s alkaen."
+msgid "Balance of the income and other income accounts since %s."
+msgstr "Tulotilien ja muiden tulojen tilien saldo päivämäärästä %s alkaen."
 
 #. module: account_dashboard_banner
 #. odoo-python

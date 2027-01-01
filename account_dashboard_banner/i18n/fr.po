@@ -30,8 +30,8 @@ msgstr "Cellule du bandeau du tableau de bord de la comptabilité"
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-msgid "Balance of account(s) {account_codes} since %s."
-msgstr "Solde du ou des comptes {account_codes} depuis le %s."
+msgid "Balance of the income and other income accounts since %s."
+msgstr "Solde des comptes de revenus et autres revenus depuis le %s."
 
 #. module: account_dashboard_banner
 #. odoo-python

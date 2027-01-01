@@ -32,8 +32,8 @@ msgstr "Cela do banner do panel de control contable"
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
 #, fuzzy
-msgid "Balance of account(s) {account_codes} since %s."
-msgstr "Saldo das contas {account_codes} desde %s."
+msgid "Balance of the income and other income accounts since %s."
+msgstr "Saldo das contas de ingresos e outros ingresos desde %s."
 
 #. module: account_dashboard_banner
 #. odoo-python

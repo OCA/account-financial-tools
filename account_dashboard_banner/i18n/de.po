@@ -29,8 +29,8 @@ msgstr "Buchhaltung Dashboard Banner Kachel"
 #. module: account_dashboard_banner
 #. odoo-python
 #: code:addons/account_dashboard_banner/models/account_dashboard_banner_cell.py:0
-msgid "Balance of account(s) {account_codes} since %s."
-msgstr "Saldo der Konten {account_codes} seit %s."
+msgid "Balance of the income and other income accounts since %s."
+msgstr "Saldo der Konten für Einnahmen und sonstige Einnahmen seit %s."
 
 #. module: account_dashboard_banner
 #. odoo-python
