@@ -156,6 +156,7 @@ class AccountAsset(models.Model):
     method_number = fields.Integer(
         string="Number of Years",
         compute="_compute_method_number",
+        aggregator=None,
         readonly=False,
         store=True,
         help="The number of years needed to depreciate your asset",

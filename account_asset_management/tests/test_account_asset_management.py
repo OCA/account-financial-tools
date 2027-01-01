@@ -10,8 +10,8 @@ from io import BytesIO
 from openpyxl import load_workbook
 
 from odoo import Command
-from odoo.exceptions import UserError
-from odoo.tests import Form, freeze_time, tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import Form, freeze_time, new_test_user, tagged
 from odoo.tools import mute_logger
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -435,6 +435,25 @@ class TestAssetManagement(AccountTestInvoicingCommon):
         for salvage_type, salvage_value in (("percent", 50), ("fixed", 5)):
             self.profile.write({"salvage_type": salvage_type, "salvage_value": 5})
             self.assertEqual(self._create_asset().salvage_value, salvage_value)
+
+    def test_number_of_years_not_summed_in_groups(self):
+        assets = self._create_asset() + self._create_asset()
+        billing_user = new_test_user(
+            self.env, login="asset_billing", groups="account.group_account_invoice"
+        )
+        employee = new_test_user(
+            self.env, login="asset_employee", groups="base.group_user"
+        )
+        params = (
+            [("id", "in", assets.ids)],
+            ["purchase_value", "method_number"],
+            ["profile_id"],
+        )
+        (group,) = self.env["account.asset"].with_user(billing_user).read_group(*params)
+        self.assertEqual(group["purchase_value"], 2000)
+        self.assertNotIn("method_number", group)
+        with self.assertRaises(AccessError):
+            self.env["account.asset"].with_user(employee).read_group(*params)
 
     def test_xlsx_report(self):
         """Assets of the group and its subgroups, in the sheets of their dates"""
