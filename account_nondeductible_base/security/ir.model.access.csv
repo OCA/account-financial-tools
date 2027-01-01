@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_situation_user,situation user,model_account_nondeductible_situation,account.group_account_invoice,1,0,0,0
+access_situation_manager,situation manager,model_account_nondeductible_situation,account.group_account_manager,1,1,1,1
