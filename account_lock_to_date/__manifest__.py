@@ -14,6 +14,7 @@
     "depends": ["account"],
     "data": [
         "security/ir.model.access.csv",
+        "views/res_config_settings.xml",
         "wizards/account_update_lock_to_date.xml",
     ],
 }

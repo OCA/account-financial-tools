@@ -3,6 +3,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools.misc import format_date
 
 SOFT_LOCK_TO_DATE_FIELDS = [
     "fiscalyear_lock_to_date",
@@ -14,6 +15,14 @@ LOCK_TO_DATE_FIELDS = [
     *SOFT_LOCK_TO_DATE_FIELDS,
     "hard_lock_to_date",
 ]
+
+# Lock to date field -> type of the journals it locks (None: all the journals)
+LOCK_TO_DATE_JOURNAL_TYPES = {
+    "fiscalyear_lock_to_date": None,
+    "sale_lock_to_date": "sale",
+    "purchase_lock_to_date": "purchase",
+    "hard_lock_to_date": None,
+}
 
 
 class ResCompany(models.Model):
@@ -39,6 +48,11 @@ class ResCompany(models.Model):
     hard_lock_to_date = fields.Date(
         tracking=True,
         help='Like the "Global Lock Date", but no exceptions are possible.',
+    )
+    lock_to_date_check_posted_entries = fields.Boolean(
+        string="Check Posted Entries Before Locking To A Date",
+        help="Refuse to set a lock to date, or to move it earlier, when posted "
+        "entries already exist on or after this date.",
     )
 
     user_fiscalyear_lock_to_date = fields.Date(
@@ -125,10 +139,58 @@ class ResCompany(models.Model):
                         "You should either post or delete them."
                     )
                 )
+        self._check_no_posted_entry_from_lock_to_dates(values)
         self.env["res.company"].invalidate_model(
             fnames=[f"user_{field}" for field in LOCK_TO_DATE_FIELDS if field in values]
         )
         return res
+
+    def _check_no_posted_entry_from_lock_to_dates(self, values):
+        """Refuse a lock to date when posted entries exist on or after it.
+
+        Only when the date is set or moved earlier: moving it later or removing
+        it cannot lock more entries, and the update wizard writes all the lock
+        to dates, even the unchanged ones.
+        """
+        for field, journal_type in LOCK_TO_DATE_JOURNAL_TYPES.items():
+            if field not in values:
+                continue
+            lock_to_date = fields.Date.to_date(values[field])
+            if not lock_to_date:
+                continue
+            for company in self:
+                if not company.lock_to_date_check_posted_entries or (
+                    company[field] and company[field] <= lock_to_date
+                ):
+                    continue
+                # The lock to dates of a company also apply to its branches
+                domain = [
+                    ("company_id", "child_of", company.id),
+                    ("state", "=", "posted"),
+                    ("date", ">=", lock_to_date),
+                ]
+                if journal_type:
+                    domain.append(("journal_id.type", "=", journal_type))
+                entry = (
+                    self.env["account.move"]
+                    .sudo()
+                    .search(domain, order="date, id", limit=1)
+                )
+                if entry:
+                    raise ValidationError(
+                        _(
+                            "Accounting entries already exist beyond this period: "
+                            "the %(lock_to_date)s of %(company)s cannot be set to "
+                            "%(date)s, the entry %(entry)s is dated %(entry_date)s.",
+                            lock_to_date=self._fields[field]._description_string(
+                                self.env
+                            ),
+                            company=company.display_name,
+                            date=format_date(self.env, lock_to_date),
+                            entry=entry.name,
+                            entry_date=format_date(self.env, entry.date),
+                        )
+                    )
 
     def _get_user_lock_to_date(self, soft_lock_to_date_field, ignore_exceptions=False):
         self.ensure_one()
