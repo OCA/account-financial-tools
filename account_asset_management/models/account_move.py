@@ -91,6 +91,7 @@ class AccountMove(models.Model):
         if self.env.context.get("skip_asset_creation_on_post"):
             return ret_val
         for move in self:
+            created_assets = self.env["account.asset"]
             for aml in move.line_ids.filtered(
                 lambda line: line.asset_profile_id and not line.tax_line_id
             ):
@@ -111,19 +112,16 @@ class AccountMove(models.Model):
                 aml.with_context(
                     allow_asset=True, allow_asset_removal=True
                 ).asset_id = asset.id
-            new_name_get = []
-            for asset in move.line_ids.filtered("asset_profile_id").asset_id:
-                new_name_get = [asset.id, asset.display_name]
-            if new_name_get:
-                message = self.env._(
-                    "This invoice created the asset(s): %s",
-                    Markup(
-                        """<a href=# data-oe-model=account.asset"""
-                        f""" data-oe-id={new_name_get[0]}"""
-                        f""">{new_name_get[1]}</a>"""
-                    ),
+                created_assets |= asset
+            if created_assets:
+                move.message_post(
+                    body=self.env._(
+                        "This invoice created the asset(s): %s",
+                        Markup(", ").join(
+                            asset._get_html_link() for asset in created_assets
+                        ),
+                    )
                 )
-                move.message_post(body=message)
         return ret_val
 
     def button_draft(self):
